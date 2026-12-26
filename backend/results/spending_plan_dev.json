@@ -1,12 +1,179 @@
 {
   "evaluated_on": "tuning_first_4_weeks_ONLY_final_test_untouched",
-  "generated_at": "2026-12-26T17:06:40.231007+00:00",
+  "generated_at": "2026-12-26T19:46:04.127613+00:00",
+  "selection_rule": "Among all grid points with dev_total_views >= 0.98 * max_dev_views, pick highest risk_lambda, then highest trend_beta, then lowest trust_threshold.",
+  "max_dev_total_views": 60246129.0,
+  "two_pct_cutoff_views": 59041206.4,
   "best_params_selected_on_dev": {
-    "risk_lambda": 0.0,
-    "trend_beta": 0.0,
+    "risk_lambda": 0.25,
+    "trend_beta": 0.3,
     "trust_threshold": 0.2
   },
   "tuning_grid_size": 27,
+  "all_grid": [
+    {
+      "risk_lambda": 0.0,
+      "trend_beta": 0.0,
+      "trust_threshold": 0.2,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.0,
+      "trend_beta": 0.0,
+      "trust_threshold": 0.35,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.0,
+      "trend_beta": 0.0,
+      "trust_threshold": 0.5,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.0,
+      "trend_beta": 0.1,
+      "trust_threshold": 0.2,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.0,
+      "trend_beta": 0.1,
+      "trust_threshold": 0.35,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.0,
+      "trend_beta": 0.1,
+      "trust_threshold": 0.5,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.0,
+      "trend_beta": 0.3,
+      "trust_threshold": 0.2,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.0,
+      "trend_beta": 0.3,
+      "trust_threshold": 0.35,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.0,
+      "trend_beta": 0.3,
+      "trust_threshold": 0.5,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.1,
+      "trend_beta": 0.0,
+      "trust_threshold": 0.2,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.1,
+      "trend_beta": 0.0,
+      "trust_threshold": 0.35,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.1,
+      "trend_beta": 0.0,
+      "trust_threshold": 0.5,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.1,
+      "trend_beta": 0.1,
+      "trust_threshold": 0.2,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.1,
+      "trend_beta": 0.1,
+      "trust_threshold": 0.35,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.1,
+      "trend_beta": 0.1,
+      "trust_threshold": 0.5,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.1,
+      "trend_beta": 0.3,
+      "trust_threshold": 0.2,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.1,
+      "trend_beta": 0.3,
+      "trust_threshold": 0.35,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.1,
+      "trend_beta": 0.3,
+      "trust_threshold": 0.5,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.25,
+      "trend_beta": 0.0,
+      "trust_threshold": 0.2,
+      "dev_total_views": 59534640.0
+    },
+    {
+      "risk_lambda": 0.25,
+      "trend_beta": 0.0,
+      "trust_threshold": 0.35,
+      "dev_total_views": 59534640.0
+    },
+    {
+      "risk_lambda": 0.25,
+      "trend_beta": 0.0,
+      "trust_threshold": 0.5,
+      "dev_total_views": 60003122.0
+    },
+    {
+      "risk_lambda": 0.25,
+      "trend_beta": 0.1,
+      "trust_threshold": 0.2,
+      "dev_total_views": 60003122.0
+    },
+    {
+      "risk_lambda": 0.25,
+      "trend_beta": 0.1,
+      "trust_threshold": 0.35,
+      "dev_total_views": 60003122.0
+    },
+    {
+      "risk_lambda": 0.25,
+      "trend_beta": 0.1,
+      "trust_threshold": 0.5,
+      "dev_total_views": 60003122.0
+    },
+    {
+      "risk_lambda": 0.25,
+      "trend_beta": 0.3,
+      "trust_threshold": 0.2,
+      "dev_total_views": 60003122.0
+    },
+    {
+      "risk_lambda": 0.25,
+      "trend_beta": 0.3,
+      "trust_threshold": 0.35,
+      "dev_total_views": 60003122.0
+    },
+    {
+      "risk_lambda": 0.25,
+      "trend_beta": 0.3,
+      "trust_threshold": 0.5,
+      "dev_total_views": 60003122.0
+    }
+  ],
   "top_5_grid": [
     {
       "risk_lambda": 0.0,
@@ -39,6 +206,37 @@
       "dev_total_views": 60246129.0
     }
   ],
+  "risk_width_example": {
+    "plan_date": "2026-08-19T23:53:33.184748+00:00",
+    "brief": "tech_reviews",
+    "tier": "macro",
+    "chosen_creator": {
+      "creator_id": "UCskj1U7tvN6m7sZP7FAPpyQ",
+      "name": "Pratima Adhikari",
+      "posts": 1,
+      "unit_cost_inr": 120000,
+      "raw_mid_views": 56932.2,
+      "raw_low_views": 24497.8,
+      "raw_high_views": 130863.7,
+      "range_width_views": 106366.0,
+      "adj_obj_per_post": 44351.9,
+      "trust_score": 0.9825
+    },
+    "unchosen_or_lower_creator": {
+      "creator_id": "UCtHm9ai5zSb-yfRnnUBopAg",
+      "name": "Just Josh",
+      "posts": 0,
+      "unit_cost_inr": 120000,
+      "raw_mid_views": 57511.2,
+      "raw_low_views": 17939.8,
+      "raw_high_views": 238818.1,
+      "range_width_views": 220878.3,
+      "adj_obj_per_post": 29515.9,
+      "trust_score": 0.9755
+    },
+    "width_ratio": 2.08,
+    "why": "Same tier (macro) and comparable expected views (56,932 vs 57,511), but Pratima Adhikari has a 2.08x narrower prediction range (106,366 vs 220,878 views), giving a higher uncertainty-penalized score under risk_lambda=0.25."
+  },
   "n_scenarios": 8,
   "plan_dates": [
     "2026-08-05T23:53:33.184748+00:00",
@@ -48,13 +246,13 @@
   ],
   "methods": {
     "full": {
-      "total_views": 60246129.0,
-      "avg_views_per_scenario": 7530766.1,
-      "total_cost_inr": 7972000,
-      "views_per_1000_inr": 7557.22,
-      "posts_bought": 72,
-      "posts_published": 60,
-      "publish_rate_pct": 83.3,
+      "total_views": 60003122.0,
+      "avg_views_per_scenario": 7500390.2,
+      "total_cost_inr": 7976000,
+      "views_per_1000_inr": 7522.96,
+      "posts_bought": 68,
+      "posts_published": 56,
+      "publish_rate_pct": 82.4,
       "scenarios_feasible": 8
     },
     "baseline_most_followed": {
@@ -78,13 +276,13 @@
       "scenarios_feasible": 8
     },
     "no_trend_scout": {
-      "total_views": 60246129.0,
-      "avg_views_per_scenario": 7530766.1,
-      "total_cost_inr": 7972000,
-      "views_per_1000_inr": 7557.22,
-      "posts_bought": 72,
-      "posts_published": 60,
-      "publish_rate_pct": 83.3,
+      "total_views": 59534640.0,
+      "avg_views_per_scenario": 7441830.0,
+      "total_cost_inr": 7980000,
+      "views_per_1000_inr": 7460.48,
+      "posts_bought": 74,
+      "posts_published": 58,
+      "publish_rate_pct": 78.4,
       "scenarios_feasible": 8
     },
     "no_influencer_intel": {
@@ -98,73 +296,73 @@
       "scenarios_feasible": 8
     },
     "no_auditor": {
-      "total_views": 59398708.0,
-      "avg_views_per_scenario": 7424838.5,
-      "total_cost_inr": 7976000,
-      "views_per_1000_inr": 7447.18,
-      "posts_bought": 80,
-      "posts_published": 64,
-      "publish_rate_pct": 80.0,
+      "total_views": 59681563.0,
+      "avg_views_per_scenario": 7460195.4,
+      "total_cost_inr": 7980000,
+      "views_per_1000_inr": 7478.89,
+      "posts_bought": 74,
+      "posts_published": 58,
+      "publish_rate_pct": 78.4,
       "scenarios_feasible": 8
     }
   },
   "bootstrap_95ci_full_minus_baseline": {
     "vs_most_followed": {
-      "point_diff_total": 11515397.0,
-      "point_diff_per_scenario": 1439424.6,
-      "ci_low": -7158284.5,
-      "ci_high": 32912088.3,
+      "point_diff_total": 11272390.0,
+      "point_diff_per_scenario": 1409048.8,
+      "ci_low": -6713970.5,
+      "ci_high": 30758375.4,
       "n_creators": 26,
       "n_resamples": 1000
     },
     "vs_baseline_usual": {
-      "point_diff_total": 1099942.0,
-      "point_diff_per_scenario": 137492.8,
-      "ci_low": -3309073.9,
-      "ci_high": 6002515.9,
-      "n_creators": 18,
+      "point_diff_total": 856935.0,
+      "point_diff_per_scenario": 107116.9,
+      "ci_low": -4082857.5,
+      "ci_high": 6167865.2,
+      "n_creators": 19,
       "n_resamples": 1000
     },
     "vs_no_trend_scout": {
-      "point_diff_total": 0.0,
-      "point_diff_per_scenario": 0.0,
-      "ci_low": 0.0,
-      "ci_high": 0.0,
-      "n_creators": 16,
+      "point_diff_total": 468482.0,
+      "point_diff_per_scenario": 58560.2,
+      "ci_low": -2738872.0,
+      "ci_high": 4812695.8,
+      "n_creators": 18,
       "n_resamples": 1000
     },
     "vs_no_influencer_intel": {
-      "point_diff_total": 416768.0,
-      "point_diff_per_scenario": 52096.0,
-      "ci_low": -1536734.5,
-      "ci_high": 2397425.9,
-      "n_creators": 16,
+      "point_diff_total": 173761.0,
+      "point_diff_per_scenario": 21720.1,
+      "ci_low": -1606352.0,
+      "ci_high": 2280795.6,
+      "n_creators": 17,
       "n_resamples": 1000
     },
     "vs_no_auditor": {
-      "point_diff_total": 847421.0,
-      "point_diff_per_scenario": 105927.6,
-      "ci_low": -2277686.0,
-      "ci_high": 5668616.5,
-      "n_creators": 18,
+      "point_diff_total": 321559.0,
+      "point_diff_per_scenario": 40194.9,
+      "ci_low": -2684772.0,
+      "ci_high": 5040137.3,
+      "n_creators": 19,
       "n_resamples": 1000
     }
   },
   "auditor_stress_test_20pct_tampered": {
     "n_scenarios": 8,
-    "full_total_views": 59441597.0,
-    "no_auditor_total_views": 58030880.0,
-    "views_saved_by_auditor": 1410717.0,
+    "full_total_views": 59285435.0,
+    "no_auditor_total_views": 58747135.0,
+    "views_saved_by_auditor": 538300.0,
     "full_wasted_inr": 420000,
-    "no_auditor_wasted_inr": 612000,
-    "wasted_inr_avoided": 192000,
+    "no_auditor_wasted_inr": 576000,
+    "wasted_inr_avoided": 156000,
     "details": [
       {
         "plan_date": "2026-08-05T23:53:33.184748+00:00",
         "brief": "tech_reviews",
         "n_tampered": 3,
-        "full_views": 8655544.0,
-        "no_auditor_views": 8655544.0,
+        "full_views": 8499382.0,
+        "no_auditor_views": 8644104.0,
         "full_wasted_inr": 0,
         "no_auditor_wasted_inr": 0
       },
@@ -173,9 +371,9 @@
         "brief": "gaming",
         "n_tampered": 9,
         "full_views": 7293005.0,
-        "no_auditor_views": 6385874.0,
+        "no_auditor_views": 7293005.0,
         "full_wasted_inr": 0,
-        "no_auditor_wasted_inr": 120000
+        "no_auditor_wasted_inr": 0
       },
       {
         "plan_date": "2026-08-12T23:53:33.184748+00:00",
@@ -200,9 +398,9 @@
         "brief": "tech_reviews",
         "n_tampered": 3,
         "full_views": 9646231.0,
-        "no_auditor_views": 9628679.0,
+        "no_auditor_views": 9449243.0,
         "full_wasted_inr": 0,
-        "no_auditor_wasted_inr": 36000
+        "no_auditor_wasted_inr": 120000
       },
       {
         "plan_date": "2026-08-19T23:53:33.184748+00:00",

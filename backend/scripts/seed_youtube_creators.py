@@ -32,6 +32,12 @@ def seed_youtube_creators(*, clear_synthetic: bool = True, max_posts_per_creator
     df["channel_id"] = df["channel_id"].astype(str)
     df["published_at"] = pd.to_datetime(df["published_at"], utc=True)
 
+    titles_path = BACKEND_ROOT.parent / "deploy" / "channel_titles.json"
+    titles_map: dict[str, str] = {}
+    if titles_path.exists():
+        import json as _json
+        titles_map = _json.loads(titles_path.read_text(encoding="utf-8"))
+
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     creators_added = 0
@@ -50,13 +56,14 @@ def seed_youtube_creators(*, clear_synthetic: bool = True, max_posts_per_creator
             span_days = float((grp["published_at"].max() - grp["published_at"].min()).total_seconds() / 86400.0)
             age_months = round(max(1.0, span_days / 30.44), 1)
             handle = str(cid)
+            disp_name = str(titles_map.get(handle, "")).strip() or f"Channel {cid[-8:]} ({tier})"
 
             existing = db.scalar(select(Creator).where(Creator.handle == handle))
             if existing is None:
                 creator = Creator(
                     id=uuid.uuid5(uuid.NAMESPACE_DNS, f"hisab-se.youtube.{cid}"),
                     handle=handle,
-                    display_name=f"Channel {cid[-8:]} ({tier})",
+                    display_name=disp_name,
                     platform="youtube",
                     primary_category=niche,
                     secondary_categories=[],
@@ -74,6 +81,7 @@ def seed_youtube_creators(*, clear_synthetic: bool = True, max_posts_per_creator
                 creators_added += 1
             else:
                 creator = existing
+                creator.display_name = disp_name
                 creator.follower_count = subs
                 creator.follower_tier = tier
                 creator.cost_per_post_inr = cost

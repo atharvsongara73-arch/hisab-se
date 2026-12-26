@@ -9,6 +9,7 @@ This folder holds the **minimal** artifacts required to run the real FastAPI bac
 | Artifact | Path in Repo | Purpose |
 | --- | --- | --- |
 | Minimal creators table | `deploy/creators.csv` | Static `307`-creator metadata & follower tier rate-card summary |
+| Cached channel titles | `deploy/channel_titles.json` | Display-only YouTube channel titles extracted from `data/cache/youtube/channels/` (`307/307`, no API calls, no modelling change) |
 | Minimal posts table (gzipped CSV) | `deploy/minimal_creator_posts.csv.gz` | Required columns only (`channel_id`, `subscriber_count`, `follower_tier`, `query_niche`, `video_id`, `published_at`, `title`, `tags`, `hashtags`, `duration_seconds`, `views`, `likes`, `comments`) for live feature extraction |
 | Influencer Intel POST bundle | `backend/trained_models/influencer_intel/post_bundle.joblib` | LightGBM quantile + CQR model (publish-time mode) |
 | Influencer Intel PLAN bundle | `backend/trained_models/influencer_intel/plan_bundle.joblib` | LightGBM quantile + CQR model (planning mode) |

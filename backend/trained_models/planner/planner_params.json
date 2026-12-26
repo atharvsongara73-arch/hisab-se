@@ -1,5 +1,5 @@
 {
-  "risk_lambda": 0.0,
-  "trend_beta": 0.0,
+  "risk_lambda": 0.25,
+  "trend_beta": 0.3,
   "trust_threshold": 0.2
 }

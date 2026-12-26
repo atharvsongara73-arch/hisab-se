@@ -23,6 +23,7 @@ from planner.disagreements import detect_disagreements
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PARQUET = BACKEND_ROOT / "data" / "processed" / "youtube_videos.parquet"
 DEFAULT_UNSEEN = BACKEND_ROOT / "data" / "unseen_creators.json"
+DEFAULT_TITLES_JSON = BACKEND_ROOT.parent / "deploy" / "channel_titles.json"
 
 ObjectiveMode = Literal[
     "full",
@@ -33,9 +34,26 @@ ObjectiveMode = Literal[
 ]
 
 
+def _load_channel_titles_map() -> dict[str, str]:
+    import json
+
+    if DEFAULT_TITLES_JSON.exists():
+        try:
+            data = json.loads(DEFAULT_TITLES_JSON.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return {str(k): str(v).strip() for k, v in data.items() if str(v).strip()}
+        except Exception:
+            pass
+    return {}
+
+
+_CHANNEL_TITLES_MAP: dict[str, str] = _load_channel_titles_map()
+
+
 def _make_creator_display(cid: str, tier: str) -> tuple[str, str]:
-    """Deterministic display name without fabricating real creator identities."""
-    return f"Channel {cid[-8:]} ({tier})", cid
+    """Display-only name from cached YouTube channels.list (falls back to channel ID)."""
+    title = _CHANNEL_TITLES_MAP.get(str(cid))
+    return (title if title else f"Channel {cid[-8:]} ({tier})"), cid
 
 
 def _solve_cp_sat(

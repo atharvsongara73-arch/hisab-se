@@ -420,10 +420,9 @@ def run_dev_tuning(args: argparse.Namespace) -> dict[str, Any]:
             )
             precomputed.append((pdate, b_name, cands, f_lookup))
 
-    # Compact grid over (lambda, beta, trust_threshold) on development dates ONLY
-    best_views = -1.0
-    best_cfg = {"risk_lambda": 0.15, "trend_beta": 0.0, "trust_threshold": 0.35}
-    grid_logs = []
+    # Compact 27-point grid over (lambda, beta, trust_threshold) on development dates ONLY
+    max_views = -1.0
+    grid_logs: list[dict[str, Any]] = []
     for lam in (0.0, 0.10, 0.25):
         for beta in (0.0, 0.10, 0.30):
             for thr in (0.20, 0.35, 0.50):
@@ -436,21 +435,108 @@ def run_dev_tuning(args: argparse.Namespace) -> dict[str, Any]:
                 grid_logs.append(
                     {"risk_lambda": lam, "trend_beta": beta, "trust_threshold": thr, "dev_total_views": round(tot_v, 1)}
                 )
-                if tot_v > best_views:
-                    best_views = tot_v
-                    best_cfg = {"risk_lambda": lam, "trend_beta": beta, "trust_threshold": thr}
+                if tot_v > max_views:
+                    max_views = tot_v
+
+    # Documented selection rule: within 2% of best dev views, maximize risk_lambda, then trend_beta, then minimize trust_threshold.
+    cutoff_2pct = 0.98 * max_views
+    eligible_grid = [g for g in grid_logs if g["dev_total_views"] >= cutoff_2pct]
+    chosen_row = max(
+        eligible_grid,
+        key=lambda g: (float(g["risk_lambda"]), float(g["trend_beta"]), -float(g["trust_threshold"])),
+    )
+    best_cfg = {
+        "risk_lambda": float(chosen_row["risk_lambda"]),
+        "trend_beta": float(chosen_row["trend_beta"]),
+        "trust_threshold": float(chosen_row["trust_threshold"]),
+    }
 
     best_params = PlannerParams(**best_cfg)
     args.params_out.parent.mkdir(parents=True, exist_ok=True)
     args.params_out.write_text(json.dumps(best_cfg, indent=2), encoding="utf-8")
 
-    summary, _ = _evaluate_suite(planner, dev_raw, plan_dates, best_params, limits, run_auditor_stress=True, seed=2027)
+    summary, scenarios = _evaluate_suite(planner, dev_raw, plan_dates, best_params, limits, run_auditor_stress=True, seed=2027)
+
+    # Risk width example: find two eligible creators with similar raw_mid_views but different range width
+    # where the planner selected (or assigned more posts to) the narrower-range creator!
+    risk_example = None
+    best_width_ratio = 1.0
+    for pdate, b_name, cands_raw, _fl in precomputed:
+        rw = _reweight_candidates(
+            cands_raw, beta=best_params.trend_beta, trust_threshold=best_params.trust_threshold, risk_lambda=best_params.risk_lambda
+        )
+        alloc, _ = _solve_cp_sat(rw, limits, risk_lambda=best_params.risk_lambda, time_limit_s=2.0)
+        for i, a in enumerate(rw):
+            pa = alloc.get(a["creator_id"], 0)
+            if pa == 0:
+                continue
+            wa = float(a["raw_high_views"] - a["raw_low_views"])
+            for b in rw:
+                if a["creator_id"] == b["creator_id"] or a["tier"] != b["tier"]:
+                    continue
+                pb = alloc.get(b["creator_id"], 0)
+                if pb >= pa:
+                    continue
+                ma, mb = max(a["raw_mid_views"], 1.0), max(b["raw_mid_views"], 1.0)
+                if abs(ma - mb) / max(ma, mb) > 0.25:
+                    continue
+                wb = float(b["raw_high_views"] - b["raw_low_views"])
+                if wb <= wa * 1.15:
+                    continue
+                ratio = wb / max(wa, 1.0)
+                if ratio > best_width_ratio:
+                    best_width_ratio = ratio
+                    risk_example = {
+                        "plan_date": pdate.isoformat(),
+                        "brief": b_name,
+                        "tier": a["tier"],
+                        "chosen_creator": {
+                            "creator_id": a["creator_id"],
+                            "name": a["name"],
+                            "posts": pa,
+                            "unit_cost_inr": a["unit_cost_inr"],
+                            "raw_mid_views": round(ma, 1),
+                            "raw_low_views": round(a["raw_low_views"], 1),
+                            "raw_high_views": round(a["raw_high_views"], 1),
+                            "range_width_views": round(wa, 1),
+                            "adj_obj_per_post": round(a["adj_mid_views"] - best_params.risk_lambda * a["adj_half_width"], 1),
+                            "trust_score": round(a["trust_score"], 4),
+                        },
+                        "unchosen_or_lower_creator": {
+                            "creator_id": b["creator_id"],
+                            "name": b["name"],
+                            "posts": pb,
+                            "unit_cost_inr": b["unit_cost_inr"],
+                            "raw_mid_views": round(mb, 1),
+                            "raw_low_views": round(b["raw_low_views"], 1),
+                            "raw_high_views": round(b["raw_high_views"], 1),
+                            "range_width_views": round(wb, 1),
+                            "adj_obj_per_post": round(b["adj_mid_views"] - best_params.risk_lambda * b["adj_half_width"], 1),
+                            "trust_score": round(b["trust_score"], 4),
+                        },
+                        "width_ratio": round(ratio, 2),
+                        "why": (
+                            f"Same tier ({a['tier']}) and comparable expected views ({ma:,.0f} vs {mb:,.0f}), "
+                            f"but {a['name']} has a {ratio:.2f}x narrower prediction range "
+                            f"({wa:,.0f} vs {wb:,.0f} views), giving a higher uncertainty-penalized score "
+                            f"under risk_lambda={best_params.risk_lambda}."
+                        ),
+                    }
+
     report = {
         "evaluated_on": "tuning_first_4_weeks_ONLY_final_test_untouched",
         "generated_at": datetime.now(UTC).isoformat(),
+        "selection_rule": (
+            "Among all grid points with dev_total_views >= 0.98 * max_dev_views, "
+            "pick highest risk_lambda, then highest trend_beta, then lowest trust_threshold."
+        ),
+        "max_dev_total_views": round(max_views, 1),
+        "two_pct_cutoff_views": round(cutoff_2pct, 1),
         "best_params_selected_on_dev": best_cfg,
         "tuning_grid_size": len(grid_logs),
+        "all_grid": grid_logs,
         "top_5_grid": sorted(grid_logs, key=lambda r: r["dev_total_views"], reverse=True)[:5],
+        "risk_width_example": risk_example,
         **summary,
     }
     args.results_dir.mkdir(parents=True, exist_ok=True)
@@ -497,14 +583,26 @@ def main() -> None:
 
     rep = run_final_eval(args) if args.final else run_dev_tuning(args)
     print(f"[SPENDING PLAN] evaluated_on={rep['evaluated_on']} scenarios={rep['n_scenarios']}")
-    if "best_params_selected_on_dev" in rep:
-        print(f"  Best dev params: {rep['best_params_selected_on_dev']}")
+    if "all_grid" in rep:
+        sel = rep["best_params_selected_on_dev"]
+        print(f"  Max dev views: {rep['max_dev_total_views']:,.0f} | 2% cutoff: {rep['two_pct_cutoff_views']:,.0f}")
+        print("  GRID (views | lambda | beta | trust_thr | within_2% | chosen):")
+        for g in sorted(rep["all_grid"], key=lambda r: (-r["dev_total_views"], -r["risk_lambda"], -r["trend_beta"], r["trust_threshold"])):
+            w2 = g["dev_total_views"] >= rep["two_pct_cutoff_views"]
+            is_ch = (g["risk_lambda"] == sel["risk_lambda"] and g["trend_beta"] == sel["trend_beta"] and g["trust_threshold"] == sel["trust_threshold"])
+            mark = " <-- CHOSEN" if is_ch else ""
+            print(f"    {g['dev_total_views']:12,.0f} | {g['risk_lambda']:.2f}   | {g['trend_beta']:.2f} | {g['trust_threshold']:.2f}      | {str(w2):5s}{mark}")
+        print(f"  Best dev params (2% rule): {sel}")
     for m, s in rep["methods"].items():
         print(f"  {m:24s}: total_views={s['total_views']:12,.0f} cost={s['total_cost_inr']:10,} pub={s['posts_published']}/{s['posts_bought']} ({s['publish_rate_pct']}%)")
     for k, ci in rep["bootstrap_95ci_full_minus_baseline"].items():
         print(f"  CI full - {k:20s}: diff={ci['point_diff_total']:+12,.0f} 95%CI=[{ci['ci_low']:+12,.0f}, {ci['ci_high']:+12,.0f}] (cr={ci['n_creators']})")
     st = rep["auditor_stress_test_20pct_tampered"]
     print(f"  Auditor stress (20% tampered): full={st['full_total_views']:,.0f} vs no_aud={st['no_auditor_total_views']:,.0f} | wasted INR {st['full_wasted_inr']:,} vs {st['no_auditor_wasted_inr']:,}")
+    if rep.get("risk_width_example"):
+        print(f"  RISK EXAMPLE: {rep['risk_width_example']['why']}")
+        print(f"    Chosen:   {rep['risk_width_example']['chosen_creator']}")
+        print(f"    Compared: {rep['risk_width_example']['unchosen_or_lower_creator']}")
 
 
 if __name__ == "__main__":

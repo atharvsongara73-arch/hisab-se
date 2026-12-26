@@ -11,6 +11,7 @@
   ],
   "runtime_files": [
     "deploy/creators.csv",
+    "deploy/channel_titles.json",
     "deploy/minimal_creator_posts.csv.gz",
     "backend/trained_models/influencer_intel/post_bundle.joblib",
     "backend/trained_models/influencer_intel/plan_bundle.joblib",

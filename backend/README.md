@@ -59,6 +59,12 @@ pytest -v
 
 - `DATABASE_URL` (default `sqlite:///./hisab_se.db`; PostgreSQL supported)
 - `PLANNER_MODE` (default `real`; set `mock_stub` for stub mode)
-- `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_INPUT_PRICE_PER_1M`, `GEMINI_OUTPUT_PRICE_PER_1M`
+- `GEMINI_API_KEY`, `GEMINI_MODEL` (default `gemini-3.8-flash`, Interactions API `v1`, `thinking_level="low"`, reasoning tokens billed as output)
+  - Intro pricing through `2026-12-31`: `$0.75` / 1M input, `$3.75` / 1M output (`GEMINI_INPUT_PRICE_PER_1M`, `GEMINI_OUTPUT_PRICE_PER_1M`)
+  - Standard pricing from `2027-01-01`: `$1.50` / 1M input, `$7.50` / 1M output (`GEMINI_STD_INPUT_PRICE_PER_1M`, `GEMINI_STD_OUTPUT_PRICE_PER_1M`)
 - `CORS_ORIGINS` (default `http://localhost:3000,http://localhost:5173`)
 - `FIXED_BUDGET_INR`, `MIN_CREATORS`, `MAX_MEGA_CREATORS`, `MAX_POSTS_PER_CREATOR`, `MAX_BUDGET_SHARE_PER_CREATOR`
+
+## Planner Parameter Selection Rule (Development Data Only)
+
+Because 8 development scenarios are too few to distinguish tiny differences in realized views, and the problem statement requires uncertainty to affect choices and every agent to be able to change the plan: among all `(risk_lambda, trend_beta, trust_threshold)` grid points whose total dev views are within **2%** of the best grid point (`>= 0.98 * max_dev_views`), select the one with the **highest `risk_lambda`**, then **highest `trend_beta`**, then **lowest `trust_threshold`**. Frozen values live in `backend/trained_models/planner/planner_params.json`.

@@ -1,14 +1,17 @@
 """Gemini LLM layer for HISAB SE (3 narrow jobs ONLY; never invents numbers).
 
-Jobs:
-1. parse_brief(brief_text) -> ParsedBrief (Pydantic validated)
-2. resolve_disagreement(evidence_dict) -> {resolution_code, reason}
+Uses the official Gemini Interactions API (`POST /v1/interactions`) with `gemini-3.8-flash`:
+1. parse_brief(brief_text) -> ParsedBrief (Pydantic validated, thinking_level="low")
+2. resolve_disagreement(evidence_dict) -> {resolution_code, reason} (thinking_level="low")
 3. classify_chat_action(message, context) + narrate_chat_answer(message, action, computed)
 
-Safety & reproducibility:
+Safety, pricing & reproducibility:
 - Reads GEMINI_API_KEY from environment / backend/.env (never prints or logs it).
-- Logs tokens, latency, and cost per call using configurable price table.
-- Caches responses on disk by SHA-256(model, prompt).
+- Price table (per 1M tokens, reasoning/thought tokens counted as output tokens;
+  verified against official Google AI Studio pricing docs on 2026-12-26):
+    * intro_through_2026_12_31: $0.75 input / $3.75 output
+    * standard_from_2027_01_01: $1.50 input / $7.50 output
+- Caches responses on disk by SHA-256(model, thinking_level, max_output_tokens, prompt).
 - Verifies EVERY number in LLM-generated chat replies appears in computed results;
   regenerates once if ungrounded; otherwise returns deterministic template text.
 - Falls back cleanly to deterministic parsing/templates if GEMINI_API_KEY is missing or HTTP fails.
@@ -38,9 +41,26 @@ DEFAULT_CACHE_DIR = BACKEND_ROOT / "data" / "cache" / "llm"
 # Load .env safely without ever printing values
 load_dotenv(BACKEND_ROOT / ".env", override=False)
 
-DEFAULT_GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.0-flash").strip() or "gemini-2.0-flash"
-GEMINI_INPUT_PRICE_PER_1M = float(os.getenv("GEMINI_INPUT_PRICE_PER_1M", "0.10"))
-GEMINI_OUTPUT_PRICE_PER_1M = float(os.getenv("GEMINI_OUTPUT_PRICE_PER_1M", "0.40"))
+DEFAULT_GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip() or "gemini-3.8-flash"
+
+# Official verified pricing for gemini-3.8-flash (aistudio.google.com/docs/pricing#gemini-3.8-flash)
+GEMINI_PRICE_TABLE: dict[str, dict[str, float]] = {
+    "intro_through_2026_12_31": {
+        "input_per_1m": float(os.getenv("GEMINI_INPUT_PRICE_PER_1M", "0.75")),
+        "output_per_1m": float(os.getenv("GEMINI_OUTPUT_PRICE_PER_1M", "3.75")),
+    },
+    "standard_from_2027_01_01": {
+        "input_per_1m": float(os.getenv("GEMINI_STD_INPUT_PRICE_PER_1M", "1.50")),
+        "output_per_1m": float(os.getenv("GEMINI_STD_OUTPUT_PRICE_PER_1M", "7.50")),
+    },
+}
+
+# gemini-3.8-flash does NOT support thinking_level="minimal"; lowest supported level is "low".
+LOWEST_THINKING_LEVEL = "low"
+CAP_PARSE_BRIEF_TOKENS = 512
+CAP_CLASSIFY_CHAT_TOKENS = 512
+CAP_DISAGREEMENT_TOKENS = 768
+CAP_NARRATE_TOKENS = 768
 
 
 class ParsedBrief(BaseModel):
@@ -61,8 +81,10 @@ class ChatAction(BaseModel):
 class LLMUsageTracker:
     model: str = "deterministic-fallback"
     input_tokens: int = 0
-    output_tokens: int = 0
-    total_cost_usd: float = 0.0
+    output_tokens: int = 0          # includes thought/reasoning tokens billed at output rate
+    thought_tokens: int = 0
+    total_cost_usd: float = 0.0     # intro rate through 2026-12-31
+    standard_cost_usd_2027: float = 0.0  # standard rate from 2027-01-01
     llm_ms: int = 0
     calls: int = 0
     cache_hits: int = 0
@@ -76,7 +98,9 @@ class LLMUsageTracker:
         model: str,
         input_tokens: int,
         output_tokens: int,
-        cost_usd: float,
+        thought_tokens: int,
+        cost_intro_usd: float,
+        cost_std_usd: float,
         latency_ms: int,
         cache_hit: bool,
         live: bool,
@@ -84,7 +108,9 @@ class LLMUsageTracker:
         self.calls += 1
         self.input_tokens += int(input_tokens)
         self.output_tokens += int(output_tokens)
-        self.total_cost_usd += float(cost_usd)
+        self.thought_tokens += int(thought_tokens)
+        self.total_cost_usd += float(cost_intro_usd)
+        self.standard_cost_usd_2027 += float(cost_std_usd)
         self.llm_ms += int(latency_ms)
         if cache_hit:
             self.cache_hits += 1
@@ -95,13 +121,18 @@ class LLMUsageTracker:
             "job": job,
             "model": model,
             "input_tokens": int(input_tokens),
-            "output_tokens": int(output_tokens),
-            "cost_usd": round(float(cost_usd), 6),
+            "output_tokens_incl_thought": int(output_tokens),
+            "thought_tokens": int(thought_tokens),
+            "cost_intro_usd": round(float(cost_intro_usd), 6),
+            "cost_std_2027_usd": round(float(cost_std_usd), 6),
             "latency_ms": int(latency_ms),
             "cache_hit": cache_hit,
         }
         self.logs.append(entry)
-        logger.info("llm_call job=%s model=%s in=%d out=%d cost=$%.6f ms=%d hit=%s", job, model, input_tokens, output_tokens, cost_usd, latency_ms, cache_hit)
+        logger.info(
+            "llm_call job=%s model=%s in=%d out=%d thought=%d intro=$%.6f std2027=$%.6f ms=%d hit=%s",
+            job, model, input_tokens, output_tokens, thought_tokens, cost_intro_usd, cost_std_usd, latency_ms, cache_hit,
+        )
 
     def to_cost_dict(self) -> dict[str, Any]:
         return {
@@ -131,21 +162,54 @@ def _extract_json_block(text: str) -> dict[str, Any] | None:
         return None
 
 
+def _extract_interaction_output_text(payload: dict[str, Any]) -> str:
+    """Extract trailing model_output text from an Interactions API v1 response."""
+    steps = payload.get("steps") or []
+    chunks: list[str] = []
+    for step in reversed(steps):
+        if step.get("type") != "model_output":
+            if chunks:
+                break
+            continue
+        step_texts = [
+            str(item.get("text", ""))
+            for item in (step.get("content") or [])
+            if item.get("type") == "text" and item.get("text") is not None
+        ]
+        if step_texts:
+            chunks.insert(0, "".join(step_texts))
+    return "".join(chunks)
+
+
+def _compute_dual_costs(in_tok: int, billed_out_tok: int) -> tuple[float, float]:
+    intro = GEMINI_PRICE_TABLE["intro_through_2026_12_31"]
+    std = GEMINI_PRICE_TABLE["standard_from_2027_01_01"]
+    c_intro = (in_tok / 1_000_000.0) * intro["input_per_1m"] + (billed_out_tok / 1_000_000.0) * intro["output_per_1m"]
+    c_std = (in_tok / 1_000_000.0) * std["input_per_1m"] + (billed_out_tok / 1_000_000.0) * std["output_per_1m"]
+    return c_intro, c_std
+
+
 def _call_gemini_cached(
     prompt: str,
     *,
     job: str,
     tracker: LLMUsageTracker,
     model: str = DEFAULT_GEMINI_MODEL,
+    thinking_level: str = LOWEST_THINKING_LEVEL,
+    max_output_tokens: int = CAP_NARRATE_TOKENS,
     cache_dir: Path = DEFAULT_CACHE_DIR,
-    temperature: float = 0.0,
 ) -> str | None:
-    """Invoke Gemini generateContent with disk prompt-hash cache. Never prints/logs API key."""
+    """Invoke Gemini Interactions API (`POST /v1/interactions`) with disk prompt-hash cache.
+
+    Never prints or logs API keys. Omits deprecated Gemini 2.x sampling params (temperature/top_p/top_k).
+    Counts thought/reasoning tokens as output tokens.
+    """
     api_key = _get_api_key()
     if not api_key:
         return None
 
-    digest = hashlib.sha256(f"{model}\n{prompt}".encode("utf-8")).hexdigest()
+    cache_key_str = f"{model}\n{thinking_level}\n{max_output_tokens}\n{prompt}"
+    digest = hashlib.sha256(cache_key_str.encode("utf-8")).hexdigest()
     cache_dir.mkdir(parents=True, exist_ok=True)
     cache_file = cache_dir / f"{digest}.json"
     if cache_file.exists():
@@ -156,7 +220,9 @@ def _call_gemini_cached(
                 model=cached.get("model", model),
                 input_tokens=0,
                 output_tokens=0,
-                cost_usd=0.0,
+                thought_tokens=0,
+                cost_intro_usd=0.0,
+                cost_std_usd=0.0,
                 latency_ms=0,
                 cache_hit=True,
                 live=True,
@@ -165,37 +231,52 @@ def _call_gemini_cached(
         except Exception:
             pass
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    url = "https://generativelanguage.googleapis.com/v1/interactions"
+    body = {
+        "model": model,
+        "input": prompt,
+        "store": False,
+        "generation_config": {
+            "thinking_level": thinking_level,
+            "max_output_tokens": int(max_output_tokens),
+        },
+    }
     t0 = time.perf_counter()
     try:
-        with httpx.Client(timeout=20.0) as client:
+        with httpx.Client(timeout=25.0) as client:
             resp = client.post(
                 url,
                 headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
-                json={
-                    "contents": [{"parts": [{"text": prompt}]}],
-                    "generationConfig": {"temperature": temperature, "maxOutputTokens": 600},
-                },
+                json=body,
             )
             resp.raise_for_status()
             payload = resp.json()
     except Exception as exc:
-        logger.warning("Gemini call failed for job=%s (%s); using deterministic fallback.", job, type(exc).__name__)
+        logger.warning("Gemini Interactions call failed for job=%s (%s); using deterministic fallback.", job, type(exc).__name__)
         return None
 
     elapsed_ms = int((time.perf_counter() - t0) * 1000)
-    try:
-        text = payload["candidates"][0]["content"]["parts"][0]["text"]
-    except Exception:
+    text = _extract_interaction_output_text(payload)
+    if not text:
         return None
-    usage = payload.get("usageMetadata") or {}
-    in_tok = int(usage.get("promptTokenCount", 0))
-    out_tok = int(usage.get("candidatesTokenCount", 0))
-    cost = (in_tok / 1_000_000.0) * GEMINI_INPUT_PRICE_PER_1M + (out_tok / 1_000_000.0) * GEMINI_OUTPUT_PRICE_PER_1M
+
+    usage = payload.get("usage") or {}
+    in_tok = int(usage.get("total_input_tokens", 0))
+    raw_out_tok = int(usage.get("total_output_tokens", 0))
+    thought_tok = int(usage.get("total_thought_tokens", 0))
+    # Count reasoning/thought tokens as output tokens per official pricing rules
+    billed_out_tok = raw_out_tok + thought_tok
+    c_intro, c_std = _compute_dual_costs(in_tok, billed_out_tok)
 
     try:
         cache_file.write_text(
-            json.dumps({"model": model, "text": text, "in_tok": in_tok, "out_tok": out_tok}),
+            json.dumps({
+                "model": model,
+                "text": text,
+                "in_tok": in_tok,
+                "out_tok": raw_out_tok,
+                "thought_tok": thought_tok,
+            }),
             encoding="utf-8",
         )
     except Exception:
@@ -205,13 +286,15 @@ def _call_gemini_cached(
         job=job,
         model=model,
         input_tokens=in_tok,
-        output_tokens=out_tok,
-        cost_usd=cost,
+        output_tokens=billed_out_tok,
+        thought_tokens=thought_tok,
+        cost_intro_usd=c_intro,
+        cost_std_usd=c_std,
         latency_ms=elapsed_ms,
         cache_hit=False,
         live=True,
     )
-    return str(text)
+    return text
 
 
 # ---------------------------------------------------------------------------
@@ -219,7 +302,6 @@ def _call_gemini_cached(
 # ---------------------------------------------------------------------------
 
 def _parse_inr_amount(text: str) -> int | None:
-    # Handle "6 lakh", "6.5L", "Rs 6,00,000", "INR 600000"
     m_lakh = re.search(r"(\d+(?:\.\d+)?)\s*(?:lakh|lakhs|lac|lacs|\bL\b)", text, flags=re.IGNORECASE)
     if m_lakh:
         return int(round(float(m_lakh.group(1)) * 100_000))
@@ -264,14 +346,12 @@ def _deterministic_classify_chat(message: str, known_creator_ids: list[str]) -> 
     msg = message.strip()
     low = msg.lower()
 
-    # Match explicit creator ID mention (e.g. UC... or last 8 chars)
     matched_cid = None
     for cid in known_creator_ids:
         if cid.lower() in low or (len(cid) >= 8 and cid[-8:].lower() in low):
             matched_cid = cid
             break
 
-    # 1. Why not X?
     if re.search(r"\bwhy\s+not\b|\bwhy\s+wasn['’]?t\b|\bwhy\s+excluded\b|\bwhy\s+rejected\b", low):
         if matched_cid is None:
             m = re.search(r"(?:creator|channel)\s+([A-Za-z0-9_-]+)", msg, flags=re.IGNORECASE)
@@ -279,11 +359,9 @@ def _deterministic_classify_chat(message: str, known_creator_ids: list[str]) -> 
                 matched_cid = m.group(1)
         return ChatAction(action="why_not", creator_id=matched_cid)
 
-    # 2. Risk ranking
     if re.search(r"riskiest|most risky|highest risk|risk ranking|least trusted|audit flags", low):
         return ChatAction(action="risk_ranking")
 
-    # 3. Replan overrides
     overrides: dict[str, Any] = {}
     if re.search(r"budget|cut\s+the\s+budget|reduce.*budget|lower.*budget|set.*budget|rs\.?|inr|₹|lakh", low):
         amt = _parse_inr_amount(msg)
@@ -311,7 +389,6 @@ def _deterministic_classify_chat(message: str, known_creator_ids: list[str]) -> 
             m = re.search(r"(?:remove|drop|exclude)\s+(?:creator|channel)?\s*([A-Za-z0-9_-]{3,})", msg, flags=re.IGNORECASE)
             if m:
                 tok = m.group(1)
-                # Try resolving to known creator ID or treat as avoid topic if short word
                 if tok.startswith("UC") or any(tok.lower() in c.lower() for c in known_creator_ids):
                     overrides["removed_creators"] = [tok]
                 else:
@@ -326,7 +403,6 @@ def _deterministic_classify_chat(message: str, known_creator_ids: list[str]) -> 
     if overrides:
         return ChatAction(action="replan", overrides=overrides)
 
-    # 4. Explain creator
     if matched_cid is not None and re.search(r"explain|why|about|details|tell me", low):
         return ChatAction(action="explain_creator", creator_id=matched_cid)
 
@@ -344,7 +420,13 @@ def parse_brief(brief_text: str, tracker: LLMUsageTracker) -> ParsedBrief:
         'Schema: {"goal": str, "audience": str|null, "topics": [str], "avoid": [str], "limits": {}}\n\n'
         f"Brief: {brief_text}"
     )
-    raw = _call_gemini_cached(prompt, job="parse_brief", tracker=tracker)
+    raw = _call_gemini_cached(
+        prompt,
+        job="parse_brief",
+        tracker=tracker,
+        thinking_level=LOWEST_THINKING_LEVEL,
+        max_output_tokens=CAP_PARSE_BRIEF_TOKENS,
+    )
     if raw:
         obj = _extract_json_block(raw)
         if obj:
@@ -374,7 +456,13 @@ def resolve_disagreement(
         f"allowed_codes: {json.dumps(allowed)}\n"
         f"evidence: {json.dumps(disagreement.get('evidence', {}))}"
     )
-    raw = _call_gemini_cached(prompt, job="resolve_disagreement", tracker=tracker)
+    raw = _call_gemini_cached(
+        prompt,
+        job="resolve_disagreement",
+        tracker=tracker,
+        thinking_level=LOWEST_THINKING_LEVEL,
+        max_output_tokens=CAP_DISAGREEMENT_TOKENS,
+    )
     if raw:
         obj = _extract_json_block(raw)
         if obj and str(obj.get("resolution_code", "")) in allowed and obj.get("reason"):
@@ -399,13 +487,18 @@ def classify_chat_action(
         f"Known creator IDs (sample): {json.dumps(known_creator_ids[:40])}\n"
         f"Message: {message}"
     )
-    raw = _call_gemini_cached(prompt, job="classify_chat", tracker=tracker)
+    raw = _call_gemini_cached(
+        prompt,
+        job="classify_chat",
+        tracker=tracker,
+        thinking_level=LOWEST_THINKING_LEVEL,
+        max_output_tokens=CAP_CLASSIFY_CHAT_TOKENS,
+    )
     if raw:
         obj = _extract_json_block(raw)
         if obj:
             try:
                 parsed = ChatAction.model_validate(obj)
-                # Merge deterministic safety parse if LLM missed explicit numeric overrides
                 det = _deterministic_classify_chat(message, known_creator_ids)
                 if parsed.action == "summary" and det.action != "summary":
                     return det
@@ -462,7 +555,6 @@ def verify_numbers_grounded(reply_text: str, computed_payload: dict[str, Any]) -
         rv = round(val, 4)
         if rv in allowed or float(round(val)) in allowed:
             continue
-        # Tolerate tiny rounding diffs <= 0.01% or <= 0.01
         if any(abs(val - a) <= max(0.01, 0.001 * abs(a)) for a in allowed if a != 0):
             continue
         ungrounded.append(val)
@@ -536,7 +628,13 @@ def narrate_chat_answer(
         prompt = base_prompt if attempt == 0 else (
             base_prompt + "\nWARNING: Your previous draft contained ungrounded numbers. Copy ONLY numbers present in Computed JSON."
         )
-        raw = _call_gemini_cached(prompt, job="narrate_chat", tracker=tracker)
+        raw = _call_gemini_cached(
+            prompt,
+            job="narrate_chat",
+            tracker=tracker,
+            thinking_level=LOWEST_THINKING_LEVEL,
+            max_output_tokens=CAP_NARRATE_TOKENS,
+        )
         if not raw:
             break
         ok, _bad = verify_numbers_grounded(raw, computed)
