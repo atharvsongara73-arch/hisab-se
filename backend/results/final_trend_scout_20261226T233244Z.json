@@ -1,0 +1,426 @@
+{
+  "evaluated_on": "FINAL_TEST_ONCE",
+  "only_seen_creators": true,
+  "selected_method_from_tuning": "ridge",
+  "generated_at": "2026-12-26T23:32:44.443506+00:00",
+  "methods": {
+    "holt_winters_ets": {
+      "avg_hits_top_10": 3.6,
+      "weekly_hits": [
+        3,
+        4,
+        3,
+        5,
+        3
+      ],
+      "weekly_details": [
+        {
+          "date": "2026-09-30T23:53:33.184748+00:00",
+          "eligible_topics": 69,
+          "true_top_20_count": 14,
+          "hits_at_k": 3,
+          "top_k_topics": [
+            "stream",
+            "galaxy",
+            "amazon",
+            "samsung",
+            "event",
+            "fight",
+            "survival",
+            "horror",
+            "budget",
+            "online"
+          ]
+        },
+        {
+          "date": "2026-10-07T23:53:33.184748+00:00",
+          "eligible_topics": 70,
+          "true_top_20_count": 14,
+          "hits_at_k": 4,
+          "top_k_topics": [
+            "amazon",
+            "air",
+            "budget",
+            "house",
+            "horror",
+            "survival",
+            "stream",
+            "game",
+            "setup",
+            "galaxy"
+          ]
+        },
+        {
+          "date": "2026-10-14T23:53:33.184748+00:00",
+          "eligible_topics": 73,
+          "true_top_20_count": 15,
+          "hits_at_k": 3,
+          "top_k_topics": [
+            "amazon",
+            "flipkart",
+            "air",
+            "sale",
+            "realme",
+            "house",
+            "budget",
+            "power",
+            "setup",
+            "smartphone"
+          ]
+        },
+        {
+          "date": "2026-10-21T23:53:33.184748+00:00",
+          "eligible_topics": 73,
+          "true_top_20_count": 15,
+          "hits_at_k": 5,
+          "top_k_topics": [
+            "diwali",
+            "apple",
+            "mobile",
+            "stream",
+            "amazon",
+            "house",
+            "power",
+            "setup",
+            "pubg",
+            "should"
+          ]
+        },
+        {
+          "date": "2026-10-28T23:53:33.184748+00:00",
+          "eligible_topics": 73,
+          "true_top_20_count": 15,
+          "hits_at_k": 3,
+          "top_k_topics": [
+            "house",
+            "diwali",
+            "trending",
+            "battle",
+            "game",
+            "horror",
+            "event",
+            "escape",
+            "air",
+            "apple"
+          ]
+        }
+      ]
+    },
+    "ridge": {
+      "avg_hits_top_10": 4.0,
+      "weekly_hits": [
+        3,
+        4,
+        5,
+        5,
+        3
+      ],
+      "weekly_details": [
+        {
+          "date": "2026-09-30T23:53:33.184748+00:00",
+          "eligible_topics": 69,
+          "true_top_20_count": 14,
+          "hits_at_k": 3,
+          "top_k_topics": [
+            "stream",
+            "air",
+            "galaxy",
+            "survival",
+            "good",
+            "wireless",
+            "horror",
+            "amazon",
+            "budget",
+            "online"
+          ]
+        },
+        {
+          "date": "2026-10-07T23:53:33.184748+00:00",
+          "eligible_topics": 70,
+          "true_top_20_count": 14,
+          "hits_at_k": 4,
+          "top_k_topics": [
+            "air",
+            "stream",
+            "water",
+            "budget",
+            "pubg",
+            "android",
+            "horror",
+            "survival",
+            "online",
+            "galaxy"
+          ]
+        },
+        {
+          "date": "2026-10-14T23:53:33.184748+00:00",
+          "eligible_topics": 73,
+          "true_top_20_count": 15,
+          "hits_at_k": 5,
+          "top_k_topics": [
+            "power",
+            "water",
+            "air",
+            "should",
+            "house",
+            "challenge",
+            "features",
+            "setup",
+            "pubg",
+            "budget"
+          ]
+        },
+        {
+          "date": "2026-10-21T23:53:33.184748+00:00",
+          "eligible_topics": 73,
+          "true_top_20_count": 15,
+          "hits_at_k": 5,
+          "top_k_topics": [
+            "pubg",
+            "setup",
+            "power",
+            "should",
+            "mobile",
+            "challenge",
+            "house",
+            "features",
+            "stream",
+            "escape"
+          ]
+        },
+        {
+          "date": "2026-10-28T23:53:33.184748+00:00",
+          "eligible_topics": 73,
+          "true_top_20_count": 15,
+          "hits_at_k": 3,
+          "top_k_topics": [
+            "house",
+            "trending",
+            "fight",
+            "escape",
+            "battle",
+            "should",
+            "challenge",
+            "build",
+            "horror",
+            "became"
+          ]
+        }
+      ]
+    },
+    "lightgbm": {
+      "avg_hits_top_10": 3.0,
+      "weekly_hits": [
+        1,
+        3,
+        2,
+        4,
+        5
+      ],
+      "weekly_details": [
+        {
+          "date": "2026-09-30T23:53:33.184748+00:00",
+          "eligible_topics": 69,
+          "true_top_20_count": 14,
+          "hits_at_k": 1,
+          "top_k_topics": [
+            "air",
+            "survival",
+            "android",
+            "horror",
+            "online",
+            "good",
+            "house",
+            "level",
+            "home",
+            "stream"
+          ]
+        },
+        {
+          "date": "2026-10-07T23:53:33.184748+00:00",
+          "eligible_topics": 70,
+          "true_top_20_count": 14,
+          "hits_at_k": 3,
+          "top_k_topics": [
+            "air",
+            "which",
+            "water",
+            "house",
+            "pubg",
+            "stream",
+            "budget",
+            "buying",
+            "online",
+            "game"
+          ]
+        },
+        {
+          "date": "2026-10-14T23:53:33.184748+00:00",
+          "eligible_topics": 73,
+          "true_top_20_count": 15,
+          "hits_at_k": 2,
+          "top_k_topics": [
+            "water",
+            "which",
+            "battery",
+            "air",
+            "should",
+            "house",
+            "online",
+            "features",
+            "horror",
+            "realme"
+          ]
+        },
+        {
+          "date": "2026-10-21T23:53:33.184748+00:00",
+          "eligible_topics": 73,
+          "true_top_20_count": 15,
+          "hits_at_k": 4,
+          "top_k_topics": [
+            "should",
+            "pubg",
+            "power",
+            "house",
+            "stream",
+            "setup",
+            "fight",
+            "features",
+            "escape",
+            "game"
+          ]
+        },
+        {
+          "date": "2026-10-28T23:53:33.184748+00:00",
+          "eligible_topics": 73,
+          "true_top_20_count": 15,
+          "hits_at_k": 5,
+          "top_k_topics": [
+            "house",
+            "trending",
+            "battle",
+            "escape",
+            "should",
+            "challenge",
+            "build",
+            "minecraft",
+            "old",
+            "guide"
+          ]
+        }
+      ]
+    },
+    "baseline_last_month_fastest": {
+      "avg_hits_top_10": 0.8,
+      "weekly_hits": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "weekly_details": [
+        {
+          "date": "2026-09-30T23:53:33.184748+00:00",
+          "eligible_topics": 69,
+          "true_top_20_count": 14,
+          "hits_at_k": 1,
+          "top_k_topics": [
+            "iphone",
+            "event",
+            "tips",
+            "fight",
+            "old",
+            "battle",
+            "apple",
+            "buying",
+            "viral",
+            "samsung"
+          ]
+        },
+        {
+          "date": "2026-10-07T23:53:33.184748+00:00",
+          "eligible_topics": 70,
+          "true_top_20_count": 14,
+          "hits_at_k": 1,
+          "top_k_topics": [
+            "sale",
+            "flipkart",
+            "event",
+            "samsung",
+            "iphone",
+            "amazon",
+            "tips",
+            "apple",
+            "power",
+            "life"
+          ]
+        },
+        {
+          "date": "2026-10-14T23:53:33.184748+00:00",
+          "eligible_topics": 73,
+          "true_top_20_count": 15,
+          "hits_at_k": 1,
+          "top_k_topics": [
+            "amazon",
+            "sale",
+            "flipkart",
+            "life",
+            "event",
+            "samsung",
+            "samsung_galaxy",
+            "king",
+            "stream",
+            "car"
+          ]
+        },
+        {
+          "date": "2026-10-21T23:53:33.184748+00:00",
+          "eligible_topics": 73,
+          "true_top_20_count": 15,
+          "hits_at_k": 1,
+          "top_k_topics": [
+            "amazon",
+            "sale",
+            "flipkart",
+            "special",
+            "king",
+            "buying",
+            "life",
+            "smart",
+            "wireless",
+            "diwali"
+          ]
+        },
+        {
+          "date": "2026-10-28T23:53:33.184748+00:00",
+          "eligible_topics": 73,
+          "true_top_20_count": 15,
+          "hits_at_k": 0,
+          "top_k_topics": [
+            "amazon",
+            "flipkart",
+            "sale",
+            "worth",
+            "diwali",
+            "wireless",
+            "special",
+            "smart",
+            "unboxing",
+            "test"
+          ]
+        }
+      ]
+    },
+    "random_choice_simulated": {
+      "avg_hits_top_10": 2.021,
+      "weekly_expected": [
+        1.998,
+        2.009,
+        2.017,
+        1.992,
+        2.091
+      ]
+    }
+  }
+}
