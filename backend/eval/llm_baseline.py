@@ -3,16 +3,26 @@
 Samples 200 final-test posts (100 seen, 100 unseen; caps cleanly if fewer unseen posts
 have 10+ allowed earlier posts) with a fixed seed, builds anonymized prompts containing
 ONLY caption, publish date, and the same 10 allowed earlier post view results (NO creator
-name, NO channel_id, NO follower count), queries an OpenAI-compatible endpoint using
-LLM_API_KEY / LLM_BASE_URL / LLM_MODEL from the environment (never printing the key),
-and saves prompts, answers, parsed predictions, metrics, and cost to results/.
+name, NO channel_id, NO follower count), and queries Gemini via the Interactions API
+(`POST https://generativelanguage.googleapis.com/v1/interactions`) using:
+- `GEMINI_API_KEY` from env / backend/.env (never printed or logged)
+- `GEMINI_MODEL` (default: `gemini-3.8-flash`)
+- The model's **default** thinking level (omits `thinking_level` unless overridden; `medium` on `gemini-3.8-flash`)
+- Exponential backoff retries on transient HTTP 429 / 503 / transport errors
+- Disk prompt-hash cache under `data/cache/llm_baseline/` so interrupted runs resume cleanly
+
+Saves model name, thinking level, prompts, raw answers, parsed predictions, metrics,
+token breakdown (including reasoning/thought tokens billed as output), and dual cost
+estimates (intro through 2026-12-31 and standard from 2027-01-01) to `results/`.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
+import random
 import re
 import sys
 import time
@@ -30,12 +40,21 @@ if str(BACKEND_ROOT) not in sys.path:
 
 from eval.metrics import interval_coverage, interval_width, mae
 from eval.splits import build_evaluation_splits
+from services.llm import (
+    DEFAULT_GEMINI_MODEL,
+    GEMINI_PRICE_TABLE,
+    _compute_dual_costs,
+    _extract_interaction_output_text,
+)
 
 DEFAULT_PARQUET = BACKEND_ROOT / "data" / "processed" / "youtube_videos.parquet"
 DEFAULT_UNSEEN = BACKEND_ROOT / "data" / "unseen_creators.json"
 DEFAULT_RESULTS_DIR = BACKEND_ROOT / "results"
+DEFAULT_CACHE_DIR = BACKEND_ROOT / "data" / "cache" / "llm_baseline"
+INTERACTIONS_URL = "https://generativelanguage.googleapis.com/v1/interactions"
 MIN_LAG_DAYS = 7
 HISTORY_K = 10
+RETRYABLE_STATUS_CODES = frozenset({429, 503})
 
 
 def _build_anonymized_prompt(caption: str, published_at: str, earlier_10_views: list[int]) -> str:
@@ -122,27 +141,128 @@ def _parse_json_answer(text: str) -> dict | None:
         return None
 
 
+def _compute_metrics(records: list[dict]) -> dict:
+    valid = [r for r in records if r.get("parsed") is not None]
+    if not valid:
+        return {"n_valid": 0, "mae": None, "coverage_80": None, "mean_width": None}
+    y_true = np.array([r["y_true"] for r in valid], dtype=float)
+    y_low = np.array([r["parsed"]["y_low"] for r in valid], dtype=float)
+    y_mid = np.array([r["parsed"]["y_mid"] for r in valid], dtype=float)
+    y_high = np.array([r["parsed"]["y_high"] for r in valid], dtype=float)
+    return {
+        "n_valid": len(valid),
+        "mae": round(mae(y_true, y_mid), 5),
+        "coverage_80": round(interval_coverage(y_true, y_low, y_high), 5),
+        "mean_width": round(interval_width(y_low, y_high)["mean_width"], 5),
+    }
+
+
+def _call_gemini_with_retry_and_cache(
+    client: httpx.Client,
+    *,
+    api_key: str,
+    model_name: str,
+    prompt: str,
+    thinking_level: str,
+    max_output_tokens: int,
+    cache_dir: Path,
+    max_retries: int = 5,
+    base_backoff_s: float = 2.0,
+) -> dict:
+    """Query Gemini Interactions API with disk cache resume and 429/503 exponential backoff."""
+    cache_key = f"{model_name}\n{thinking_level}\n{max_output_tokens}\n{prompt}"
+    digest = hashlib.sha256(cache_key.encode("utf-8")).hexdigest()
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    cache_file = cache_dir / f"{digest}.json"
+    if cache_file.exists():
+        cached = json.loads(cache_file.read_text(encoding="utf-8"))
+        cached["cache_hit"] = True
+        return cached
+
+    gen_cfg: dict = {"max_output_tokens": int(max_output_tokens)}
+    # Fair baseline: omit thinking_level when set to "default" so the model uses its native default
+    if thinking_level != "default":
+        gen_cfg["thinking_level"] = thinking_level
+
+    body = {
+        "model": model_name,
+        "input": prompt,
+        "store": False,
+        "generation_config": gen_cfg,
+    }
+    headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
+
+    last_err = ""
+    for attempt in range(max_retries + 1):
+        try:
+            resp = client.post(INTERACTIONS_URL, headers=headers, json=body)
+            if resp.status_code in RETRYABLE_STATUS_CODES:
+                last_err = f"HTTP {resp.status_code}"
+                if attempt < max_retries:
+                    retry_after = resp.headers.get("Retry-After")
+                    delay = (
+                        float(retry_after)
+                        if retry_after and retry_after.replace(".", "", 1).isdigit()
+                        else base_backoff_s * (2 ** attempt) + random.uniform(0.0, 0.5)
+                    )
+                    time.sleep(min(delay, 60.0))
+                    continue
+                raise RuntimeError(f"Exhausted {max_retries} retries on {last_err}")
+            resp.raise_for_status()
+            payload = resp.json()
+            answer = _extract_interaction_output_text(payload)
+            usage = payload.get("usage") or {}
+            entry = {
+                "model": model_name,
+                "thinking_level": thinking_level,
+                "raw_answer": answer,
+                "input_tokens": int(usage.get("total_input_tokens", 0)),
+                "output_tokens": int(usage.get("total_output_tokens", 0)),
+                "thought_tokens": int(usage.get("total_thought_tokens", 0)),
+                "status_code": int(resp.status_code),
+                "cache_hit": False,
+            }
+            cache_file.write_text(json.dumps(entry), encoding="utf-8")
+            return entry
+        except (httpx.TimeoutException, httpx.TransportError) as exc:
+            last_err = type(exc).__name__
+            if attempt < max_retries:
+                time.sleep(min(base_backoff_s * (2 ** attempt) + random.uniform(0.0, 0.5), 60.0))
+                continue
+            raise RuntimeError(f"Exhausted {max_retries} retries on {last_err}") from exc
+
+    raise RuntimeError(f"Gemini call failed: {last_err}")
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run zero-shot LLM baseline on 200 final-test posts.")
+    parser = argparse.ArgumentParser(description="Run zero-shot Gemini baseline on 200 final-test posts.")
     parser.add_argument("--input", type=Path, default=DEFAULT_PARQUET)
     parser.add_argument("--unseen-json", type=Path, default=DEFAULT_UNSEEN)
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS_DIR)
+    parser.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
+    parser.add_argument("--model", type=str, default="")
+    parser.add_argument(
+        "--thinking-level",
+        type=str,
+        default="default",
+        choices=("default", "low", "medium", "high"),
+        help="Use 'default' for a fair baseline (model native default; 'medium' on gemini-3.8-flash).",
+    )
+    parser.add_argument("--max-output-tokens", type=int, default=2048)
+    parser.add_argument("--max-retries", type=int, default=5)
     parser.add_argument("--seed", type=int, default=2027)
     parser.add_argument("--n-seen", type=int, default=100)
     parser.add_argument("--n-unseen", type=int, default=100)
-    parser.add_argument("--input-cost-per-1m", type=float, default=0.15)
-    parser.add_argument("--output-cost-per-1m", type=float, default=0.60)
     args = parser.parse_args()
 
     load_dotenv(BACKEND_ROOT / ".env", override=False)
-    api_key = os.getenv("LLM_API_KEY", "").strip()
-    base_url = os.getenv("LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")
-    model_name = os.getenv("LLM_MODEL", "gpt-4o-mini").strip()
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    model_name = args.model.strip() or os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
 
     if not api_key or api_key.upper().startswith(("PASTE_", "YOUR_")):
         raise SystemExit(
-            "ERROR: LLM_API_KEY is not set in environment or backend/.env. "
-            "Configure LLM_API_KEY (and optional LLM_BASE_URL / LLM_MODEL) before running."
+            "ERROR: GEMINI_API_KEY is not set in environment or backend/.env. "
+            "Configure GEMINI_API_KEY before running."
         )
 
     raw = pd.read_parquet(args.input)
@@ -157,34 +277,42 @@ def main() -> None:
         seed=args.seed,
     )
 
+    recorded_thinking = (
+        f"default (model native; medium on {model_name})"
+        if args.thinking_level == "default"
+        else args.thinking_level
+    )
     records: list[dict] = []
     total_in_tok = 0
     total_out_tok = 0
+    total_thought_tok = 0
+    cache_hits = 0
     started = time.perf_counter()
 
-    with httpx.Client(
-        base_url=base_url,
-        timeout=30.0,
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-    ) as client:
-        for item in sample:
+    with httpx.Client(timeout=45.0) as client:
+        for idx, item in enumerate(sample, start=1):
             prompt = _build_anonymized_prompt(
                 item["caption"], item["published_at"], item["earlier_10_views"]
             )
-            resp = client.post(
-                "/chat/completions",
-                json={
-                    "model": model_name,
-                    "temperature": 0.0,
-                    "messages": [{"role": "user", "content": prompt}],
-                },
+            entry = _call_gemini_with_retry_and_cache(
+                client,
+                api_key=api_key,
+                model_name=model_name,
+                prompt=prompt,
+                thinking_level=args.thinking_level,
+                max_output_tokens=args.max_output_tokens,
+                cache_dir=args.cache_dir,
+                max_retries=args.max_retries,
             )
-            resp.raise_for_status()
-            payload = resp.json()
-            answer = payload["choices"][0]["message"]["content"]
-            usage = payload.get("usage") or {}
-            total_in_tok += int(usage.get("prompt_tokens", 0))
-            total_out_tok += int(usage.get("completion_tokens", 0))
+            in_t = int(entry.get("input_tokens", 0))
+            out_t = int(entry.get("output_tokens", 0))
+            th_t = int(entry.get("thought_tokens", 0))
+            total_in_tok += in_t
+            total_out_tok += out_t
+            total_thought_tok += th_t
+            if entry.get("cache_hit"):
+                cache_hits += 1
+            answer = str(entry.get("raw_answer", ""))
             parsed = _parse_json_answer(answer)
 
             records.append(
@@ -195,39 +323,49 @@ def main() -> None:
                     "prompt": prompt,
                     "raw_answer": answer,
                     "parsed": parsed,
+                    "input_tokens": in_t,
+                    "output_tokens": out_t,
+                    "thought_tokens": th_t,
+                    "cache_hit": bool(entry.get("cache_hit", False)),
                 }
             )
+            if idx % 20 == 0 or idx == len(sample):
+                print(f"  Progress: {idx}/{len(sample)} (cache_hits={cache_hits})", flush=True)
 
-    total_cost_usd = (
-        (total_in_tok / 1_000_000.0) * args.input_cost_per_1m
-        + (total_out_tok / 1_000_000.0) * args.output_cost_per_1m
-    )
-    valid = [r for r in records if r["parsed"] is not None]
-    y_true = np.array([r["y_true"] for r in valid])
-    y_low = np.array([r["parsed"]["y_low"] for r in valid])
-    y_mid = np.array([r["parsed"]["y_mid"] for r in valid])
-    y_high = np.array([r["parsed"]["y_high"] for r in valid])
+    # Count reasoning/thought tokens as output tokens per official pricing
+    billed_out_tok = total_out_tok + total_thought_tok
+    cost_intro_usd, cost_std_usd = _compute_dual_costs(total_in_tok, billed_out_tok)
+
+    seen_records = [r for r in records if not r["is_unseen"]]
+    unseen_records = [r for r in records if r["is_unseen"]]
 
     ts = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     out_path = args.results_dir / f"llm_baseline_{ts}.json"
     args.results_dir.mkdir(parents=True, exist_ok=True)
     result = {
         "model": model_name,
-        "base_url": base_url,
+        "api_endpoint": INTERACTIONS_URL,
+        "thinking_level": recorded_thinking,
+        "max_output_tokens": int(args.max_output_tokens),
+        "price_table_per_1m_usd": GEMINI_PRICE_TABLE,
         "seed": args.seed,
         "n_requested_seen": args.n_seen,
         "n_requested_unseen": args.n_unseen,
         "n_total_evaluated": len(records),
-        "n_parsed_valid": len(valid),
+        "n_cache_hits": cache_hits,
+        "prompt_template": _build_anonymized_prompt("<CAPTION>", "<PUBLISHED_AT_UTC>", [0] * HISTORY_K),
         "metrics": {
-            "mae": round(mae(y_true, y_mid), 5) if len(valid) else None,
-            "coverage_80": round(interval_coverage(y_true, y_low, y_high), 5) if len(valid) else None,
-            "mean_width": round(interval_width(y_low, y_high)["mean_width"], 5) if len(valid) else None,
+            "all": _compute_metrics(records),
+            "seen": _compute_metrics(seen_records),
+            "unseen": _compute_metrics(unseen_records),
         },
         "usage": {
-            "prompt_tokens": total_in_tok,
-            "completion_tokens": total_out_tok,
-            "estimated_cost_usd": round(total_cost_usd, 6),
+            "total_input_tokens": total_in_tok,
+            "total_output_tokens_raw": total_out_tok,
+            "total_thought_tokens": total_thought_tok,
+            "total_billed_output_tokens": billed_out_tok,
+            "estimated_cost_intro_usd_through_2026_12_31": round(cost_intro_usd, 6),
+            "estimated_cost_std_usd_from_2027_01_01": round(cost_std_usd, 6),
         },
         "elapsed_seconds": round(time.perf_counter() - started, 2),
         "records": records,
