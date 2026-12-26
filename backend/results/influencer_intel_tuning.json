@@ -1,0 +1,2576 @@
+{
+  "evaluated_on": "train_and_tuning_ONLY_final_test_untouched",
+  "generated_at": "2026-12-26T01:21:00.792158+00:00",
+  "split_dates": {
+    "train_end_exclusive": "2026-08-05T23:53:33.184748+00:00",
+    "tuning_start": "2026-08-05T23:53:33.184748+00:00",
+    "tuning_end_exclusive": "2026-09-30T23:53:33.184748+00:00",
+    "final_test_start": "2026-09-30T23:53:33.184748+00:00",
+    "final_test_end_inclusive": "2026-11-25T23:53:33.184748+00:00"
+  },
+  "row_counts_scored_ge_10_allowed": {
+    "train_seen": 21943,
+    "tuning_seen": 1419,
+    "tuning_unseen_readonly": 139
+  },
+  "models": {
+    "post": {
+      "mode": "post",
+      "model_version": "lgbm-cqr-post-v1",
+      "feature_count": 64,
+      "best_trial": {
+        "trial": 6,
+        "age_weight": true,
+        "n_estimators": 350,
+        "learning_rate": 0.03,
+        "num_leaves": 31,
+        "min_child_samples": 40,
+        "subsample": 0.85,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 5.0
+      },
+      "q_hat_full_tuning": 0.13147,
+      "baseline_interval_train": {
+        "low_q10": -1.36352,
+        "high_q90": 1.43084,
+        "width": 2.79436
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "age_weight": false,
+          "params": {
+            "n_estimators": 250,
+            "learning_rate": 0.03,
+            "num_leaves": 15,
+            "min_child_samples": 40,
+            "subsample": 0.85,
+            "colsample_bytree": 0.85,
+            "reg_lambda": 2.0
+          },
+          "tuning_seen_mae": 0.73721,
+          "tuning_seen_oof_cov": 0.80197,
+          "tuning_seen_oof_width": 2.3503,
+          "q_hat_full_tuning": 0.08363
+        },
+        {
+          "trial": 2,
+          "age_weight": false,
+          "params": {
+            "n_estimators": 350,
+            "learning_rate": 0.03,
+            "num_leaves": 31,
+            "min_child_samples": 40,
+            "subsample": 0.85,
+            "colsample_bytree": 0.8,
+            "reg_lambda": 5.0
+          },
+          "tuning_seen_mae": 0.73009,
+          "tuning_seen_oof_cov": 0.79774,
+          "tuning_seen_oof_width": 2.30683,
+          "q_hat_full_tuning": 0.13216
+        },
+        {
+          "trial": 3,
+          "age_weight": false,
+          "params": {
+            "n_estimators": 300,
+            "learning_rate": 0.025,
+            "num_leaves": 15,
+            "min_child_samples": 80,
+            "subsample": 0.8,
+            "colsample_bytree": 0.75,
+            "reg_lambda": 10.0
+          },
+          "tuning_seen_mae": 0.73793,
+          "tuning_seen_oof_cov": 0.79845,
+          "tuning_seen_oof_width": 2.33887,
+          "q_hat_full_tuning": 0.07629
+        },
+        {
+          "trial": 4,
+          "age_weight": false,
+          "params": {
+            "n_estimators": 400,
+            "learning_rate": 0.02,
+            "num_leaves": 23,
+            "min_child_samples": 60,
+            "subsample": 0.8,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 8.0
+          },
+          "tuning_seen_mae": 0.73555,
+          "tuning_seen_oof_cov": 0.79986,
+          "tuning_seen_oof_width": 2.32052,
+          "q_hat_full_tuning": 0.10344
+        },
+        {
+          "trial": 5,
+          "age_weight": true,
+          "params": {
+            "n_estimators": 250,
+            "learning_rate": 0.03,
+            "num_leaves": 15,
+            "min_child_samples": 40,
+            "subsample": 0.85,
+            "colsample_bytree": 0.85,
+            "reg_lambda": 2.0
+          },
+          "tuning_seen_mae": 0.73074,
+          "tuning_seen_oof_cov": 0.79774,
+          "tuning_seen_oof_width": 2.32821,
+          "q_hat_full_tuning": 0.08388
+        },
+        {
+          "trial": 6,
+          "age_weight": true,
+          "params": {
+            "n_estimators": 350,
+            "learning_rate": 0.03,
+            "num_leaves": 31,
+            "min_child_samples": 40,
+            "subsample": 0.85,
+            "colsample_bytree": 0.8,
+            "reg_lambda": 5.0
+          },
+          "tuning_seen_mae": 0.72778,
+          "tuning_seen_oof_cov": 0.80056,
+          "tuning_seen_oof_width": 2.29378,
+          "q_hat_full_tuning": 0.13147
+        },
+        {
+          "trial": 7,
+          "age_weight": true,
+          "params": {
+            "n_estimators": 300,
+            "learning_rate": 0.025,
+            "num_leaves": 15,
+            "min_child_samples": 80,
+            "subsample": 0.8,
+            "colsample_bytree": 0.75,
+            "reg_lambda": 10.0
+          },
+          "tuning_seen_mae": 0.73532,
+          "tuning_seen_oof_cov": 0.80127,
+          "tuning_seen_oof_width": 2.32591,
+          "q_hat_full_tuning": 0.07469
+        },
+        {
+          "trial": 8,
+          "age_weight": true,
+          "params": {
+            "n_estimators": 400,
+            "learning_rate": 0.02,
+            "num_leaves": 23,
+            "min_child_samples": 60,
+            "subsample": 0.8,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 8.0
+          },
+          "tuning_seen_mae": 0.7329,
+          "tuning_seen_oof_cov": 0.80127,
+          "tuning_seen_oof_width": 2.31545,
+          "q_hat_full_tuning": 0.099
+        },
+        {
+          "trial": 9,
+          "age_weight": false,
+          "params": {
+            "n_estimators": 200,
+            "learning_rate": 0.04,
+            "num_leaves": 12,
+            "min_child_samples": 100,
+            "subsample": 0.8,
+            "colsample_bytree": 0.8,
+            "reg_lambda": 12.0
+          },
+          "tuning_seen_mae": 0.73605,
+          "tuning_seen_oof_cov": 0.80197,
+          "tuning_seen_oof_width": 2.35539,
+          "q_hat_full_tuning": 0.06482
+        },
+        {
+          "trial": 10,
+          "age_weight": true,
+          "params": {
+            "n_estimators": 200,
+            "learning_rate": 0.04,
+            "num_leaves": 12,
+            "min_child_samples": 100,
+            "subsample": 0.8,
+            "colsample_bytree": 0.8,
+            "reg_lambda": 12.0
+          },
+          "tuning_seen_mae": 0.73371,
+          "tuning_seen_oof_cov": 0.80056,
+          "tuning_seen_oof_width": 2.34398,
+          "q_hat_full_tuning": 0.06988
+        },
+        {
+          "trial": 11,
+          "age_weight": true,
+          "params": {
+            "n_estimators": 500,
+            "learning_rate": 0.015,
+            "num_leaves": 15,
+            "min_child_samples": 60,
+            "subsample": 0.85,
+            "colsample_bytree": 0.75,
+            "reg_lambda": 6.0
+          },
+          "tuning_seen_mae": 0.73449,
+          "tuning_seen_oof_cov": 0.79915,
+          "tuning_seen_oof_width": 2.31115,
+          "q_hat_full_tuning": 0.07165
+        },
+        {
+          "trial": 12,
+          "age_weight": false,
+          "params": {
+            "n_estimators": 500,
+            "learning_rate": 0.015,
+            "num_leaves": 15,
+            "min_child_samples": 60,
+            "subsample": 0.85,
+            "colsample_bytree": 0.75,
+            "reg_lambda": 6.0
+          },
+          "tuning_seen_mae": 0.73696,
+          "tuning_seen_oof_cov": 0.79704,
+          "tuning_seen_oof_width": 2.34622,
+          "q_hat_full_tuning": 0.08269
+        },
+        {
+          "trial": 13,
+          "age_weight": true,
+          "params": {
+            "n_estimators": 300,
+            "learning_rate": 0.03,
+            "num_leaves": 9,
+            "min_child_samples": 50,
+            "subsample": 0.9,
+            "colsample_bytree": 0.8,
+            "reg_lambda": 15.0
+          },
+          "tuning_seen_mae": 0.73613,
+          "tuning_seen_oof_cov": 0.79986,
+          "tuning_seen_oof_width": 2.35319,
+          "q_hat_full_tuning": 0.07679
+        },
+        {
+          "trial": 14,
+          "age_weight": false,
+          "params": {
+            "n_estimators": 300,
+            "learning_rate": 0.03,
+            "num_leaves": 9,
+            "min_child_samples": 50,
+            "subsample": 0.9,
+            "colsample_bytree": 0.8,
+            "reg_lambda": 15.0
+          },
+          "tuning_seen_mae": 0.73811,
+          "tuning_seen_oof_cov": 0.79986,
+          "tuning_seen_oof_width": 2.39041,
+          "q_hat_full_tuning": 0.09036
+        },
+        {
+          "trial": 15,
+          "age_weight": true,
+          "params": {
+            "n_estimators": 350,
+            "learning_rate": 0.02,
+            "num_leaves": 31,
+            "min_child_samples": 100,
+            "subsample": 0.75,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 10.0
+          },
+          "tuning_seen_mae": 0.72838,
+          "tuning_seen_oof_cov": 0.79774,
+          "tuning_seen_oof_width": 2.29795,
+          "q_hat_full_tuning": 0.09359
+        },
+        {
+          "trial": 16,
+          "age_weight": false,
+          "params": {
+            "n_estimators": 350,
+            "learning_rate": 0.02,
+            "num_leaves": 31,
+            "min_child_samples": 100,
+            "subsample": 0.75,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 10.0
+          },
+          "tuning_seen_mae": 0.73108,
+          "tuning_seen_oof_cov": 0.80127,
+          "tuning_seen_oof_width": 2.31855,
+          "q_hat_full_tuning": 0.0964
+        }
+      ],
+      "tuning_seen_oof_cqr": {
+        "n_rows": 1419,
+        "n_creators": 182,
+        "mae": {
+          "point_estimate": 0.72778,
+          "ci_low": 0.6516,
+          "ci_high": 0.81655,
+          "n_creators": 182,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "rmse": 1.03821,
+        "baseline_mae": {
+          "point_estimate": 0.77296,
+          "ci_low": 0.69113,
+          "ci_high": 0.86414,
+          "n_creators": 182,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "mae_improvement_vs_baseline": {
+          "point_estimate": 0.04518,
+          "ci_low": 0.0227,
+          "ci_high": 0.06849,
+          "n_creators": 182,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "coverage_80": {
+          "point_estimate": 0.80056,
+          "ci_low": 0.77463,
+          "ci_high": 0.82596,
+          "n_creators": 182,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "baseline_coverage_80": 0.84778,
+        "mean_width": 2.29378,
+        "median_width": 2.17061,
+        "baseline_mean_width": 2.79436,
+        "range_check": {
+          "coverage": 0.80056,
+          "coverage_in_75_85_pct": true,
+          "mean_width": 2.29378,
+          "baseline_mean_width": 2.79436,
+          "narrower_than_baseline": true
+        },
+        "views_mae": 306352.8,
+        "error_by_follower_band": {
+          "nano": {
+            "n_rows": 229,
+            "n_creators": 30,
+            "mae": 1.23049,
+            "baseline_mae": 1.26128,
+            "coverage_80": 0.71616,
+            "mean_width": 3.20775
+          },
+          "micro": {
+            "n_rows": 90,
+            "n_creators": 16,
+            "mae": 1.06427,
+            "baseline_mae": 1.06997,
+            "coverage_80": 0.8,
+            "mean_width": 3.16413
+          },
+          "mid": {
+            "n_rows": 154,
+            "n_creators": 24,
+            "mae": 0.6528,
+            "baseline_mae": 0.72731,
+            "coverage_80": 0.80519,
+            "mean_width": 2.3142
+          },
+          "macro": {
+            "n_rows": 264,
+            "n_creators": 32,
+            "mae": 0.57919,
+            "baseline_mae": 0.58367,
+            "coverage_80": 0.81818,
+            "mean_width": 2.02999
+          },
+          "mega": {
+            "n_rows": 682,
+            "n_creators": 80,
+            "mae": 0.58903,
+            "baseline_mae": 0.65339,
+            "coverage_80": 0.82111,
+            "mean_width": 1.96954
+          }
+        },
+        "worst_20_posts": [
+          {
+            "channel_id": "UCYuw9o9B-7WAU8wUIhtvlqA",
+            "video_id": "LqS5YBFeNls",
+            "follower_tier": "nano",
+            "published_at": "2026-09-03 12:30:02+00:00",
+            "y_true": 6.162,
+            "y_pred_mid": -0.6626,
+            "abs_err": 6.8246,
+            "views_true": 9012.0,
+            "views_pred_mid": 8.8,
+            "usual_views": 18.0
+          },
+          {
+            "channel_id": "UCYuw9o9B-7WAU8wUIhtvlqA",
+            "video_id": "9LZlQpFY9kY",
+            "follower_tier": "nano",
+            "published_at": "2026-09-07 12:30:06+00:00",
+            "y_true": 6.1625,
+            "y_pred_mid": -0.581,
+            "abs_err": 6.7436,
+            "views_true": 9017.0,
+            "views_pred_mid": 9.6,
+            "usual_views": 18.0
+          },
+          {
+            "channel_id": "UCYuw9o9B-7WAU8wUIhtvlqA",
+            "video_id": "E8m11Yf06kI",
+            "follower_tier": "nano",
+            "published_at": "2026-09-05 12:30:02+00:00",
+            "y_true": 4.8425,
+            "y_pred_mid": -0.8092,
+            "abs_err": 5.6517,
+            "views_true": 2408.0,
+            "views_pred_mid": 7.5,
+            "usual_views": 18.0
+          },
+          {
+            "channel_id": "UCYuw9o9B-7WAU8wUIhtvlqA",
+            "video_id": "IabTaL_mJlU",
+            "follower_tier": "nano",
+            "published_at": "2026-09-01 12:30:21+00:00",
+            "y_true": 4.3273,
+            "y_pred_mid": -0.6958,
+            "abs_err": 5.023,
+            "views_true": 1438.0,
+            "views_pred_mid": 8.5,
+            "usual_views": 18.0
+          },
+          {
+            "channel_id": "UCYuw9o9B-7WAU8wUIhtvlqA",
+            "video_id": "a_8t2Xq8w2c",
+            "follower_tier": "nano",
+            "published_at": "2026-08-31 12:30:34+00:00",
+            "y_true": 4.6004,
+            "y_pred_mid": -0.2772,
+            "abs_err": 4.8777,
+            "views_true": 1890.0,
+            "views_pred_mid": 13.4,
+            "usual_views": 18.0
+          },
+          {
+            "channel_id": "UCYuw9o9B-7WAU8wUIhtvlqA",
+            "video_id": "gyzC4pGtFeo",
+            "follower_tier": "nano",
+            "published_at": "2026-09-02 12:30:21+00:00",
+            "y_true": 4.1178,
+            "y_pred_mid": -0.6787,
+            "abs_err": 4.7965,
+            "views_true": 1166.0,
+            "views_pred_mid": 8.6,
+            "usual_views": 18.0
+          },
+          {
+            "channel_id": "UCW2WdwvnFsYSF_CDhPoUWgA",
+            "video_id": "eVHPGi8x6rI",
+            "follower_tier": "mid",
+            "published_at": "2026-09-02 02:37:51+00:00",
+            "y_true": 4.2804,
+            "y_pred_mid": 0.1133,
+            "abs_err": 4.1671,
+            "views_true": 19258.0,
+            "views_pred_mid": 297.5,
+            "usual_views": 265.5
+          },
+          {
+            "channel_id": "UCvi9Dc-CnRgK61JdhOj4waA",
+            "video_id": "idYg3uofpAg",
+            "follower_tier": "micro",
+            "published_at": "2026-09-05 16:31:37+00:00",
+            "y_true": 3.2388,
+            "y_pred_mid": -0.7008,
+            "abs_err": 3.9396,
+            "views_true": 12088.0,
+            "views_pred_mid": 234.2,
+            "usual_views": 473.0
+          },
+          {
+            "channel_id": "UCrBn3FAEn5tqyjuvkC2yDXQ",
+            "video_id": "z4rhyAyDM6s",
+            "follower_tier": "nano",
+            "published_at": "2026-09-19 11:08:22+00:00",
+            "y_true": 3.3557,
+            "y_pred_mid": -0.4454,
+            "abs_err": 3.8011,
+            "views_true": 85.0,
+            "views_pred_mid": 0.9,
+            "usual_views": 2.0
+          },
+          {
+            "channel_id": "UChaPuzNXSJ0_hXjcqc937UA",
+            "video_id": "AupczNeMPKo",
+            "follower_tier": "nano",
+            "published_at": "2026-09-16 09:15:20+00:00",
+            "y_true": 2.7811,
+            "y_pred_mid": -0.9727,
+            "abs_err": 3.7537,
+            "views_true": 74233.0,
+            "views_pred_mid": 1738.3,
+            "usual_views": 4599.5
+          },
+          {
+            "channel_id": "UCYuw9o9B-7WAU8wUIhtvlqA",
+            "video_id": "7WjFg3NfC-w",
+            "follower_tier": "nano",
+            "published_at": "2026-09-09 12:30:03+00:00",
+            "y_true": 5.4126,
+            "y_pred_mid": 1.8469,
+            "abs_err": 3.5657,
+            "views_true": 4259.0,
+            "views_pred_mid": 119.5,
+            "usual_views": 18.0
+          },
+          {
+            "channel_id": "UCVWKhSqkNsr601Cuwwov0eA",
+            "video_id": "HrJyPLBJmI0",
+            "follower_tier": "nano",
+            "published_at": "2026-08-30 14:30:19+00:00",
+            "y_true": 4.1062,
+            "y_pred_mid": 0.5433,
+            "abs_err": 3.5628,
+            "views_true": 12658.0,
+            "views_pred_mid": 358.0,
+            "usual_views": 207.5
+          },
+          {
+            "channel_id": "UCF-XzL_eDeU31Q7fC52OlBw",
+            "video_id": "twXnRK8hlEo",
+            "follower_tier": "macro",
+            "published_at": "2026-09-15 19:17:01+00:00",
+            "y_true": 3.5518,
+            "y_pred_mid": 0.0085,
+            "abs_err": 3.5433,
+            "views_true": 887462.0,
+            "views_pred_mid": 25663.6,
+            "usual_views": 25446.0
+          },
+          {
+            "channel_id": "UCVWKhSqkNsr601Cuwwov0eA",
+            "video_id": "71F3ayTdq38",
+            "follower_tier": "nano",
+            "published_at": "2026-09-30 15:02:09+00:00",
+            "y_true": 3.1991,
+            "y_pred_mid": -0.3175,
+            "abs_err": 3.5165,
+            "views_true": 16531.0,
+            "views_pred_mid": 490.0,
+            "usual_views": 673.5
+          },
+          {
+            "channel_id": "UC8JbinwkM-xkCYoJ5_-hUOw",
+            "video_id": "njaH2I5jM1U",
+            "follower_tier": "micro",
+            "published_at": "2026-09-08 12:30:23+00:00",
+            "y_true": -3.6158,
+            "y_pred_mid": -0.3029,
+            "abs_err": 3.3129,
+            "views_true": 311.0,
+            "views_pred_mid": 8567.6,
+            "usual_views": 11599.5
+          },
+          {
+            "channel_id": "UCxhpaXReXopS4nAYQci4hmA",
+            "video_id": "H_VYTB31YrI",
+            "follower_tier": "mega",
+            "published_at": "2026-08-13 11:17:40+00:00",
+            "y_true": -3.4971,
+            "y_pred_mid": -0.2201,
+            "abs_err": 3.277,
+            "views_true": 13897.0,
+            "views_pred_mid": 368229.9,
+            "usual_views": 458885.5
+          },
+          {
+            "channel_id": "UCYuw9o9B-7WAU8wUIhtvlqA",
+            "video_id": "FAgBzKnRKUM",
+            "follower_tier": "nano",
+            "published_at": "2026-09-24 12:30:29+00:00",
+            "y_true": -3.0432,
+            "y_pred_mid": 0.1704,
+            "abs_err": 3.2136,
+            "views_true": 158.0,
+            "views_pred_mid": 3953.0,
+            "usual_views": 3333.5
+          },
+          {
+            "channel_id": "UCwqRbrFn1CMyL0LJMFwrWwQ",
+            "video_id": "s8j3IBdmd8c",
+            "follower_tier": "micro",
+            "published_at": "2026-08-11 11:04:40+00:00",
+            "y_true": -3.5426,
+            "y_pred_mid": -0.3787,
+            "abs_err": 3.1639,
+            "views_true": 337.0,
+            "views_pred_mid": 7996.9,
+            "usual_views": 11679.5
+          },
+          {
+            "channel_id": "UCiU7uMCF_bN23Albndbid5A",
+            "video_id": "FghCGy0ILSs",
+            "follower_tier": "nano",
+            "published_at": "2026-09-11 17:23:14+00:00",
+            "y_true": -3.5221,
+            "y_pred_mid": -0.4411,
+            "abs_err": 3.081,
+            "views_true": 102.0,
+            "views_pred_mid": 2242.3,
+            "usual_views": 3486.0
+          },
+          {
+            "channel_id": "UCsvdf1uLzZxM2YEajOIkMWA",
+            "video_id": "inzezmDFPY0",
+            "follower_tier": "nano",
+            "published_at": "2026-08-29 14:13:01+00:00",
+            "y_true": 3.1029,
+            "y_pred_mid": 0.065,
+            "abs_err": 3.0378,
+            "views_true": 934.0,
+            "views_pred_mid": 43.8,
+            "usual_views": 41.0
+          }
+        ]
+      },
+      "tuning_unseen_readonly_all_posts": {
+        "n_rows": 139,
+        "n_creators": 18,
+        "mae": {
+          "point_estimate": 0.68727,
+          "ci_low": 0.5248,
+          "ci_high": 0.91387,
+          "n_creators": 18,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "rmse": 0.94607,
+        "baseline_mae": {
+          "point_estimate": 0.67062,
+          "ci_low": 0.53071,
+          "ci_high": 0.89109,
+          "n_creators": 18,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "mae_improvement_vs_baseline": {
+          "point_estimate": -0.01665,
+          "ci_low": -0.0637,
+          "ci_high": 0.03003,
+          "n_creators": 18,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "coverage_80": {
+          "point_estimate": 0.8777,
+          "ci_low": 0.79686,
+          "ci_high": 0.94341,
+          "n_creators": 18,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "baseline_coverage_80": 0.8705,
+        "mean_width": 2.20636,
+        "median_width": 2.07773,
+        "baseline_mean_width": 2.79436,
+        "range_check": {
+          "coverage": 0.8777,
+          "coverage_in_75_85_pct": false,
+          "mean_width": 2.20636,
+          "baseline_mean_width": 2.79436,
+          "narrower_than_baseline": true
+        },
+        "views_mae": 92625.5,
+        "error_by_follower_band": {
+          "nano": {
+            "n_rows": 16,
+            "n_creators": 3,
+            "mae": 1.36312,
+            "baseline_mae": 1.33612,
+            "coverage_80": 0.6875,
+            "mean_width": 3.44737
+          },
+          "mid": {
+            "n_rows": 24,
+            "n_creators": 5,
+            "mae": 0.67786,
+            "baseline_mae": 0.63435,
+            "coverage_80": 0.95833,
+            "mean_width": 2.72195
+          },
+          "macro": {
+            "n_rows": 79,
+            "n_creators": 6,
+            "mae": 0.65071,
+            "baseline_mae": 0.62775,
+            "coverage_80": 0.86076,
+            "mean_width": 1.93033
+          },
+          "mega": {
+            "n_rows": 20,
+            "n_creators": 4,
+            "mae": 0.30228,
+            "baseline_mae": 0.35105,
+            "coverage_80": 1.0,
+            "mean_width": 1.68519
+          }
+        },
+        "worst_20_posts": [
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "jLoUx6Wwk-k",
+            "follower_tier": "nano",
+            "published_at": "2026-09-06 06:30:21+00:00",
+            "y_true": 2.5636,
+            "y_pred_mid": -0.4242,
+            "abs_err": 2.9878,
+            "views_true": 45834.0,
+            "views_pred_mid": 2309.1,
+            "usual_views": 3529.5
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "zK80NE5Ad1c",
+            "follower_tier": "nano",
+            "published_at": "2026-08-23 05:54:50+00:00",
+            "y_true": 2.695,
+            "y_pred_mid": -0.0309,
+            "abs_err": 2.7259,
+            "views_true": 28078.0,
+            "views_pred_mid": 1837.9,
+            "usual_views": 1895.5
+          },
+          {
+            "channel_id": "UCdeJlHk-RSdQebybkibfAyA",
+            "video_id": "QuGeGY-3S2w",
+            "follower_tier": "macro",
+            "published_at": "2026-09-21 06:55:33+00:00",
+            "y_true": -2.3477,
+            "y_pred_mid": -0.0013,
+            "abs_err": 2.3463,
+            "views_true": 5178.0,
+            "views_pred_mid": 54105.8,
+            "usual_views": 54176.5
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "fuOu-JK4XtY",
+            "follower_tier": "nano",
+            "published_at": "2026-09-13 05:30:09+00:00",
+            "y_true": 2.5705,
+            "y_pred_mid": 0.2272,
+            "abs_err": 2.3433,
+            "views_true": 46149.0,
+            "views_pred_mid": 4430.1,
+            "usual_views": 3529.5
+          },
+          {
+            "channel_id": "UCOdJ9OLE8mdz78IeqMaDNEw",
+            "video_id": "s0iuUyjFvXg",
+            "follower_tier": "macro",
+            "published_at": "2026-08-12 04:00:10+00:00",
+            "y_true": 2.2177,
+            "y_pred_mid": 0.0068,
+            "abs_err": 2.2109,
+            "views_true": 2620674.0,
+            "views_pred_mid": 287235.7,
+            "usual_views": 285289.0
+          },
+          {
+            "channel_id": "UCdeJlHk-RSdQebybkibfAyA",
+            "video_id": "YrKOKXU9zkQ",
+            "follower_tier": "macro",
+            "published_at": "2026-09-17 11:58:07+00:00",
+            "y_true": -2.077,
+            "y_pred_mid": 0.1023,
+            "abs_err": 2.1793,
+            "views_true": 6788.0,
+            "views_pred_mid": 60013.1,
+            "usual_views": 54176.5
+          },
+          {
+            "channel_id": "UCWcvwGgwP5wDQd2HpZgraiQ",
+            "video_id": "jW0lKCyD46c",
+            "follower_tier": "macro",
+            "published_at": "2026-09-30 13:36:57+00:00",
+            "y_true": -1.4447,
+            "y_pred_mid": 0.7104,
+            "abs_err": 2.1551,
+            "views_true": 10421.0,
+            "views_pred_mid": 89928.4,
+            "usual_views": 44196.0
+          },
+          {
+            "channel_id": "UCqmR71aNswGjC3cKkMsJNEA",
+            "video_id": "4Td7nTPRpA4",
+            "follower_tier": "mid",
+            "published_at": "2026-08-06 15:30:36+00:00",
+            "y_true": -1.7024,
+            "y_pred_mid": 0.385,
+            "abs_err": 2.0874,
+            "views_true": 2128.0,
+            "views_pred_mid": 17167.8,
+            "usual_views": 11681.0
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "XerBPT9eNPs",
+            "follower_tier": "nano",
+            "published_at": "2026-08-16 01:43:30+00:00",
+            "y_true": -2.0426,
+            "y_pred_mid": 0.023,
+            "abs_err": 2.0656,
+            "views_true": 286.0,
+            "views_pred_mid": 2263.4,
+            "usual_views": 2212.0
+          },
+          {
+            "channel_id": "UCdeJlHk-RSdQebybkibfAyA",
+            "video_id": "yTcj_ZQq-5c",
+            "follower_tier": "macro",
+            "published_at": "2026-09-18 06:26:36+00:00",
+            "y_true": -2.0225,
+            "y_pred_mid": 0.0153,
+            "abs_err": 2.0378,
+            "views_true": 7168.0,
+            "views_pred_mid": 55013.6,
+            "usual_views": 54176.5
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "ho9FbAw3yEs",
+            "follower_tier": "nano",
+            "published_at": "2026-09-15 07:30:28+00:00",
+            "y_true": 1.8481,
+            "y_pred_mid": -0.1743,
+            "abs_err": 2.0224,
+            "views_true": 22409.0,
+            "views_pred_mid": 2964.7,
+            "usual_views": 3529.5
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "Ibx7lNaY-LM",
+            "follower_tier": "nano",
+            "published_at": "2026-08-21 03:13:47+00:00",
+            "y_true": 2.2798,
+            "y_pred_mid": 0.2714,
+            "abs_err": 2.0085,
+            "views_true": 21631.0,
+            "views_pred_mid": 2901.9,
+            "usual_views": 2212.0
+          },
+          {
+            "channel_id": "UCeua5U7euBG7qs8xJaSVy3Q",
+            "video_id": "mIH11zSr-ac",
+            "follower_tier": "macro",
+            "published_at": "2026-09-18 23:39:30+00:00",
+            "y_true": 1.6771,
+            "y_pred_mid": -0.2878,
+            "abs_err": 1.965,
+            "views_true": 170082.0,
+            "views_pred_mid": 23837.5,
+            "usual_views": 31789.0
+          },
+          {
+            "channel_id": "UCbqjNSNncLmHIOfoCgSzhoQ",
+            "video_id": "_tjxTGGZ_LI",
+            "follower_tier": "macro",
+            "published_at": "2026-08-23 19:37:06+00:00",
+            "y_true": 1.4087,
+            "y_pred_mid": -0.4432,
+            "abs_err": 1.8518,
+            "views_true": 85579.0,
+            "views_pred_mid": 13430.5,
+            "usual_views": 20920.5
+          },
+          {
+            "channel_id": "UCOdJ9OLE8mdz78IeqMaDNEw",
+            "video_id": "U6ENTI1n_MY",
+            "follower_tier": "macro",
+            "published_at": "2026-08-14 04:00:21+00:00",
+            "y_true": 1.8341,
+            "y_pred_mid": 0.0563,
+            "abs_err": 1.7778,
+            "views_true": 1742743.0,
+            "views_pred_mid": 294552.8,
+            "usual_views": 278424.0
+          },
+          {
+            "channel_id": "UCbqjNSNncLmHIOfoCgSzhoQ",
+            "video_id": "EDvsQrSfYAo",
+            "follower_tier": "macro",
+            "published_at": "2026-08-29 09:09:43+00:00",
+            "y_true": 1.5968,
+            "y_pred_mid": -0.1209,
+            "abs_err": 1.7177,
+            "views_true": 99953.0,
+            "views_pred_mid": 17938.2,
+            "usual_views": 20244.0
+          },
+          {
+            "channel_id": "UCWcvwGgwP5wDQd2HpZgraiQ",
+            "video_id": "4ryJjkLK8C4",
+            "follower_tier": "macro",
+            "published_at": "2026-08-15 13:00:10+00:00",
+            "y_true": 1.7482,
+            "y_pred_mid": 0.0881,
+            "abs_err": 1.6601,
+            "views_true": 253872.0,
+            "views_pred_mid": 48266.4,
+            "usual_views": 44196.0
+          },
+          {
+            "channel_id": "UCbqjNSNncLmHIOfoCgSzhoQ",
+            "video_id": "RjLNiJsTp58",
+            "follower_tier": "macro",
+            "published_at": "2026-08-14 00:58:28+00:00",
+            "y_true": 1.5426,
+            "y_pred_mid": -0.1118,
+            "abs_err": 1.6545,
+            "views_true": 98758.0,
+            "views_pred_mid": 18881.3,
+            "usual_views": 21115.5
+          },
+          {
+            "channel_id": "UCqmR71aNswGjC3cKkMsJNEA",
+            "video_id": "4QolCsJ3BYY",
+            "follower_tier": "mid",
+            "published_at": "2026-09-02 15:30:09+00:00",
+            "y_true": 1.1291,
+            "y_pred_mid": -0.4077,
+            "abs_err": 1.5368,
+            "views_true": 30969.0,
+            "views_pred_mid": 6659.8,
+            "usual_views": 10012.5
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "P5OjsbHNb_8",
+            "follower_tier": "nano",
+            "published_at": "2026-09-18 07:30:12+00:00",
+            "y_true": 1.3383,
+            "y_pred_mid": -0.1934,
+            "abs_err": 1.5317,
+            "views_true": 13459.0,
+            "views_pred_mid": 2908.6,
+            "usual_views": 3529.5
+          }
+        ]
+      },
+      "tuning_unseen_readonly_latest_3": {
+        "n_rows": 139,
+        "n_creators": 18,
+        "mae": {
+          "point_estimate": 0.68565,
+          "ci_low": 0.53561,
+          "ci_high": 0.93149,
+          "n_creators": 18,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "rmse": 0.93826,
+        "baseline_mae": {
+          "point_estimate": 0.67062,
+          "ci_low": 0.53071,
+          "ci_high": 0.89109,
+          "n_creators": 18,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "mae_improvement_vs_baseline": {
+          "point_estimate": -0.01503,
+          "ci_low": -0.06532,
+          "ci_high": 0.03688,
+          "n_creators": 18,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "coverage_80": {
+          "point_estimate": 0.76978,
+          "ci_low": 0.66017,
+          "ci_high": 0.86667,
+          "n_creators": 18,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "baseline_coverage_80": 0.8705,
+        "mean_width": 1.96972,
+        "median_width": 1.69339,
+        "baseline_mean_width": 2.79436,
+        "range_check": {
+          "coverage": 0.76978,
+          "coverage_in_75_85_pct": true,
+          "mean_width": 1.96972,
+          "baseline_mean_width": 2.79436,
+          "narrower_than_baseline": true
+        },
+        "views_mae": 101582.9,
+        "error_by_follower_band": {
+          "nano": {
+            "n_rows": 16,
+            "n_creators": 3,
+            "mae": 1.48264,
+            "baseline_mae": 1.33612,
+            "coverage_80": 0.5,
+            "mean_width": 2.94813
+          },
+          "mid": {
+            "n_rows": 24,
+            "n_creators": 5,
+            "mae": 0.72183,
+            "baseline_mae": 0.63435,
+            "coverage_80": 0.79167,
+            "mean_width": 2.49995
+          },
+          "macro": {
+            "n_rows": 79,
+            "n_creators": 6,
+            "mae": 0.60863,
+            "baseline_mae": 0.62775,
+            "coverage_80": 0.78481,
+            "mean_width": 1.72068
+          },
+          "mega": {
+            "n_rows": 20,
+            "n_creators": 4,
+            "mae": 0.3089,
+            "baseline_mae": 0.35105,
+            "coverage_80": 0.9,
+            "mean_width": 1.53445
+          }
+        },
+        "worst_20_posts": [
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "jLoUx6Wwk-k",
+            "follower_tier": "nano",
+            "published_at": "2026-09-06 06:30:21+00:00",
+            "y_true": 2.5636,
+            "y_pred_mid": -0.4076,
+            "abs_err": 2.9712,
+            "views_true": 45834.0,
+            "views_pred_mid": 2347.7,
+            "usual_views": 3529.5
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "zK80NE5Ad1c",
+            "follower_tier": "nano",
+            "published_at": "2026-08-23 05:54:50+00:00",
+            "y_true": 2.695,
+            "y_pred_mid": -0.0969,
+            "abs_err": 2.7919,
+            "views_true": 28078.0,
+            "views_pred_mid": 1720.4,
+            "usual_views": 1895.5
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "fuOu-JK4XtY",
+            "follower_tier": "nano",
+            "published_at": "2026-09-13 05:30:09+00:00",
+            "y_true": 2.5705,
+            "y_pred_mid": -0.1084,
+            "abs_err": 2.6789,
+            "views_true": 46149.0,
+            "views_pred_mid": 3166.7,
+            "usual_views": 3529.5
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "ho9FbAw3yEs",
+            "follower_tier": "nano",
+            "published_at": "2026-09-15 07:30:28+00:00",
+            "y_true": 1.8481,
+            "y_pred_mid": -0.4409,
+            "abs_err": 2.289,
+            "views_true": 22409.0,
+            "views_pred_mid": 2270.6,
+            "usual_views": 3529.5
+          },
+          {
+            "channel_id": "UCdeJlHk-RSdQebybkibfAyA",
+            "video_id": "QuGeGY-3S2w",
+            "follower_tier": "macro",
+            "published_at": "2026-09-21 06:55:33+00:00",
+            "y_true": -2.3477,
+            "y_pred_mid": -0.1582,
+            "abs_err": 2.1895,
+            "views_true": 5178.0,
+            "views_pred_mid": 46250.2,
+            "usual_views": 54176.5
+          },
+          {
+            "channel_id": "UCOdJ9OLE8mdz78IeqMaDNEw",
+            "video_id": "s0iuUyjFvXg",
+            "follower_tier": "macro",
+            "published_at": "2026-08-12 04:00:10+00:00",
+            "y_true": 2.2177,
+            "y_pred_mid": 0.1405,
+            "abs_err": 2.0772,
+            "views_true": 2620674.0,
+            "views_pred_mid": 328324.3,
+            "usual_views": 285289.0
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "Ibx7lNaY-LM",
+            "follower_tier": "nano",
+            "published_at": "2026-08-21 03:13:47+00:00",
+            "y_true": 2.2798,
+            "y_pred_mid": 0.3029,
+            "abs_err": 1.9769,
+            "views_true": 21631.0,
+            "views_pred_mid": 2994.9,
+            "usual_views": 2212.0
+          },
+          {
+            "channel_id": "UCdeJlHk-RSdQebybkibfAyA",
+            "video_id": "YrKOKXU9zkQ",
+            "follower_tier": "macro",
+            "published_at": "2026-09-17 11:58:07+00:00",
+            "y_true": -2.077,
+            "y_pred_mid": -0.1338,
+            "abs_err": 1.9431,
+            "views_true": 6788.0,
+            "views_pred_mid": 47390.8,
+            "usual_views": 54176.5
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "XerBPT9eNPs",
+            "follower_tier": "nano",
+            "published_at": "2026-08-16 01:43:30+00:00",
+            "y_true": -2.0426,
+            "y_pred_mid": -0.1224,
+            "abs_err": 1.9202,
+            "views_true": 286.0,
+            "views_pred_mid": 1957.0,
+            "usual_views": 2212.0
+          },
+          {
+            "channel_id": "UC4cyLu9jcjv_H_lwywRn9CQ",
+            "video_id": "WMfceyOmdI4",
+            "follower_tier": "nano",
+            "published_at": "2026-08-23 23:04:07+00:00",
+            "y_true": -1.5946,
+            "y_pred_mid": 0.2929,
+            "abs_err": 1.8875,
+            "views_true": 60.0,
+            "views_pred_mid": 401.8,
+            "usual_views": 299.5
+          },
+          {
+            "channel_id": "UCqmR71aNswGjC3cKkMsJNEA",
+            "video_id": "4Td7nTPRpA4",
+            "follower_tier": "mid",
+            "published_at": "2026-08-06 15:30:36+00:00",
+            "y_true": -1.7024,
+            "y_pred_mid": 0.1186,
+            "abs_err": 1.821,
+            "views_true": 2128.0,
+            "views_pred_mid": 13151.9,
+            "usual_views": 11681.0
+          },
+          {
+            "channel_id": "UCqmR71aNswGjC3cKkMsJNEA",
+            "video_id": "4QolCsJ3BYY",
+            "follower_tier": "mid",
+            "published_at": "2026-09-02 15:30:09+00:00",
+            "y_true": 1.1291,
+            "y_pred_mid": -0.69,
+            "abs_err": 1.8191,
+            "views_true": 30969.0,
+            "views_pred_mid": 5021.7,
+            "usual_views": 10012.5
+          },
+          {
+            "channel_id": "UCdeJlHk-RSdQebybkibfAyA",
+            "video_id": "yTcj_ZQq-5c",
+            "follower_tier": "macro",
+            "published_at": "2026-09-18 06:26:36+00:00",
+            "y_true": -2.0225,
+            "y_pred_mid": -0.2104,
+            "abs_err": 1.8121,
+            "views_true": 7168.0,
+            "views_pred_mid": 43898.2,
+            "usual_views": 54176.5
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "P5OjsbHNb_8",
+            "follower_tier": "nano",
+            "published_at": "2026-09-18 07:30:12+00:00",
+            "y_true": 1.3383,
+            "y_pred_mid": -0.4322,
+            "abs_err": 1.7704,
+            "views_true": 13459.0,
+            "views_pred_mid": 2290.7,
+            "usual_views": 3529.5
+          },
+          {
+            "channel_id": "UCOdJ9OLE8mdz78IeqMaDNEw",
+            "video_id": "U6ENTI1n_MY",
+            "follower_tier": "macro",
+            "published_at": "2026-08-14 04:00:21+00:00",
+            "y_true": 1.8341,
+            "y_pred_mid": 0.1175,
+            "abs_err": 1.7165,
+            "views_true": 1742743.0,
+            "views_pred_mid": 313147.3,
+            "usual_views": 278424.0
+          },
+          {
+            "channel_id": "UCbqjNSNncLmHIOfoCgSzhoQ",
+            "video_id": "_tjxTGGZ_LI",
+            "follower_tier": "macro",
+            "published_at": "2026-08-23 19:37:06+00:00",
+            "y_true": 1.4087,
+            "y_pred_mid": -0.2509,
+            "abs_err": 1.6596,
+            "views_true": 85579.0,
+            "views_pred_mid": 16278.1,
+            "usual_views": 20920.5
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "Gd3-1EmLX8k",
+            "follower_tier": "nano",
+            "published_at": "2026-08-30 06:08:25+00:00",
+            "y_true": 1.2891,
+            "y_pred_mid": -0.3369,
+            "abs_err": 1.626,
+            "views_true": 9062.0,
+            "views_pred_mid": 1781.9,
+            "usual_views": 2496.0
+          },
+          {
+            "channel_id": "UCWcvwGgwP5wDQd2HpZgraiQ",
+            "video_id": "4ryJjkLK8C4",
+            "follower_tier": "macro",
+            "published_at": "2026-08-15 13:00:10+00:00",
+            "y_true": 1.7482,
+            "y_pred_mid": 0.1556,
+            "abs_err": 1.5925,
+            "views_true": 253872.0,
+            "views_pred_mid": 51638.9,
+            "usual_views": 44196.0
+          },
+          {
+            "channel_id": "UCeua5U7euBG7qs8xJaSVy3Q",
+            "video_id": "mIH11zSr-ac",
+            "follower_tier": "macro",
+            "published_at": "2026-09-18 23:39:30+00:00",
+            "y_true": 1.6771,
+            "y_pred_mid": 0.0916,
+            "abs_err": 1.5855,
+            "views_true": 170082.0,
+            "views_pred_mid": 34838.9,
+            "usual_views": 31789.0
+          },
+          {
+            "channel_id": "UCbqjNSNncLmHIOfoCgSzhoQ",
+            "video_id": "RjLNiJsTp58",
+            "follower_tier": "macro",
+            "published_at": "2026-08-14 00:58:28+00:00",
+            "y_true": 1.5426,
+            "y_pred_mid": -0.0277,
+            "abs_err": 1.5703,
+            "views_true": 98758.0,
+            "views_pred_mid": 20539.6,
+            "usual_views": 21115.5
+          }
+        ]
+      }
+    },
+    "plan": {
+      "mode": "plan",
+      "model_version": "lgbm-cqr-plan-v1",
+      "feature_count": 41,
+      "best_trial": {
+        "trial": 8,
+        "age_weight": true,
+        "n_estimators": 400,
+        "learning_rate": 0.02,
+        "num_leaves": 23,
+        "min_child_samples": 60,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 8.0
+      },
+      "q_hat_full_tuning": 0.10011,
+      "baseline_interval_train": {
+        "low_q10": -1.36352,
+        "high_q90": 1.43084,
+        "width": 2.79436
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "age_weight": false,
+          "params": {
+            "n_estimators": 250,
+            "learning_rate": 0.03,
+            "num_leaves": 15,
+            "min_child_samples": 40,
+            "subsample": 0.85,
+            "colsample_bytree": 0.85,
+            "reg_lambda": 2.0
+          },
+          "tuning_seen_mae": 0.75157,
+          "tuning_seen_oof_cov": 0.80127,
+          "tuning_seen_oof_width": 2.39553,
+          "q_hat_full_tuning": 0.09351
+        },
+        {
+          "trial": 2,
+          "age_weight": false,
+          "params": {
+            "n_estimators": 350,
+            "learning_rate": 0.03,
+            "num_leaves": 31,
+            "min_child_samples": 40,
+            "subsample": 0.85,
+            "colsample_bytree": 0.8,
+            "reg_lambda": 5.0
+          },
+          "tuning_seen_mae": 0.74707,
+          "tuning_seen_oof_cov": 0.80056,
+          "tuning_seen_oof_width": 2.35949,
+          "q_hat_full_tuning": 0.14119
+        },
+        {
+          "trial": 3,
+          "age_weight": false,
+          "params": {
+            "n_estimators": 300,
+            "learning_rate": 0.025,
+            "num_leaves": 15,
+            "min_child_samples": 80,
+            "subsample": 0.8,
+            "colsample_bytree": 0.75,
+            "reg_lambda": 10.0
+          },
+          "tuning_seen_mae": 0.75007,
+          "tuning_seen_oof_cov": 0.80056,
+          "tuning_seen_oof_width": 2.36883,
+          "q_hat_full_tuning": 0.07108
+        },
+        {
+          "trial": 4,
+          "age_weight": false,
+          "params": {
+            "n_estimators": 400,
+            "learning_rate": 0.02,
+            "num_leaves": 23,
+            "min_child_samples": 60,
+            "subsample": 0.8,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 8.0
+          },
+          "tuning_seen_mae": 0.75269,
+          "tuning_seen_oof_cov": 0.80197,
+          "tuning_seen_oof_width": 2.36576,
+          "q_hat_full_tuning": 0.10275
+        },
+        {
+          "trial": 5,
+          "age_weight": true,
+          "params": {
+            "n_estimators": 250,
+            "learning_rate": 0.03,
+            "num_leaves": 15,
+            "min_child_samples": 40,
+            "subsample": 0.85,
+            "colsample_bytree": 0.85,
+            "reg_lambda": 2.0
+          },
+          "tuning_seen_mae": 0.74746,
+          "tuning_seen_oof_cov": 0.79986,
+          "tuning_seen_oof_width": 2.35328,
+          "q_hat_full_tuning": 0.07794
+        },
+        {
+          "trial": 6,
+          "age_weight": true,
+          "params": {
+            "n_estimators": 350,
+            "learning_rate": 0.03,
+            "num_leaves": 31,
+            "min_child_samples": 40,
+            "subsample": 0.85,
+            "colsample_bytree": 0.8,
+            "reg_lambda": 5.0
+          },
+          "tuning_seen_mae": 0.74661,
+          "tuning_seen_oof_cov": 0.80127,
+          "tuning_seen_oof_width": 2.34214,
+          "q_hat_full_tuning": 0.13603
+        },
+        {
+          "trial": 7,
+          "age_weight": true,
+          "params": {
+            "n_estimators": 300,
+            "learning_rate": 0.025,
+            "num_leaves": 15,
+            "min_child_samples": 80,
+            "subsample": 0.8,
+            "colsample_bytree": 0.75,
+            "reg_lambda": 10.0
+          },
+          "tuning_seen_mae": 0.74684,
+          "tuning_seen_oof_cov": 0.80127,
+          "tuning_seen_oof_width": 2.35625,
+          "q_hat_full_tuning": 0.07017
+        },
+        {
+          "trial": 8,
+          "age_weight": true,
+          "params": {
+            "n_estimators": 400,
+            "learning_rate": 0.02,
+            "num_leaves": 23,
+            "min_child_samples": 60,
+            "subsample": 0.8,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 8.0
+          },
+          "tuning_seen_mae": 0.74584,
+          "tuning_seen_oof_cov": 0.80056,
+          "tuning_seen_oof_width": 2.3415,
+          "q_hat_full_tuning": 0.10011
+        },
+        {
+          "trial": 9,
+          "age_weight": false,
+          "params": {
+            "n_estimators": 200,
+            "learning_rate": 0.04,
+            "num_leaves": 12,
+            "min_child_samples": 100,
+            "subsample": 0.8,
+            "colsample_bytree": 0.8,
+            "reg_lambda": 12.0
+          },
+          "tuning_seen_mae": 0.74851,
+          "tuning_seen_oof_cov": 0.79704,
+          "tuning_seen_oof_width": 2.36472,
+          "q_hat_full_tuning": 0.07386
+        },
+        {
+          "trial": 10,
+          "age_weight": true,
+          "params": {
+            "n_estimators": 200,
+            "learning_rate": 0.04,
+            "num_leaves": 12,
+            "min_child_samples": 100,
+            "subsample": 0.8,
+            "colsample_bytree": 0.8,
+            "reg_lambda": 12.0
+          },
+          "tuning_seen_mae": 0.74649,
+          "tuning_seen_oof_cov": 0.80197,
+          "tuning_seen_oof_width": 2.36132,
+          "q_hat_full_tuning": 0.06692
+        },
+        {
+          "trial": 11,
+          "age_weight": true,
+          "params": {
+            "n_estimators": 500,
+            "learning_rate": 0.015,
+            "num_leaves": 15,
+            "min_child_samples": 60,
+            "subsample": 0.85,
+            "colsample_bytree": 0.75,
+            "reg_lambda": 6.0
+          },
+          "tuning_seen_mae": 0.74662,
+          "tuning_seen_oof_cov": 0.80056,
+          "tuning_seen_oof_width": 2.35628,
+          "q_hat_full_tuning": 0.0743
+        },
+        {
+          "trial": 12,
+          "age_weight": false,
+          "params": {
+            "n_estimators": 500,
+            "learning_rate": 0.015,
+            "num_leaves": 15,
+            "min_child_samples": 60,
+            "subsample": 0.85,
+            "colsample_bytree": 0.75,
+            "reg_lambda": 6.0
+          },
+          "tuning_seen_mae": 0.75147,
+          "tuning_seen_oof_cov": 0.80056,
+          "tuning_seen_oof_width": 2.35676,
+          "q_hat_full_tuning": 0.07018
+        },
+        {
+          "trial": 13,
+          "age_weight": true,
+          "params": {
+            "n_estimators": 300,
+            "learning_rate": 0.03,
+            "num_leaves": 9,
+            "min_child_samples": 50,
+            "subsample": 0.9,
+            "colsample_bytree": 0.8,
+            "reg_lambda": 15.0
+          },
+          "tuning_seen_mae": 0.74763,
+          "tuning_seen_oof_cov": 0.80056,
+          "tuning_seen_oof_width": 2.38234,
+          "q_hat_full_tuning": 0.07751
+        },
+        {
+          "trial": 14,
+          "age_weight": false,
+          "params": {
+            "n_estimators": 300,
+            "learning_rate": 0.03,
+            "num_leaves": 9,
+            "min_child_samples": 50,
+            "subsample": 0.9,
+            "colsample_bytree": 0.8,
+            "reg_lambda": 15.0
+          },
+          "tuning_seen_mae": 0.75197,
+          "tuning_seen_oof_cov": 0.79915,
+          "tuning_seen_oof_width": 2.3716,
+          "q_hat_full_tuning": 0.07344
+        },
+        {
+          "trial": 15,
+          "age_weight": true,
+          "params": {
+            "n_estimators": 350,
+            "learning_rate": 0.02,
+            "num_leaves": 31,
+            "min_child_samples": 100,
+            "subsample": 0.75,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 10.0
+          },
+          "tuning_seen_mae": 0.74633,
+          "tuning_seen_oof_cov": 0.79915,
+          "tuning_seen_oof_width": 2.34994,
+          "q_hat_full_tuning": 0.10246
+        },
+        {
+          "trial": 16,
+          "age_weight": false,
+          "params": {
+            "n_estimators": 350,
+            "learning_rate": 0.02,
+            "num_leaves": 31,
+            "min_child_samples": 100,
+            "subsample": 0.75,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 10.0
+          },
+          "tuning_seen_mae": 0.74929,
+          "tuning_seen_oof_cov": 0.79774,
+          "tuning_seen_oof_width": 2.34178,
+          "q_hat_full_tuning": 0.09376
+        }
+      ],
+      "tuning_seen_oof_cqr": {
+        "n_rows": 1419,
+        "n_creators": 182,
+        "mae": {
+          "point_estimate": 0.74584,
+          "ci_low": 0.66779,
+          "ci_high": 0.83641,
+          "n_creators": 182,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "rmse": 1.0668,
+        "baseline_mae": {
+          "point_estimate": 0.77296,
+          "ci_low": 0.69113,
+          "ci_high": 0.86414,
+          "n_creators": 182,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "mae_improvement_vs_baseline": {
+          "point_estimate": 0.02712,
+          "ci_low": 0.00843,
+          "ci_high": 0.04828,
+          "n_creators": 182,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "coverage_80": {
+          "point_estimate": 0.80056,
+          "ci_low": 0.77662,
+          "ci_high": 0.8244,
+          "n_creators": 182,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "baseline_coverage_80": 0.84778,
+        "mean_width": 2.3415,
+        "median_width": 2.21341,
+        "baseline_mean_width": 2.79436,
+        "range_check": {
+          "coverage": 0.80056,
+          "coverage_in_75_85_pct": true,
+          "mean_width": 2.3415,
+          "baseline_mean_width": 2.79436,
+          "narrower_than_baseline": true
+        },
+        "views_mae": 292489.7,
+        "error_by_follower_band": {
+          "nano": {
+            "n_rows": 229,
+            "n_creators": 30,
+            "mae": 1.23692,
+            "baseline_mae": 1.26128,
+            "coverage_80": 0.73799,
+            "mean_width": 3.31003
+          },
+          "micro": {
+            "n_rows": 90,
+            "n_creators": 16,
+            "mae": 1.05276,
+            "baseline_mae": 1.06997,
+            "coverage_80": 0.82222,
+            "mean_width": 3.2806
+          },
+          "mid": {
+            "n_rows": 154,
+            "n_creators": 24,
+            "mae": 0.67295,
+            "baseline_mae": 0.72731,
+            "coverage_80": 0.80519,
+            "mean_width": 2.33895
+          },
+          "macro": {
+            "n_rows": 264,
+            "n_creators": 32,
+            "mae": 0.60384,
+            "baseline_mae": 0.58367,
+            "coverage_80": 0.83712,
+            "mean_width": 2.07346
+          },
+          "mega": {
+            "n_rows": 682,
+            "n_creators": 80,
+            "mae": 0.61188,
+            "baseline_mae": 0.65339,
+            "coverage_80": 0.80352,
+            "mean_width": 1.99669
+          }
+        },
+        "worst_20_posts": [
+          {
+            "channel_id": "UCYuw9o9B-7WAU8wUIhtvlqA",
+            "video_id": "LqS5YBFeNls",
+            "follower_tier": "nano",
+            "published_at": "2026-09-03 12:30:02+00:00",
+            "y_true": 6.162,
+            "y_pred_mid": -0.8883,
+            "abs_err": 7.0503,
+            "views_true": 9012.0,
+            "views_pred_mid": 6.8,
+            "usual_views": 18.0
+          },
+          {
+            "channel_id": "UCYuw9o9B-7WAU8wUIhtvlqA",
+            "video_id": "9LZlQpFY9kY",
+            "follower_tier": "nano",
+            "published_at": "2026-09-07 12:30:06+00:00",
+            "y_true": 6.1625,
+            "y_pred_mid": -0.7765,
+            "abs_err": 6.9391,
+            "views_true": 9017.0,
+            "views_pred_mid": 7.7,
+            "usual_views": 18.0
+          },
+          {
+            "channel_id": "UCYuw9o9B-7WAU8wUIhtvlqA",
+            "video_id": "E8m11Yf06kI",
+            "follower_tier": "nano",
+            "published_at": "2026-09-05 12:30:02+00:00",
+            "y_true": 4.8425,
+            "y_pred_mid": -0.7726,
+            "abs_err": 5.6151,
+            "views_true": 2408.0,
+            "views_pred_mid": 7.8,
+            "usual_views": 18.0
+          },
+          {
+            "channel_id": "UCYuw9o9B-7WAU8wUIhtvlqA",
+            "video_id": "a_8t2Xq8w2c",
+            "follower_tier": "nano",
+            "published_at": "2026-08-31 12:30:34+00:00",
+            "y_true": 4.6004,
+            "y_pred_mid": -0.7487,
+            "abs_err": 5.3491,
+            "views_true": 1890.0,
+            "views_pred_mid": 8.0,
+            "usual_views": 18.0
+          },
+          {
+            "channel_id": "UCYuw9o9B-7WAU8wUIhtvlqA",
+            "video_id": "IabTaL_mJlU",
+            "follower_tier": "nano",
+            "published_at": "2026-09-01 12:30:21+00:00",
+            "y_true": 4.3273,
+            "y_pred_mid": -0.9266,
+            "abs_err": 5.2538,
+            "views_true": 1438.0,
+            "views_pred_mid": 6.5,
+            "usual_views": 18.0
+          },
+          {
+            "channel_id": "UCYuw9o9B-7WAU8wUIhtvlqA",
+            "video_id": "gyzC4pGtFeo",
+            "follower_tier": "nano",
+            "published_at": "2026-09-02 12:30:21+00:00",
+            "y_true": 4.1178,
+            "y_pred_mid": -0.9122,
+            "abs_err": 5.03,
+            "views_true": 1166.0,
+            "views_pred_mid": 6.6,
+            "usual_views": 18.0
+          },
+          {
+            "channel_id": "UCW2WdwvnFsYSF_CDhPoUWgA",
+            "video_id": "eVHPGi8x6rI",
+            "follower_tier": "mid",
+            "published_at": "2026-09-02 02:37:51+00:00",
+            "y_true": 4.2804,
+            "y_pred_mid": -0.014,
+            "abs_err": 4.2943,
+            "views_true": 19258.0,
+            "views_pred_mid": 261.8,
+            "usual_views": 265.5
+          },
+          {
+            "channel_id": "UChaPuzNXSJ0_hXjcqc937UA",
+            "video_id": "AupczNeMPKo",
+            "follower_tier": "nano",
+            "published_at": "2026-09-16 09:15:20+00:00",
+            "y_true": 2.7811,
+            "y_pred_mid": -1.4829,
+            "abs_err": 4.2639,
+            "views_true": 74233.0,
+            "views_pred_mid": 1043.2,
+            "usual_views": 4599.5
+          },
+          {
+            "channel_id": "UCrBn3FAEn5tqyjuvkC2yDXQ",
+            "video_id": "z4rhyAyDM6s",
+            "follower_tier": "nano",
+            "published_at": "2026-09-19 11:08:22+00:00",
+            "y_true": 3.3557,
+            "y_pred_mid": -0.5714,
+            "abs_err": 3.9272,
+            "views_true": 85.0,
+            "views_pred_mid": 0.7,
+            "usual_views": 2.0
+          },
+          {
+            "channel_id": "UCVWKhSqkNsr601Cuwwov0eA",
+            "video_id": "HrJyPLBJmI0",
+            "follower_tier": "nano",
+            "published_at": "2026-08-30 14:30:19+00:00",
+            "y_true": 4.1062,
+            "y_pred_mid": 0.3808,
+            "abs_err": 3.7254,
+            "views_true": 12658.0,
+            "views_pred_mid": 304.1,
+            "usual_views": 207.5
+          },
+          {
+            "channel_id": "UCF-XzL_eDeU31Q7fC52OlBw",
+            "video_id": "twXnRK8hlEo",
+            "follower_tier": "macro",
+            "published_at": "2026-09-15 19:17:01+00:00",
+            "y_true": 3.5518,
+            "y_pred_mid": -0.1126,
+            "abs_err": 3.6644,
+            "views_true": 887462.0,
+            "views_pred_mid": 22736.0,
+            "usual_views": 25446.0
+          },
+          {
+            "channel_id": "UCwqRbrFn1CMyL0LJMFwrWwQ",
+            "video_id": "s8j3IBdmd8c",
+            "follower_tier": "micro",
+            "published_at": "2026-08-11 11:04:40+00:00",
+            "y_true": -3.5426,
+            "y_pred_mid": -0.1071,
+            "abs_err": 3.4355,
+            "views_true": 337.0,
+            "views_pred_mid": 10493.4,
+            "usual_views": 11679.5
+          },
+          {
+            "channel_id": "UCVWKhSqkNsr601Cuwwov0eA",
+            "video_id": "71F3ayTdq38",
+            "follower_tier": "nano",
+            "published_at": "2026-09-30 15:02:09+00:00",
+            "y_true": 3.1991,
+            "y_pred_mid": -0.2204,
+            "abs_err": 3.4195,
+            "views_true": 16531.0,
+            "views_pred_mid": 540.1,
+            "usual_views": 673.5
+          },
+          {
+            "channel_id": "UC8JbinwkM-xkCYoJ5_-hUOw",
+            "video_id": "njaH2I5jM1U",
+            "follower_tier": "micro",
+            "published_at": "2026-09-08 12:30:23+00:00",
+            "y_true": -3.6158,
+            "y_pred_mid": -0.2027,
+            "abs_err": 3.4131,
+            "views_true": 311.0,
+            "views_pred_mid": 9471.0,
+            "usual_views": 11599.5
+          },
+          {
+            "channel_id": "UCxhpaXReXopS4nAYQci4hmA",
+            "video_id": "H_VYTB31YrI",
+            "follower_tier": "mega",
+            "published_at": "2026-08-13 11:17:40+00:00",
+            "y_true": -3.4971,
+            "y_pred_mid": -0.1298,
+            "abs_err": 3.3673,
+            "views_true": 13897.0,
+            "views_pred_mid": 403034.2,
+            "usual_views": 458885.5
+          },
+          {
+            "channel_id": "UCvi9Dc-CnRgK61JdhOj4waA",
+            "video_id": "idYg3uofpAg",
+            "follower_tier": "micro",
+            "published_at": "2026-09-05 16:31:37+00:00",
+            "y_true": 3.2388,
+            "y_pred_mid": -0.11,
+            "abs_err": 3.3488,
+            "views_true": 12088.0,
+            "views_pred_mid": 423.6,
+            "usual_views": 473.0
+          },
+          {
+            "channel_id": "UCYuw9o9B-7WAU8wUIhtvlqA",
+            "video_id": "7WjFg3NfC-w",
+            "follower_tier": "nano",
+            "published_at": "2026-09-09 12:30:03+00:00",
+            "y_true": 5.4126,
+            "y_pred_mid": 2.1489,
+            "abs_err": 3.2636,
+            "views_true": 4259.0,
+            "views_pred_mid": 161.9,
+            "usual_views": 18.0
+          },
+          {
+            "channel_id": "UCYuw9o9B-7WAU8wUIhtvlqA",
+            "video_id": "FAgBzKnRKUM",
+            "follower_tier": "nano",
+            "published_at": "2026-09-24 12:30:29+00:00",
+            "y_true": -3.0432,
+            "y_pred_mid": 0.1533,
+            "abs_err": 3.1964,
+            "views_true": 158.0,
+            "views_pred_mid": 3885.8,
+            "usual_views": 3333.5
+          },
+          {
+            "channel_id": "UCBZRfzxoweOnE7KmwFr5WZA",
+            "video_id": "_uzwDBDVnHQ",
+            "follower_tier": "nano",
+            "published_at": "2026-09-27 14:57:23+00:00",
+            "y_true": 2.7441,
+            "y_pred_mid": -0.4445,
+            "abs_err": 3.1886,
+            "views_true": 1072.0,
+            "views_pred_mid": 43.2,
+            "usual_views": 68.0
+          },
+          {
+            "channel_id": "UCbWV98fX8bv4FKQuF6ZZ-5Q",
+            "video_id": "1Eprxx9zYh0",
+            "follower_tier": "nano",
+            "published_at": "2026-08-24 11:31:51+00:00",
+            "y_true": 3.2384,
+            "y_pred_mid": 0.0993,
+            "abs_err": 3.1391,
+            "views_true": 1860.0,
+            "views_pred_mid": 79.6,
+            "usual_views": 72.0
+          }
+        ]
+      },
+      "tuning_unseen_readonly_all_posts": {
+        "n_rows": 139,
+        "n_creators": 18,
+        "mae": {
+          "point_estimate": 0.64808,
+          "ci_low": 0.5092,
+          "ci_high": 0.85618,
+          "n_creators": 18,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "rmse": 0.91057,
+        "baseline_mae": {
+          "point_estimate": 0.67062,
+          "ci_low": 0.53071,
+          "ci_high": 0.89109,
+          "n_creators": 18,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "mae_improvement_vs_baseline": {
+          "point_estimate": 0.02253,
+          "ci_low": -0.02647,
+          "ci_high": 0.07465,
+          "n_creators": 18,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "coverage_80": {
+          "point_estimate": 0.88489,
+          "ci_low": 0.80121,
+          "ci_high": 0.94559,
+          "n_creators": 18,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "baseline_coverage_80": 0.8705,
+        "mean_width": 2.27921,
+        "median_width": 2.12151,
+        "baseline_mean_width": 2.79436,
+        "range_check": {
+          "coverage": 0.88489,
+          "coverage_in_75_85_pct": false,
+          "mean_width": 2.27921,
+          "baseline_mean_width": 2.79436,
+          "narrower_than_baseline": true
+        },
+        "views_mae": 91306.5,
+        "error_by_follower_band": {
+          "nano": {
+            "n_rows": 16,
+            "n_creators": 3,
+            "mae": 1.15726,
+            "baseline_mae": 1.33612,
+            "coverage_80": 0.6875,
+            "mean_width": 3.57411
+          },
+          "mid": {
+            "n_rows": 24,
+            "n_creators": 5,
+            "mae": 0.63632,
+            "baseline_mae": 0.63435,
+            "coverage_80": 0.95833,
+            "mean_width": 2.73594
+          },
+          "macro": {
+            "n_rows": 79,
+            "n_creators": 6,
+            "mae": 0.63959,
+            "baseline_mae": 0.62775,
+            "coverage_80": 0.87342,
+            "mean_width": 2.04143
+          },
+          "mega": {
+            "n_rows": 20,
+            "n_creators": 4,
+            "mae": 0.2884,
+            "baseline_mae": 0.35105,
+            "coverage_80": 1.0,
+            "mean_width": 1.63449
+          }
+        },
+        "worst_20_posts": [
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "zK80NE5Ad1c",
+            "follower_tier": "nano",
+            "published_at": "2026-08-23 05:54:50+00:00",
+            "y_true": 2.695,
+            "y_pred_mid": -0.1849,
+            "abs_err": 2.8799,
+            "views_true": 28078.0,
+            "views_pred_mid": 1575.4,
+            "usual_views": 1895.5
+          },
+          {
+            "channel_id": "UCdeJlHk-RSdQebybkibfAyA",
+            "video_id": "QuGeGY-3S2w",
+            "follower_tier": "macro",
+            "published_at": "2026-09-21 06:55:33+00:00",
+            "y_true": -2.3477,
+            "y_pred_mid": 0.0352,
+            "abs_err": 2.3829,
+            "views_true": 5178.0,
+            "views_pred_mid": 56118.5,
+            "usual_views": 54176.5
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "fuOu-JK4XtY",
+            "follower_tier": "nano",
+            "published_at": "2026-09-13 05:30:09+00:00",
+            "y_true": 2.5705,
+            "y_pred_mid": 0.2031,
+            "abs_err": 2.3674,
+            "views_true": 46149.0,
+            "views_pred_mid": 4324.4,
+            "usual_views": 3529.5
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "jLoUx6Wwk-k",
+            "follower_tier": "nano",
+            "published_at": "2026-09-06 06:30:21+00:00",
+            "y_true": 2.5636,
+            "y_pred_mid": 0.2509,
+            "abs_err": 2.3127,
+            "views_true": 45834.0,
+            "views_pred_mid": 4536.2,
+            "usual_views": 3529.5
+          },
+          {
+            "channel_id": "UCOdJ9OLE8mdz78IeqMaDNEw",
+            "video_id": "s0iuUyjFvXg",
+            "follower_tier": "macro",
+            "published_at": "2026-08-12 04:00:10+00:00",
+            "y_true": 2.2177,
+            "y_pred_mid": -0.0787,
+            "abs_err": 2.2964,
+            "views_true": 2620674.0,
+            "views_pred_mid": 263684.5,
+            "usual_views": 285289.0
+          },
+          {
+            "channel_id": "UCWcvwGgwP5wDQd2HpZgraiQ",
+            "video_id": "jW0lKCyD46c",
+            "follower_tier": "macro",
+            "published_at": "2026-09-30 13:36:57+00:00",
+            "y_true": -1.4447,
+            "y_pred_mid": 0.7865,
+            "abs_err": 2.2313,
+            "views_true": 10421.0,
+            "views_pred_mid": 97045.0,
+            "usual_views": 44196.0
+          },
+          {
+            "channel_id": "UCdeJlHk-RSdQebybkibfAyA",
+            "video_id": "YrKOKXU9zkQ",
+            "follower_tier": "macro",
+            "published_at": "2026-09-17 11:58:07+00:00",
+            "y_true": -2.077,
+            "y_pred_mid": 0.1265,
+            "abs_err": 2.2034,
+            "views_true": 6788.0,
+            "views_pred_mid": 61480.3,
+            "usual_views": 54176.5
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "XerBPT9eNPs",
+            "follower_tier": "nano",
+            "published_at": "2026-08-16 01:43:30+00:00",
+            "y_true": -2.0426,
+            "y_pred_mid": 0.0746,
+            "abs_err": 2.1172,
+            "views_true": 286.0,
+            "views_pred_mid": 2383.3,
+            "usual_views": 2212.0
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "Ibx7lNaY-LM",
+            "follower_tier": "nano",
+            "published_at": "2026-08-21 03:13:47+00:00",
+            "y_true": 2.2798,
+            "y_pred_mid": 0.1666,
+            "abs_err": 2.1132,
+            "views_true": 21631.0,
+            "views_pred_mid": 2613.2,
+            "usual_views": 2212.0
+          },
+          {
+            "channel_id": "UCdeJlHk-RSdQebybkibfAyA",
+            "video_id": "yTcj_ZQq-5c",
+            "follower_tier": "macro",
+            "published_at": "2026-09-18 06:26:36+00:00",
+            "y_true": -2.0225,
+            "y_pred_mid": 0.0588,
+            "abs_err": 2.0813,
+            "views_true": 7168.0,
+            "views_pred_mid": 57455.3,
+            "usual_views": 54176.5
+          },
+          {
+            "channel_id": "UCOdJ9OLE8mdz78IeqMaDNEw",
+            "video_id": "U6ENTI1n_MY",
+            "follower_tier": "macro",
+            "published_at": "2026-08-14 04:00:21+00:00",
+            "y_true": 1.8341,
+            "y_pred_mid": -0.0541,
+            "abs_err": 1.8881,
+            "views_true": 1742743.0,
+            "views_pred_mid": 263770.5,
+            "usual_views": 278424.0
+          },
+          {
+            "channel_id": "UCqmR71aNswGjC3cKkMsJNEA",
+            "video_id": "4Td7nTPRpA4",
+            "follower_tier": "mid",
+            "published_at": "2026-08-06 15:30:36+00:00",
+            "y_true": -1.7024,
+            "y_pred_mid": 0.1632,
+            "abs_err": 1.8656,
+            "views_true": 2128.0,
+            "views_pred_mid": 13751.7,
+            "usual_views": 11681.0
+          },
+          {
+            "channel_id": "UCeua5U7euBG7qs8xJaSVy3Q",
+            "video_id": "mIH11zSr-ac",
+            "follower_tier": "macro",
+            "published_at": "2026-09-18 23:39:30+00:00",
+            "y_true": 1.6771,
+            "y_pred_mid": -0.1201,
+            "abs_err": 1.7972,
+            "views_true": 170082.0,
+            "views_pred_mid": 28192.6,
+            "usual_views": 31789.0
+          },
+          {
+            "channel_id": "UCbqjNSNncLmHIOfoCgSzhoQ",
+            "video_id": "RjLNiJsTp58",
+            "follower_tier": "macro",
+            "published_at": "2026-08-14 00:58:28+00:00",
+            "y_true": 1.5426,
+            "y_pred_mid": -0.2175,
+            "abs_err": 1.7601,
+            "views_true": 98758.0,
+            "views_pred_mid": 16988.3,
+            "usual_views": 21115.5
+          },
+          {
+            "channel_id": "UCbqjNSNncLmHIOfoCgSzhoQ",
+            "video_id": "_tjxTGGZ_LI",
+            "follower_tier": "macro",
+            "published_at": "2026-08-23 19:37:06+00:00",
+            "y_true": 1.4087,
+            "y_pred_mid": -0.3397,
+            "abs_err": 1.7483,
+            "views_true": 85579.0,
+            "views_pred_mid": 14895.2,
+            "usual_views": 20920.5
+          },
+          {
+            "channel_id": "UCbqjNSNncLmHIOfoCgSzhoQ",
+            "video_id": "EDvsQrSfYAo",
+            "follower_tier": "macro",
+            "published_at": "2026-08-29 09:09:43+00:00",
+            "y_true": 1.5968,
+            "y_pred_mid": -0.1466,
+            "abs_err": 1.7434,
+            "views_true": 99953.0,
+            "views_pred_mid": 17483.1,
+            "usual_views": 20244.0
+          },
+          {
+            "channel_id": "UCWcvwGgwP5wDQd2HpZgraiQ",
+            "video_id": "4ryJjkLK8C4",
+            "follower_tier": "macro",
+            "published_at": "2026-08-15 13:00:10+00:00",
+            "y_true": 1.7482,
+            "y_pred_mid": 0.3415,
+            "abs_err": 1.4067,
+            "views_true": 253872.0,
+            "views_pred_mid": 62186.8,
+            "usual_views": 44196.0
+          },
+          {
+            "channel_id": "UC7r_9ZLRNNuKFD4disbVZzg",
+            "video_id": "Q7vyB6TiLQ0",
+            "follower_tier": "mid",
+            "published_at": "2026-08-27 13:30:02+00:00",
+            "y_true": 1.3086,
+            "y_pred_mid": -0.0296,
+            "abs_err": 1.3383,
+            "views_true": 117359.0,
+            "views_pred_mid": 30782.8,
+            "usual_views": 31708.5
+          },
+          {
+            "channel_id": "UCOdJ9OLE8mdz78IeqMaDNEw",
+            "video_id": "U5Ifnr6wYjU",
+            "follower_tier": "macro",
+            "published_at": "2026-08-18 04:30:46+00:00",
+            "y_true": 1.1904,
+            "y_pred_mid": -0.0443,
+            "abs_err": 1.2347,
+            "views_true": 989129.0,
+            "views_pred_mid": 287759.4,
+            "usual_views": 300779.0
+          },
+          {
+            "channel_id": "UCqmR71aNswGjC3cKkMsJNEA",
+            "video_id": "4QolCsJ3BYY",
+            "follower_tier": "mid",
+            "published_at": "2026-09-02 15:30:09+00:00",
+            "y_true": 1.1291,
+            "y_pred_mid": -0.1021,
+            "abs_err": 1.2312,
+            "views_true": 30969.0,
+            "views_pred_mid": 9040.3,
+            "usual_views": 10012.5
+          }
+        ]
+      },
+      "tuning_unseen_readonly_latest_3": {
+        "n_rows": 139,
+        "n_creators": 18,
+        "mae": {
+          "point_estimate": 0.6807,
+          "ci_low": 0.53772,
+          "ci_high": 0.89913,
+          "n_creators": 18,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "rmse": 0.93359,
+        "baseline_mae": {
+          "point_estimate": 0.67062,
+          "ci_low": 0.53071,
+          "ci_high": 0.89109,
+          "n_creators": 18,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "mae_improvement_vs_baseline": {
+          "point_estimate": -0.01008,
+          "ci_low": -0.03736,
+          "ci_high": 0.01845,
+          "n_creators": 18,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "coverage_80": {
+          "point_estimate": 0.76259,
+          "ci_low": 0.64383,
+          "ci_high": 0.8542,
+          "n_creators": 18,
+          "n_resamples": 1000,
+          "ci_level": 0.95
+        },
+        "baseline_coverage_80": 0.8705,
+        "mean_width": 2.03638,
+        "median_width": 1.7981,
+        "baseline_mean_width": 2.79436,
+        "range_check": {
+          "coverage": 0.76259,
+          "coverage_in_75_85_pct": true,
+          "mean_width": 2.03638,
+          "baseline_mean_width": 2.79436,
+          "narrower_than_baseline": true
+        },
+        "views_mae": 96142.7,
+        "error_by_follower_band": {
+          "nano": {
+            "n_rows": 16,
+            "n_creators": 3,
+            "mae": 1.35277,
+            "baseline_mae": 1.33612,
+            "coverage_80": 0.5,
+            "mean_width": 3.05536
+          },
+          "mid": {
+            "n_rows": 24,
+            "n_creators": 5,
+            "mae": 0.68877,
+            "baseline_mae": 0.63435,
+            "coverage_80": 0.75,
+            "mean_width": 2.57547
+          },
+          "macro": {
+            "n_rows": 79,
+            "n_creators": 6,
+            "mae": 0.63872,
+            "baseline_mae": 0.62775,
+            "coverage_80": 0.78481,
+            "mean_width": 1.79458
+          },
+          "mega": {
+            "n_rows": 20,
+            "n_creators": 4,
+            "mae": 0.29918,
+            "baseline_mae": 0.35105,
+            "coverage_80": 0.9,
+            "mean_width": 1.52941
+          }
+        },
+        "worst_20_posts": [
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "zK80NE5Ad1c",
+            "follower_tier": "nano",
+            "published_at": "2026-08-23 05:54:50+00:00",
+            "y_true": 2.695,
+            "y_pred_mid": -0.3041,
+            "abs_err": 2.9991,
+            "views_true": 28078.0,
+            "views_pred_mid": 1398.2,
+            "usual_views": 1895.5
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "fuOu-JK4XtY",
+            "follower_tier": "nano",
+            "published_at": "2026-09-13 05:30:09+00:00",
+            "y_true": 2.5705,
+            "y_pred_mid": -0.0244,
+            "abs_err": 2.5948,
+            "views_true": 46149.0,
+            "views_pred_mid": 3444.4,
+            "usual_views": 3529.5
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "jLoUx6Wwk-k",
+            "follower_tier": "nano",
+            "published_at": "2026-09-06 06:30:21+00:00",
+            "y_true": 2.5636,
+            "y_pred_mid": -0.0175,
+            "abs_err": 2.5811,
+            "views_true": 45834.0,
+            "views_pred_mid": 3468.4,
+            "usual_views": 3529.5
+          },
+          {
+            "channel_id": "UCdeJlHk-RSdQebybkibfAyA",
+            "video_id": "QuGeGY-3S2w",
+            "follower_tier": "macro",
+            "published_at": "2026-09-21 06:55:33+00:00",
+            "y_true": -2.3477,
+            "y_pred_mid": 0.0004,
+            "abs_err": 2.3481,
+            "views_true": 5178.0,
+            "views_pred_mid": 54198.1,
+            "usual_views": 54176.5
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "Ibx7lNaY-LM",
+            "follower_tier": "nano",
+            "published_at": "2026-08-21 03:13:47+00:00",
+            "y_true": 2.2798,
+            "y_pred_mid": 0.0305,
+            "abs_err": 2.2493,
+            "views_true": 21631.0,
+            "views_pred_mid": 2280.5,
+            "usual_views": 2212.0
+          },
+          {
+            "channel_id": "UCOdJ9OLE8mdz78IeqMaDNEw",
+            "video_id": "s0iuUyjFvXg",
+            "follower_tier": "macro",
+            "published_at": "2026-08-12 04:00:10+00:00",
+            "y_true": 2.2177,
+            "y_pred_mid": -0.0308,
+            "abs_err": 2.2484,
+            "views_true": 2620674.0,
+            "views_pred_mid": 276645.2,
+            "usual_views": 285289.0
+          },
+          {
+            "channel_id": "UCdeJlHk-RSdQebybkibfAyA",
+            "video_id": "YrKOKXU9zkQ",
+            "follower_tier": "macro",
+            "published_at": "2026-09-17 11:58:07+00:00",
+            "y_true": -2.077,
+            "y_pred_mid": -0.0141,
+            "abs_err": 2.0628,
+            "views_true": 6788.0,
+            "views_pred_mid": 53415.6,
+            "usual_views": 54176.5
+          },
+          {
+            "channel_id": "UCdeJlHk-RSdQebybkibfAyA",
+            "video_id": "yTcj_ZQq-5c",
+            "follower_tier": "macro",
+            "published_at": "2026-09-18 06:26:36+00:00",
+            "y_true": -2.0225,
+            "y_pred_mid": -0.0362,
+            "abs_err": 1.9863,
+            "views_true": 7168.0,
+            "views_pred_mid": 52252.6,
+            "usual_views": 54176.5
+          },
+          {
+            "channel_id": "UCOdJ9OLE8mdz78IeqMaDNEw",
+            "video_id": "U6ENTI1n_MY",
+            "follower_tier": "macro",
+            "published_at": "2026-08-14 04:00:21+00:00",
+            "y_true": 1.8341,
+            "y_pred_mid": -0.0728,
+            "abs_err": 1.9068,
+            "views_true": 1742743.0,
+            "views_pred_mid": 258886.4,
+            "usual_views": 278424.0
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "ho9FbAw3yEs",
+            "follower_tier": "nano",
+            "published_at": "2026-09-15 07:30:28+00:00",
+            "y_true": 1.8481,
+            "y_pred_mid": -0.0233,
+            "abs_err": 1.8713,
+            "views_true": 22409.0,
+            "views_pred_mid": 3448.3,
+            "usual_views": 3529.5
+          },
+          {
+            "channel_id": "UCbqjNSNncLmHIOfoCgSzhoQ",
+            "video_id": "_tjxTGGZ_LI",
+            "follower_tier": "macro",
+            "published_at": "2026-08-23 19:37:06+00:00",
+            "y_true": 1.4087,
+            "y_pred_mid": -0.4061,
+            "abs_err": 1.8148,
+            "views_true": 85579.0,
+            "views_pred_mid": 13937.9,
+            "usual_views": 20920.5
+          },
+          {
+            "channel_id": "UCqccDeBwPseLb1AI35_8odg",
+            "video_id": "XerBPT9eNPs",
+            "follower_tier": "nano",
+            "published_at": "2026-08-16 01:43:30+00:00",
+            "y_true": -2.0426,
+            "y_pred_mid": -0.2488,
+            "abs_err": 1.7938,
+            "views_true": 286.0,
+            "views_pred_mid": 1724.5,
+            "usual_views": 2212.0
+          },
+          {
+            "channel_id": "UC4cyLu9jcjv_H_lwywRn9CQ",
+            "video_id": "WMfceyOmdI4",
+            "follower_tier": "nano",
+            "published_at": "2026-08-23 23:04:07+00:00",
+            "y_true": -1.5946,
+            "y_pred_mid": 0.1418,
+            "abs_err": 1.7364,
+            "views_true": 60.0,
+            "views_pred_mid": 345.3,
+            "usual_views": 299.5
+          },
+          {
+            "channel_id": "UCqmR71aNswGjC3cKkMsJNEA",
+            "video_id": "4QolCsJ3BYY",
+            "follower_tier": "mid",
+            "published_at": "2026-09-02 15:30:09+00:00",
+            "y_true": 1.1291,
+            "y_pred_mid": -0.5944,
+            "abs_err": 1.7235,
+            "views_true": 30969.0,
+            "views_pred_mid": 5525.2,
+            "usual_views": 10012.5
+          },
+          {
+            "channel_id": "UCqmR71aNswGjC3cKkMsJNEA",
+            "video_id": "4Td7nTPRpA4",
+            "follower_tier": "mid",
+            "published_at": "2026-08-06 15:30:36+00:00",
+            "y_true": -1.7024,
+            "y_pred_mid": -0.0189,
+            "abs_err": 1.6835,
+            "views_true": 2128.0,
+            "views_pred_mid": 11462.3,
+            "usual_views": 11681.0
+          },
+          {
+            "channel_id": "UCbqjNSNncLmHIOfoCgSzhoQ",
+            "video_id": "RjLNiJsTp58",
+            "follower_tier": "macro",
+            "published_at": "2026-08-14 00:58:28+00:00",
+            "y_true": 1.5426,
+            "y_pred_mid": -0.1328,
+            "abs_err": 1.6754,
+            "views_true": 98758.0,
+            "views_pred_mid": 18490.3,
+            "usual_views": 21115.5
+          },
+          {
+            "channel_id": "UCWcvwGgwP5wDQd2HpZgraiQ",
+            "video_id": "4ryJjkLK8C4",
+            "follower_tier": "macro",
+            "published_at": "2026-08-15 13:00:10+00:00",
+            "y_true": 1.7482,
+            "y_pred_mid": 0.168,
+            "abs_err": 1.5801,
+            "views_true": 253872.0,
+            "views_pred_mid": 52283.4,
+            "usual_views": 44196.0
+          },
+          {
+            "channel_id": "UCbqjNSNncLmHIOfoCgSzhoQ",
+            "video_id": "EDvsQrSfYAo",
+            "follower_tier": "macro",
+            "published_at": "2026-08-29 09:09:43+00:00",
+            "y_true": 1.5968,
+            "y_pred_mid": 0.0309,
+            "abs_err": 1.5659,
+            "views_true": 99953.0,
+            "views_pred_mid": 20878.9,
+            "usual_views": 20244.0
+          },
+          {
+            "channel_id": "UCWcvwGgwP5wDQd2HpZgraiQ",
+            "video_id": "jW0lKCyD46c",
+            "follower_tier": "macro",
+            "published_at": "2026-09-30 13:36:57+00:00",
+            "y_true": -1.4447,
+            "y_pred_mid": 0.0366,
+            "abs_err": 1.4813,
+            "views_true": 10421.0,
+            "views_pred_mid": 45842.1,
+            "usual_views": 44196.0
+          },
+          {
+            "channel_id": "UCeua5U7euBG7qs8xJaSVy3Q",
+            "video_id": "mIH11zSr-ac",
+            "follower_tier": "macro",
+            "published_at": "2026-09-18 23:39:30+00:00",
+            "y_true": 1.6771,
+            "y_pred_mid": 0.2084,
+            "abs_err": 1.4687,
+            "views_true": 170082.0,
+            "views_pred_mid": 39155.4,
+            "usual_views": 31789.0
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,807 @@
+{
+  "generated_before": "2026-09-30T23:53:33.184748+00:00",
+  "only_seen_creators": true,
+  "topic_count": 80,
+  "topics": [
+    {
+      "topic_id": "gaming",
+      "label": "gaming",
+      "terms": [
+        "gaming"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 3830,
+      "pre_test_creator_count": 190
+    },
+    {
+      "topic_id": "game",
+      "label": "game",
+      "terms": [
+        "game"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 1407,
+      "pre_test_creator_count": 129
+    },
+    {
+      "topic_id": "gameplay",
+      "label": "gameplay",
+      "terms": [
+        "gameplay"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 2737,
+      "pre_test_creator_count": 127
+    },
+    {
+      "topic_id": "review",
+      "label": "review",
+      "terms": [
+        "review"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 2840,
+      "pre_test_creator_count": 114
+    },
+    {
+      "topic_id": "free",
+      "label": "free",
+      "terms": [
+        "free"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 1774,
+      "pre_test_creator_count": 108
+    },
+    {
+      "topic_id": "mobile",
+      "label": "mobile",
+      "terms": [
+        "mobile"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 1117,
+      "pre_test_creator_count": 105
+    },
+    {
+      "topic_id": "unboxing",
+      "label": "unboxing",
+      "terms": [
+        "unboxing"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 2176,
+      "pre_test_creator_count": 97
+    },
+    {
+      "topic_id": "test",
+      "label": "test",
+      "terms": [
+        "test"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 558,
+      "pre_test_creator_count": 93
+    },
+    {
+      "topic_id": "challenge",
+      "label": "challenge",
+      "terms": [
+        "challenge"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 623,
+      "pre_test_creator_count": 91
+    },
+    {
+      "topic_id": "phone",
+      "label": "phone",
+      "terms": [
+        "phone"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 938,
+      "pre_test_creator_count": 89
+    },
+    {
+      "topic_id": "car",
+      "label": "car",
+      "terms": [
+        "car"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 332,
+      "pre_test_creator_count": 88
+    },
+    {
+      "topic_id": "samsung",
+      "label": "samsung",
+      "terms": [
+        "samsung"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 556,
+      "pre_test_creator_count": 83
+    },
+    {
+      "topic_id": "budget",
+      "label": "budget",
+      "terms": [
+        "budget"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 655,
+      "pre_test_creator_count": 79
+    },
+    {
+      "topic_id": "house",
+      "label": "house",
+      "terms": [
+        "house"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 328,
+      "pre_test_creator_count": 78
+    },
+    {
+      "topic_id": "tech",
+      "label": "tech",
+      "terms": [
+        "tech"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 860,
+      "pre_test_creator_count": 74
+    },
+    {
+      "topic_id": "gta",
+      "label": "gta",
+      "terms": [
+        "gta"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 1720,
+      "pre_test_creator_count": 73
+    },
+    {
+      "topic_id": "laptop",
+      "label": "laptop",
+      "terms": [
+        "laptop"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 804,
+      "pre_test_creator_count": 72
+    },
+    {
+      "topic_id": "android",
+      "label": "android",
+      "terms": [
+        "android"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 624,
+      "pre_test_creator_count": 71
+    },
+    {
+      "topic_id": "power",
+      "label": "power",
+      "terms": [
+        "power"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 210,
+      "pre_test_creator_count": 71
+    },
+    {
+      "topic_id": "camera",
+      "label": "camera",
+      "terms": [
+        "camera"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 697,
+      "pre_test_creator_count": 70
+    },
+    {
+      "topic_id": "playing",
+      "label": "playing",
+      "terms": [
+        "playing"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 307,
+      "pre_test_creator_count": 70
+    },
+    {
+      "topic_id": "build",
+      "label": "build",
+      "terms": [
+        "build"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 410,
+      "pre_test_creator_count": 69
+    },
+    {
+      "topic_id": "amazon",
+      "label": "amazon",
+      "terms": [
+        "amazon"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 669,
+      "pre_test_creator_count": 68
+    },
+    {
+      "topic_id": "fire",
+      "label": "fire",
+      "terms": [
+        "fire"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 1395,
+      "pre_test_creator_count": 67
+    },
+    {
+      "topic_id": "life",
+      "label": "life",
+      "terms": [
+        "life"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 143,
+      "pre_test_creator_count": 67
+    },
+    {
+      "topic_id": "money",
+      "label": "money",
+      "terms": [
+        "money"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 139,
+      "pre_test_creator_count": 65
+    },
+    {
+      "topic_id": "level",
+      "label": "level",
+      "terms": [
+        "level"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 415,
+      "pre_test_creator_count": 64
+    },
+    {
+      "topic_id": "battle",
+      "label": "battle",
+      "terms": [
+        "battle"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 202,
+      "pre_test_creator_count": 64
+    },
+    {
+      "topic_id": "buying",
+      "label": "buying",
+      "terms": [
+        "buying"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 207,
+      "pre_test_creator_count": 63
+    },
+    {
+      "topic_id": "smart",
+      "label": "smart",
+      "terms": [
+        "smart"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 212,
+      "pre_test_creator_count": 62
+    },
+    {
+      "topic_id": "features",
+      "label": "features",
+      "terms": [
+        "features"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 239,
+      "pre_test_creator_count": 61
+    },
+    {
+      "topic_id": "guide",
+      "label": "guide",
+      "terms": [
+        "guide"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 145,
+      "pre_test_creator_count": 61
+    },
+    {
+      "topic_id": "smartphone",
+      "label": "smartphone",
+      "terms": [
+        "smartphone"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 548,
+      "pre_test_creator_count": 60
+    },
+    {
+      "topic_id": "youtube",
+      "label": "youtube",
+      "terms": [
+        "youtube"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 327,
+      "pre_test_creator_count": 60
+    },
+    {
+      "topic_id": "sale",
+      "label": "sale",
+      "terms": [
+        "sale"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 284,
+      "pre_test_creator_count": 60
+    },
+    {
+      "topic_id": "old",
+      "label": "old",
+      "terms": [
+        "old"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 134,
+      "pre_test_creator_count": 60
+    },
+    {
+      "topic_id": "free_fire",
+      "label": "free fire",
+      "terms": [
+        "free fire"
+      ],
+      "match_type": "bigram",
+      "pre_test_post_count": 1668,
+      "pre_test_creator_count": 51
+    },
+    {
+      "topic_id": "price",
+      "label": "price",
+      "terms": [
+        "price"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 526,
+      "pre_test_creator_count": 58
+    },
+    {
+      "topic_id": "iphone",
+      "label": "iphone",
+      "terms": [
+        "iphone"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 307,
+      "pre_test_creator_count": 58
+    },
+    {
+      "topic_id": "unboxing_review",
+      "label": "unboxing review",
+      "terms": [
+        "unboxing review"
+      ],
+      "match_type": "bigram",
+      "pre_test_post_count": 692,
+      "pre_test_creator_count": 50
+    },
+    {
+      "topic_id": "wrong",
+      "label": "wrong",
+      "terms": [
+        "wrong"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 95,
+      "pre_test_creator_count": 57
+    },
+    {
+      "topic_id": "which",
+      "label": "which",
+      "terms": [
+        "which"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 156,
+      "pre_test_creator_count": 56
+    },
+    {
+      "topic_id": "setup",
+      "label": "setup",
+      "terms": [
+        "setup"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 154,
+      "pre_test_creator_count": 56
+    },
+    {
+      "topic_id": "samsung_galaxy",
+      "label": "samsung galaxy",
+      "terms": [
+        "samsung galaxy"
+      ],
+      "match_type": "bigram",
+      "pre_test_post_count": 193,
+      "pre_test_creator_count": 48
+    },
+    {
+      "topic_id": "minecraft",
+      "label": "minecraft",
+      "terms": [
+        "minecraft"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 3267,
+      "pre_test_creator_count": 55
+    },
+    {
+      "topic_id": "escape",
+      "label": "escape",
+      "terms": [
+        "escape"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 490,
+      "pre_test_creator_count": 55
+    },
+    {
+      "topic_id": "oneplus",
+      "label": "oneplus",
+      "terms": [
+        "oneplus"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 268,
+      "pre_test_creator_count": 55
+    },
+    {
+      "topic_id": "tips",
+      "label": "tips",
+      "terms": [
+        "tips"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 268,
+      "pre_test_creator_count": 55
+    },
+    {
+      "topic_id": "player",
+      "label": "player",
+      "terms": [
+        "player"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 190,
+      "pre_test_creator_count": 55
+    },
+    {
+      "topic_id": "win",
+      "label": "win",
+      "terms": [
+        "win"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 145,
+      "pre_test_creator_count": 55
+    },
+    {
+      "topic_id": "realme",
+      "label": "realme",
+      "terms": [
+        "realme"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 420,
+      "pre_test_creator_count": 53
+    },
+    {
+      "topic_id": "galaxy",
+      "label": "galaxy",
+      "terms": [
+        "galaxy"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 266,
+      "pre_test_creator_count": 53
+    },
+    {
+      "topic_id": "should",
+      "label": "should",
+      "terms": [
+        "should"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 181,
+      "pre_test_creator_count": 53
+    },
+    {
+      "topic_id": "home",
+      "label": "home",
+      "terms": [
+        "home"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 152,
+      "pre_test_creator_count": 53
+    },
+    {
+      "topic_id": "air",
+      "label": "air",
+      "terms": [
+        "air"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 130,
+      "pre_test_creator_count": 53
+    },
+    {
+      "topic_id": "horror",
+      "label": "horror",
+      "terms": [
+        "horror"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 831,
+      "pre_test_creator_count": 52
+    },
+    {
+      "topic_id": "comparison",
+      "label": "comparison",
+      "terms": [
+        "comparison"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 403,
+      "pre_test_creator_count": 52
+    },
+    {
+      "topic_id": "flipkart",
+      "label": "flipkart",
+      "terms": [
+        "flipkart"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 259,
+      "pre_test_creator_count": 52
+    },
+    {
+      "topic_id": "apple",
+      "label": "apple",
+      "terms": [
+        "apple"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 181,
+      "pre_test_creator_count": 52
+    },
+    {
+      "topic_id": "battery",
+      "label": "battery",
+      "terms": [
+        "battery"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 148,
+      "pre_test_creator_count": 52
+    },
+    {
+      "topic_id": "king",
+      "label": "king",
+      "terms": [
+        "king"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 103,
+      "pre_test_creator_count": 52
+    },
+    {
+      "topic_id": "special",
+      "label": "special",
+      "terms": [
+        "special"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 96,
+      "pre_test_creator_count": 52
+    },
+    {
+      "topic_id": "bgmi",
+      "label": "bgmi",
+      "terms": [
+        "bgmi"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 1814,
+      "pre_test_creator_count": 51
+    },
+    {
+      "topic_id": "pubg",
+      "label": "pubg",
+      "terms": [
+        "pubg"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 708,
+      "pre_test_creator_count": 51
+    },
+    {
+      "topic_id": "worth",
+      "label": "worth",
+      "terms": [
+        "worth"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 150,
+      "pre_test_creator_count": 51
+    },
+    {
+      "topic_id": "gamer",
+      "label": "gamer",
+      "terms": [
+        "gamer"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 454,
+      "pre_test_creator_count": 50
+    },
+    {
+      "topic_id": "viral",
+      "label": "viral",
+      "terms": [
+        "viral"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 424,
+      "pre_test_creator_count": 50
+    },
+    {
+      "topic_id": "good",
+      "label": "good",
+      "terms": [
+        "good"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 111,
+      "pre_test_creator_count": 50
+    },
+    {
+      "topic_id": "fight",
+      "label": "fight",
+      "terms": [
+        "fight"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 111,
+      "pre_test_creator_count": 50
+    },
+    {
+      "topic_id": "wireless",
+      "label": "wireless",
+      "terms": [
+        "wireless"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 309,
+      "pre_test_creator_count": 49
+    },
+    {
+      "topic_id": "trending",
+      "label": "trending",
+      "terms": [
+        "trending"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 293,
+      "pre_test_creator_count": 49
+    },
+    {
+      "topic_id": "became",
+      "label": "became",
+      "terms": [
+        "became"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 115,
+      "pre_test_creator_count": 49
+    },
+    {
+      "topic_id": "diwali",
+      "label": "diwali",
+      "terms": [
+        "diwali"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 94,
+      "pre_test_creator_count": 49
+    },
+    {
+      "topic_id": "stream",
+      "label": "stream",
+      "terms": [
+        "stream"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 317,
+      "pre_test_creator_count": 48
+    },
+    {
+      "topic_id": "event",
+      "label": "event",
+      "terms": [
+        "event"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 278,
+      "pre_test_creator_count": 48
+    },
+    {
+      "topic_id": "survive",
+      "label": "survive",
+      "terms": [
+        "survive"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 201,
+      "pre_test_creator_count": 48
+    },
+    {
+      "topic_id": "black",
+      "label": "black",
+      "terms": [
+        "black"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 89,
+      "pre_test_creator_count": 48
+    },
+    {
+      "topic_id": "water",
+      "label": "water",
+      "terms": [
+        "water"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 83,
+      "pre_test_creator_count": 48
+    },
+    {
+      "topic_id": "survival",
+      "label": "survival",
+      "terms": [
+        "survival"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 580,
+      "pre_test_creator_count": 47
+    },
+    {
+      "topic_id": "online",
+      "label": "online",
+      "terms": [
+        "online"
+      ],
+      "match_type": "keyword_hashtag",
+      "pre_test_post_count": 148,
+      "pre_test_creator_count": 47
+    }
+  ]
+}

@@ -1,0 +1,435 @@
+{
+  "evaluated_on": "tuning_dates_ONLY_final_test_untouched",
+  "only_seen_creators": true,
+  "generated_at": "2026-12-26T01:07:58.697523+00:00",
+  "topics_file": "/home/antigravity/spend-it-right/backend/data/topics.json",
+  "topic_count": 80,
+  "tuning_eval_dates": [
+    "2026-08-05T23:53:33.184748+00:00",
+    "2026-08-12T23:53:33.184748+00:00",
+    "2026-08-19T23:53:33.184748+00:00",
+    "2026-08-26T23:53:33.184748+00:00",
+    "2026-09-02T23:53:33.184748+00:00"
+  ],
+  "best_method_selected_on_tuning": "ridge",
+  "methods": {
+    "holt_winters_ets": {
+      "avg_hits_top_10": 4.0,
+      "weekly_hits": [
+        1,
+        5,
+        6,
+        3,
+        5
+      ],
+      "weekly_details": [
+        {
+          "date": "2026-08-05T23:53:33.184748+00:00",
+          "eligible_topics": 71,
+          "true_top_20_count": 15,
+          "hits_at_k": 1,
+          "top_k_topics": [
+            "home",
+            "oneplus",
+            "flipkart",
+            "sale",
+            "battery",
+            "comparison",
+            "survive",
+            "life",
+            "car",
+            "realme"
+          ]
+        },
+        {
+          "date": "2026-08-12T23:53:33.184748+00:00",
+          "eligible_topics": 71,
+          "true_top_20_count": 15,
+          "hits_at_k": 5,
+          "top_k_topics": [
+            "iphone",
+            "realme",
+            "home",
+            "comparison",
+            "oneplus",
+            "trending",
+            "amazon",
+            "sale",
+            "setup",
+            "apple"
+          ]
+        },
+        {
+          "date": "2026-08-19T23:53:33.184748+00:00",
+          "eligible_topics": 71,
+          "true_top_20_count": 15,
+          "hits_at_k": 6,
+          "top_k_topics": [
+            "realme",
+            "oneplus",
+            "test",
+            "viral",
+            "amazon",
+            "home",
+            "iphone",
+            "battle",
+            "worth",
+            "house"
+          ]
+        },
+        {
+          "date": "2026-08-26T23:53:33.184748+00:00",
+          "eligible_topics": 70,
+          "true_top_20_count": 14,
+          "hits_at_k": 3,
+          "top_k_topics": [
+            "amazon",
+            "oneplus",
+            "samsung_galaxy",
+            "test",
+            "battery",
+            "house",
+            "galaxy",
+            "iphone",
+            "worth",
+            "home"
+          ]
+        },
+        {
+          "date": "2026-09-02T23:53:33.184748+00:00",
+          "eligible_topics": 69,
+          "true_top_20_count": 14,
+          "hits_at_k": 5,
+          "top_k_topics": [
+            "event",
+            "samsung",
+            "power",
+            "oneplus",
+            "youtube",
+            "galaxy",
+            "stream",
+            "king",
+            "amazon",
+            "setup"
+          ]
+        }
+      ]
+    },
+    "ridge": {
+      "avg_hits_top_10": 6.8,
+      "weekly_hits": [
+        5,
+        8,
+        9,
+        6,
+        6
+      ],
+      "weekly_details": [
+        {
+          "date": "2026-08-05T23:53:33.184748+00:00",
+          "eligible_topics": 71,
+          "true_top_20_count": 15,
+          "hits_at_k": 5,
+          "top_k_topics": [
+            "home",
+            "realme",
+            "house",
+            "camera",
+            "android",
+            "unboxing",
+            "build",
+            "wireless",
+            "car",
+            "budget"
+          ]
+        },
+        {
+          "date": "2026-08-12T23:53:33.184748+00:00",
+          "eligible_topics": 71,
+          "true_top_20_count": 15,
+          "hits_at_k": 8,
+          "top_k_topics": [
+            "realme",
+            "viral",
+            "iphone",
+            "trending",
+            "house",
+            "home",
+            "air",
+            "apple",
+            "unboxing",
+            "comparison"
+          ]
+        },
+        {
+          "date": "2026-08-19T23:53:33.184748+00:00",
+          "eligible_topics": 71,
+          "true_top_20_count": 15,
+          "hits_at_k": 9,
+          "top_k_topics": [
+            "viral",
+            "realme",
+            "iphone",
+            "test",
+            "worth",
+            "home",
+            "air",
+            "camera",
+            "apple",
+            "guide"
+          ]
+        },
+        {
+          "date": "2026-08-26T23:53:33.184748+00:00",
+          "eligible_topics": 70,
+          "true_top_20_count": 14,
+          "hits_at_k": 6,
+          "top_k_topics": [
+            "viral",
+            "iphone",
+            "oneplus",
+            "samsung_galaxy",
+            "wireless",
+            "battery",
+            "apple",
+            "test",
+            "amazon",
+            "event"
+          ]
+        },
+        {
+          "date": "2026-09-02T23:53:33.184748+00:00",
+          "eligible_topics": 69,
+          "true_top_20_count": 14,
+          "hits_at_k": 6,
+          "top_k_topics": [
+            "event",
+            "samsung",
+            "viral",
+            "oneplus",
+            "sale",
+            "amazon",
+            "galaxy",
+            "king",
+            "setup",
+            "youtube"
+          ]
+        }
+      ]
+    },
+    "lightgbm": {
+      "avg_hits_top_10": 5.4,
+      "weekly_hits": [
+        4,
+        6,
+        6,
+        4,
+        7
+      ],
+      "weekly_details": [
+        {
+          "date": "2026-08-05T23:53:33.184748+00:00",
+          "eligible_topics": 71,
+          "true_top_20_count": 15,
+          "hits_at_k": 4,
+          "top_k_topics": [
+            "realme",
+            "house",
+            "home",
+            "build",
+            "horror",
+            "unboxing",
+            "smart",
+            "wireless",
+            "amazon",
+            "android"
+          ]
+        },
+        {
+          "date": "2026-08-12T23:53:33.184748+00:00",
+          "eligible_topics": 71,
+          "true_top_20_count": 15,
+          "hits_at_k": 6,
+          "top_k_topics": [
+            "realme",
+            "iphone",
+            "comparison",
+            "oneplus",
+            "house",
+            "trending",
+            "viral",
+            "setup",
+            "build",
+            "amazon"
+          ]
+        },
+        {
+          "date": "2026-08-19T23:53:33.184748+00:00",
+          "eligible_topics": 71,
+          "true_top_20_count": 15,
+          "hits_at_k": 6,
+          "top_k_topics": [
+            "realme",
+            "iphone",
+            "worth",
+            "samsung_galaxy",
+            "test",
+            "air",
+            "wireless",
+            "galaxy",
+            "viral",
+            "home"
+          ]
+        },
+        {
+          "date": "2026-08-26T23:53:33.184748+00:00",
+          "eligible_topics": 70,
+          "true_top_20_count": 14,
+          "hits_at_k": 4,
+          "top_k_topics": [
+            "iphone",
+            "samsung_galaxy",
+            "galaxy",
+            "amazon",
+            "wireless",
+            "comparison",
+            "oneplus",
+            "worth",
+            "viral",
+            "build"
+          ]
+        },
+        {
+          "date": "2026-09-02T23:53:33.184748+00:00",
+          "eligible_topics": 69,
+          "true_top_20_count": 14,
+          "hits_at_k": 7,
+          "top_k_topics": [
+            "king",
+            "youtube",
+            "galaxy",
+            "samsung",
+            "air",
+            "viral",
+            "event",
+            "oneplus",
+            "power",
+            "battle"
+          ]
+        }
+      ]
+    },
+    "baseline_last_month_fastest": {
+      "avg_hits_top_10": 0.0,
+      "weekly_hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weekly_details": [
+        {
+          "date": "2026-08-05T23:53:33.184748+00:00",
+          "eligible_topics": 71,
+          "true_top_20_count": 15,
+          "hits_at_k": 0,
+          "top_k_topics": [
+            "power",
+            "features",
+            "stream",
+            "fight",
+            "mobile",
+            "youtube",
+            "tips",
+            "free_fire",
+            "fire",
+            "player"
+          ]
+        },
+        {
+          "date": "2026-08-12T23:53:33.184748+00:00",
+          "eligible_topics": 71,
+          "true_top_20_count": 15,
+          "hits_at_k": 0,
+          "top_k_topics": [
+            "power",
+            "features",
+            "online",
+            "fight",
+            "event",
+            "pubg",
+            "stream",
+            "tips",
+            "bgmi",
+            "mobile"
+          ]
+        },
+        {
+          "date": "2026-08-19T23:53:33.184748+00:00",
+          "eligible_topics": 71,
+          "true_top_20_count": 15,
+          "hits_at_k": 0,
+          "top_k_topics": [
+            "survive",
+            "event",
+            "player",
+            "power",
+            "level",
+            "online",
+            "challenge",
+            "features",
+            "laptop",
+            "money"
+          ]
+        },
+        {
+          "date": "2026-08-26T23:53:33.184748+00:00",
+          "eligible_topics": 70,
+          "true_top_20_count": 14,
+          "hits_at_k": 0,
+          "top_k_topics": [
+            "survive",
+            "water",
+            "money",
+            "escape",
+            "horror",
+            "laptop",
+            "house",
+            "android",
+            "smartphone",
+            "good"
+          ]
+        },
+        {
+          "date": "2026-09-02T23:53:33.184748+00:00",
+          "eligible_topics": 69,
+          "true_top_20_count": 14,
+          "hits_at_k": 0,
+          "top_k_topics": [
+            "house",
+            "camera",
+            "money",
+            "android",
+            "horror",
+            "laptop",
+            "car",
+            "should",
+            "smartphone",
+            "price"
+          ]
+        }
+      ]
+    },
+    "random_choice_simulated": {
+      "avg_hits_top_10": 2.052,
+      "weekly_expected": [
+        2.092,
+        2.101,
+        2.081,
+        1.927,
+        2.058
+      ]
+    }
+  }
+}
