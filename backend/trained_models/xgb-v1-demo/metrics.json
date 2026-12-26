@@ -1,0 +1,136 @@
+{
+  "model_version": "xgb-v1-demo",
+  "trained_at": "2026-12-24T21:16:08.228420+00:00",
+  "trained_on_synthetic_data": true,
+  "split": {
+    "strategy": "chronological_8m_2m_2m",
+    "train_rows": 11908,
+    "val_rows": 2895,
+    "test_rows": 3129,
+    "train_max_date": "2026-08-21T23:24:28.215940+00:00",
+    "val_min_date": "2026-08-21T23:35:13.760044+00:00",
+    "val_max_date": "2026-10-21T15:47:36.391878+00:00",
+    "test_min_date": "2026-10-21T17:27:31.781337+00:00",
+    "test_max_date": "2026-12-21T11:00:21.489599+00:00"
+  },
+  "feature_count": 74,
+  "numeric_features": [
+    "log_follower_count",
+    "account_age_months",
+    "is_sponsored_int",
+    "post_dow",
+    "post_month",
+    "is_weekend",
+    "creator_prev_post_count",
+    "creator_log_lag1_views",
+    "creator_log_roll5_median_views",
+    "creator_log_roll10_mean_views",
+    "creator_log_roll5_std_views",
+    "creator_log_lag1_eng",
+    "creator_log_roll5_median_eng",
+    "creator_log_roll10_mean_eng",
+    "creator_roll5_mean_er",
+    "days_since_prev_post",
+    "topic_prev_post_count",
+    "topic_log_roll20_mean_views",
+    "topic_log_roll20_mean_eng",
+    "category_log_roll30_mean_views"
+  ],
+  "categorical_features": [
+    "platform",
+    "primary_category",
+    "follower_tier",
+    "topic",
+    "content_type"
+  ],
+  "validation": {
+    "views": {
+      "val_baseline_ridge": {
+        "log_rmse": 0.4428,
+        "log_mae": 0.3539,
+        "log_r2": 0.9377,
+        "mae": 35343.99,
+        "rmse": 88365.75,
+        "smape_pct": 34.33
+      },
+      "val_xgb": {
+        "log_rmse": 0.3975,
+        "log_mae": 0.3166,
+        "log_r2": 0.9498,
+        "mae": 31623.89,
+        "rmse": 89160.38,
+        "smape_pct": 30.88
+      },
+      "conformal_margin_log": 0.01174,
+      "best_iteration": 386
+    },
+    "engagement": {
+      "val_baseline_ridge": {
+        "log_rmse": 0.4882,
+        "log_mae": 0.3897,
+        "log_r2": 0.9102,
+        "mae": 1474.17,
+        "rmse": 4398.82,
+        "smape_pct": 37.65
+      },
+      "val_xgb": {
+        "log_rmse": 0.4716,
+        "log_mae": 0.374,
+        "log_r2": 0.9161,
+        "mae": 1394.94,
+        "rmse": 4564.11,
+        "smape_pct": 36.19
+      },
+      "conformal_margin_log": 0.01951,
+      "best_iteration": 280
+    }
+  },
+  "test": {
+    "views": {
+      "baseline_ridge": {
+        "log_rmse": 0.5171,
+        "log_mae": 0.4101,
+        "log_r2": 0.9178,
+        "mae": 44754.42,
+        "rmse": 126926.48,
+        "smape_pct": 39.32
+      },
+      "xgb": {
+        "log_rmse": 0.4656,
+        "log_mae": 0.3638,
+        "log_r2": 0.9333,
+        "mae": 39522.48,
+        "rmse": 130603.28,
+        "smape_pct": 35.1
+      },
+      "interval_80_nominal": {
+        "coverage_pct": 75.2,
+        "mean_width": 113811.1,
+        "median_width": 34138.93
+      }
+    },
+    "engagement": {
+      "baseline_ridge": {
+        "log_rmse": 0.6014,
+        "log_mae": 0.4583,
+        "log_r2": 0.8752,
+        "mae": 2952.87,
+        "rmse": 14916.4,
+        "smape_pct": 43.17
+      },
+      "xgb": {
+        "log_rmse": 0.5957,
+        "log_mae": 0.445,
+        "log_r2": 0.8775,
+        "mae": 3122.88,
+        "rmse": 17410.72,
+        "smape_pct": 41.84
+      },
+      "interval_80_nominal": {
+        "coverage_pct": 74.82,
+        "mean_width": 4525.45,
+        "median_width": 1843.29
+      }
+    }
+  }
+}

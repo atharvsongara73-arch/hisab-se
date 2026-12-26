@@ -1,0 +1,361 @@
+creator_key,handle,display_name,platform,primary_category,secondary_categories,language,region,follower_count,follower_tier,cost_per_post_inr,account_age_months,data_source,is_synthetic
+creator_0001,@gaurav_nair_fitn_001,Gaurav Nair,instagram,fitness,"[""food""]",hi,IN,3848,nano,5000,34.2,synthetic_demo,True
+creator_0002,@rohan_pillai_educ_002,Rohan Pillai,instagram,education,"[""gaming"", ""fitness""]",bn,IN,3795,nano,5000,39.6,synthetic_demo,True
+creator_0003,@omkar_bose_fash_003,Omkar Bose,x,fashion,"[""lifestyle""]",en,IN,9091,nano,5000,21.8,synthetic_demo,True
+creator_0004,@kavya_sen_gami_004,Kavya Sen,youtube,gaming,"[""fitness"", ""finance""]",en,IN,8579,nano,5000,45.2,synthetic_demo,True
+creator_0005,@siddharth_kulkarni_fash_005,Siddharth Kulkarni,instagram,fashion,"[""lifestyle""]",en,IN,2375,nano,5000,45.0,synthetic_demo,True
+creator_0006,@nikhil_bhat_life_006,Nikhil Bhat,instagram,lifestyle,"[""finance""]",en,IN,1678,nano,5000,69.3,synthetic_demo,True
+creator_0007,@esha_khanna_educ_007,Esha Khanna,youtube,education,"[""beauty""]",hi,IN,6868,nano,5000,46.5,synthetic_demo,True
+creator_0008,@pooja_nair_gami_008,Pooja Nair,instagram,gaming,"[""finance""]",hi,IN,3285,nano,5000,75.9,synthetic_demo,True
+creator_0009,@ananya_bose_gami_009,Ananya Bose,youtube,gaming,"[""finance""]",hi,IN,2769,nano,5000,91.0,synthetic_demo,True
+creator_0010,@priya_iyer_tech_010,Priya Iyer,instagram,technology,"[""fitness""]",hi,IN,2416,nano,5000,19.6,synthetic_demo,True
+creator_0011,@arjun_jain_gami_011,Arjun Jain,instagram,gaming,"[""fashion""]",hi,IN,7216,nano,5000,56.9,synthetic_demo,True
+creator_0012,@dev_hegde_food_012,Dev Hegde,youtube,food,"[""technology""]",mr,IN,2468,nano,5000,79.1,synthetic_demo,True
+creator_0013,@rohan_chauhan_fash_013,Rohan Chauhan,x,fashion,"[""finance""]",en,IN,3593,nano,5000,75.1,synthetic_demo,True
+creator_0014,@kavya_jain_fina_014,Kavya Jain,youtube,finance,"[""beauty""]",en,IN,3959,nano,5000,65.9,synthetic_demo,True
+creator_0015,@harini_khanna_fash_015,Harini Khanna,x,fashion,"[""beauty""]",en,IN,6851,nano,5000,13.8,synthetic_demo,True
+creator_0016,@ishaan_desai_gami_016,Ishaan Desai,instagram,gaming,"[""technology"", ""beauty""]",en,IN,7774,nano,5000,30.4,synthetic_demo,True
+creator_0017,@ishaan_bose_gami_017,Ishaan Bose,instagram,gaming,"[""fashion""]",bn,IN,8188,nano,5000,35.1,synthetic_demo,True
+creator_0018,@aditya_kulkarni_beau_018,Aditya Kulkarni,youtube,beauty,"[""technology""]",en,IN,8332,nano,5000,26.9,synthetic_demo,True
+creator_0019,@lavanya_chauhan_trav_019,Lavanya Chauhan,instagram,travel,"[""food""]",en,IN,5193,nano,5000,39.3,synthetic_demo,True
+creator_0020,@aarav_rao_gami_020,Aarav Rao,instagram,gaming,"[""education"", ""food""]",en,IN,8132,nano,5000,24.1,synthetic_demo,True
+creator_0021,@tanvi_kapoor_tech_021,Tanvi Kapoor,x,technology,"[""lifestyle"", ""education""]",en,IN,7317,nano,5000,53.3,synthetic_demo,True
+creator_0022,@shruti_bhat_educ_022,Shruti Bhat,instagram,education,"[""travel""]",en,IN,3727,nano,5000,46.2,synthetic_demo,True
+creator_0023,@rahul_chauhan_trav_023,Rahul Chauhan,instagram,travel,"[""food""]",ta,IN,1689,nano,5000,15.8,synthetic_demo,True
+creator_0024,@dev_menon_trav_024,Dev Menon,youtube,travel,"[""technology"", ""fashion""]",hi,IN,1665,nano,5000,83.7,synthetic_demo,True
+creator_0025,@arjun_sen_fina_025,Arjun Sen,instagram,finance,"[""technology""]",en,IN,3066,nano,5000,91.3,synthetic_demo,True
+creator_0026,@ishaan_nair_fash_026,Ishaan Nair,instagram,fashion,"[""food"", ""lifestyle""]",hi,IN,5049,nano,5000,15.4,synthetic_demo,True
+creator_0027,@priya_rao_beau_027,Priya Rao,youtube,beauty,"[""travel""]",mr,IN,1748,nano,5000,59.1,synthetic_demo,True
+creator_0028,@rahul_bose_fitn_028,Rahul Bose,instagram,fitness,"[""beauty""]",en,IN,2868,nano,5000,81.0,synthetic_demo,True
+creator_0029,@diya_bose_beau_029,Diya Bose,youtube,beauty,"[""technology"", ""fashion""]",en,IN,1887,nano,5000,43.3,synthetic_demo,True
+creator_0030,@rohan_sharma_gami_030,Rohan Sharma,instagram,gaming,"[""finance""]",en,IN,7769,nano,5000,58.0,synthetic_demo,True
+creator_0031,@meera_khanna_educ_031,Meera Khanna,instagram,education,"[""fashion""]",en,IN,5638,nano,5000,15.8,synthetic_demo,True
+creator_0032,@rohan_gupta_life_032,Rohan Gupta,youtube,lifestyle,"[""finance"", ""fitness""]",hi,IN,6748,nano,5000,84.4,synthetic_demo,True
+creator_0033,@tarun_bose_fina_033,Tarun Bose,youtube,finance,"[""beauty""]",en,IN,2020,nano,5000,12.2,synthetic_demo,True
+creator_0034,@lavanya_rao_beau_034,Lavanya Rao,youtube,beauty,"[""food""]",ta,IN,7704,nano,5000,91.1,synthetic_demo,True
+creator_0035,@gaurav_iyer_life_035,Gaurav Iyer,instagram,lifestyle,"[""fashion"", ""technology""]",bn,IN,6169,nano,5000,66.8,synthetic_demo,True
+creator_0036,@ishaan_patel_fina_036,Ishaan Patel,youtube,finance,"[""travel""]",en,IN,2353,nano,5000,33.7,synthetic_demo,True
+creator_0037,@siddharth_menon_life_037,Siddharth Menon,youtube,lifestyle,"[""beauty"", ""finance""]",en,IN,1682,nano,5000,33.6,synthetic_demo,True
+creator_0038,@vikram_das_trav_038,Vikram Das,instagram,travel,"[""beauty""]",en,IN,2214,nano,5000,35.4,synthetic_demo,True
+creator_0039,@gaurav_jain_beau_039,Gaurav Jain,instagram,beauty,"[""lifestyle""]",hi,IN,2320,nano,5000,9.1,synthetic_demo,True
+creator_0040,@tanvi_desai_beau_040,Tanvi Desai,instagram,beauty,"[""education""]",en,IN,7804,nano,5000,59.2,synthetic_demo,True
+creator_0041,@vikram_menon_trav_041,Vikram Menon,instagram,travel,"[""beauty"", ""technology""]",en,IN,4080,nano,5000,45.5,synthetic_demo,True
+creator_0042,@vikram_menon_fitn_042,Vikram Menon,youtube,fitness,"[""technology"", ""finance""]",ta,IN,5654,nano,5000,11.3,synthetic_demo,True
+creator_0043,@rahul_pillai_life_043,Rahul Pillai,instagram,lifestyle,"[""finance""]",hi,IN,6120,nano,5000,17.8,synthetic_demo,True
+creator_0044,@shruti_rao_life_044,Shruti Rao,instagram,lifestyle,"[""education""]",mr,IN,1592,nano,5000,13.9,synthetic_demo,True
+creator_0045,@omkar_chauhan_food_045,Omkar Chauhan,x,food,"[""travel""]",ta,IN,5054,nano,5000,43.1,synthetic_demo,True
+creator_0046,@karan_joshi_tech_046,Karan Joshi,instagram,technology,"[""education"", ""travel""]",mr,IN,9802,nano,5000,12.1,synthetic_demo,True
+creator_0047,@dev_sen_trav_047,Dev Sen,youtube,travel,"[""technology""]",hi,IN,4602,nano,5000,42.3,synthetic_demo,True
+creator_0048,@manav_joshi_beau_048,Manav Joshi,instagram,beauty,"[""fitness""]",en,IN,8500,nano,5000,35.5,synthetic_demo,True
+creator_0049,@kavya_patel_fitn_049,Kavya Patel,instagram,fitness,"[""technology"", ""lifestyle""]",hi,IN,3964,nano,5000,26.1,synthetic_demo,True
+creator_0050,@bhavna_mehta_gami_050,Bhavna Mehta,instagram,gaming,"[""lifestyle""]",en,IN,2784,nano,5000,85.1,synthetic_demo,True
+creator_0051,@farhan_bose_fina_051,Farhan Bose,youtube,finance,"[""travel"", ""gaming""]",hi,IN,3023,nano,5000,33.1,synthetic_demo,True
+creator_0052,@harini_khanna_beau_052,Harini Khanna,instagram,beauty,"[""finance"", ""food""]",en,IN,3944,nano,5000,90.2,synthetic_demo,True
+creator_0053,@aditya_malhotra_fitn_053,Aditya Malhotra,youtube,fitness,"[""food""]",en,IN,3618,nano,5000,92.5,synthetic_demo,True
+creator_0054,@nikhil_desai_food_054,Nikhil Desai,instagram,food,"[""technology"", ""gaming""]",en,IN,5032,nano,5000,87.7,synthetic_demo,True
+creator_0055,@dev_sharma_fash_055,Dev Sharma,x,fashion,"[""travel"", ""lifestyle""]",en,IN,4774,nano,5000,51.9,synthetic_demo,True
+creator_0056,@lavanya_joshi_trav_056,Lavanya Joshi,instagram,travel,"[""fitness""]",mr,IN,3929,nano,5000,16.5,synthetic_demo,True
+creator_0057,@esha_rao_beau_057,Esha Rao,instagram,beauty,"[""fitness"", ""technology""]",hi,IN,3318,nano,5000,85.4,synthetic_demo,True
+creator_0058,@tanvi_desai_educ_058,Tanvi Desai,youtube,education,"[""travel""]",hi,IN,9130,nano,5000,52.1,synthetic_demo,True
+creator_0059,@kavya_gupta_fina_059,Kavya Gupta,youtube,finance,"[""gaming""]",hi,IN,1631,nano,5000,10.2,synthetic_demo,True
+creator_0060,@shruti_chauhan_educ_060,Shruti Chauhan,x,education,"[""food""]",en,IN,5055,nano,5000,90.5,synthetic_demo,True
+creator_0061,@vikram_jain_fina_061,Vikram Jain,instagram,finance,"[""gaming""]",en,IN,1777,nano,5000,77.3,synthetic_demo,True
+creator_0062,@harini_reddy_beau_062,Harini Reddy,youtube,beauty,"[""technology"", ""education""]",hi,IN,1609,nano,5000,83.3,synthetic_demo,True
+creator_0063,@aditya_bose_food_063,Aditya Bose,instagram,food,"[""travel""]",hi,IN,2120,nano,5000,66.6,synthetic_demo,True
+creator_0064,@varun_bhat_food_064,Varun Bhat,instagram,food,"[""lifestyle"", ""beauty""]",mr,IN,4298,nano,5000,93.7,synthetic_demo,True
+creator_0065,@manav_iyer_trav_065,Manav Iyer,youtube,travel,"[""technology""]",en,IN,5332,nano,5000,31.2,synthetic_demo,True
+creator_0066,@vikram_gupta_tech_066,Vikram Gupta,instagram,technology,"[""travel"", ""beauty""]",ta,IN,1862,nano,5000,11.1,synthetic_demo,True
+creator_0067,@tanvi_bhat_gami_067,Tanvi Bhat,instagram,gaming,"[""finance""]",ta,IN,3983,nano,5000,11.1,synthetic_demo,True
+creator_0068,@aarav_das_trav_068,Aarav Das,instagram,travel,"[""finance"", ""beauty""]",en,IN,2046,nano,5000,80.0,synthetic_demo,True
+creator_0069,@sanya_joshi_food_069,Sanya Joshi,youtube,food,"[""fashion""]",ta,IN,7712,nano,5000,91.0,synthetic_demo,True
+creator_0070,@zoya_iyer_food_070,Zoya Iyer,youtube,food,"[""fitness"", ""travel""]",bn,IN,5940,nano,5000,85.8,synthetic_demo,True
+creator_0071,@shruti_sen_fash_071,Shruti Sen,instagram,fashion,"[""travel""]",en,IN,2259,nano,5000,38.4,synthetic_demo,True
+creator_0072,@ishaan_khanna_educ_072,Ishaan Khanna,instagram,education,"[""lifestyle""]",en,IN,3237,nano,5000,52.2,synthetic_demo,True
+creator_0073,@sanya_malhotra_food_073,Sanya Malhotra,instagram,food,"[""fitness""]",mr,IN,1535,nano,5000,11.1,synthetic_demo,True
+creator_0074,@pooja_patel_fitn_074,Pooja Patel,youtube,fitness,"[""technology""]",en,IN,1630,nano,5000,89.1,synthetic_demo,True
+creator_0075,@manav_reddy_fash_075,Manav Reddy,youtube,fashion,"[""gaming""]",en,IN,2229,nano,5000,49.6,synthetic_demo,True
+creator_0076,@aarav_sharma_fitn_076,Aarav Sharma,instagram,fitness,"[""travel""]",en,IN,9059,nano,5000,63.1,synthetic_demo,True
+creator_0077,@shruti_menon_gami_077,Shruti Menon,instagram,gaming,"[""lifestyle"", ""food""]",en,IN,1619,nano,5000,20.5,synthetic_demo,True
+creator_0078,@priya_menon_beau_078,Priya Menon,instagram,beauty,"[""travel"", ""technology""]",bn,IN,9240,nano,5000,73.3,synthetic_demo,True
+creator_0079,@rohan_das_beau_079,Rohan Das,instagram,beauty,"[""education""]",en,IN,4271,nano,5000,67.0,synthetic_demo,True
+creator_0080,@varun_sen_fash_080,Varun Sen,instagram,fashion,"[""finance"", ""travel""]",hi,IN,3545,nano,5000,43.8,synthetic_demo,True
+creator_0081,@dev_bhat_fash_081,Dev Bhat,youtube,fashion,"[""beauty""]",mr,IN,28765,micro,12000,92.9,synthetic_demo,True
+creator_0082,@aarav_sharma_gami_082,Aarav Sharma,instagram,gaming,"[""education"", ""food""]",hi,IN,19567,micro,12000,22.6,synthetic_demo,True
+creator_0083,@aarav_pillai_fitn_083,Aarav Pillai,instagram,fitness,"[""education""]",ta,IN,30760,micro,12000,87.3,synthetic_demo,True
+creator_0084,@rohan_sen_fitn_084,Rohan Sen,youtube,fitness,"[""food""]",en,IN,22954,micro,12000,51.6,synthetic_demo,True
+creator_0085,@shruti_joshi_educ_085,Shruti Joshi,instagram,education,"[""gaming""]",en,IN,34640,micro,12000,95.6,synthetic_demo,True
+creator_0086,@esha_sen_food_086,Esha Sen,youtube,food,"[""gaming"", ""fashion""]",en,IN,23547,micro,12000,90.6,synthetic_demo,True
+creator_0087,@farhan_verma_food_087,Farhan Verma,instagram,food,"[""lifestyle""]",hi,IN,43876,micro,12000,41.0,synthetic_demo,True
+creator_0088,@kavya_gupta_fitn_088,Kavya Gupta,instagram,fitness,"[""finance""]",en,IN,31248,micro,12000,26.6,synthetic_demo,True
+creator_0089,@diya_nair_tech_089,Diya Nair,instagram,technology,"[""travel""]",en,IN,26549,micro,12000,48.2,synthetic_demo,True
+creator_0090,@rahul_patel_life_090,Rahul Patel,instagram,lifestyle,"[""beauty""]",en,IN,33144,micro,12000,73.8,synthetic_demo,True
+creator_0091,@diya_reddy_beau_091,Diya Reddy,instagram,beauty,"[""technology""]",en,IN,35281,micro,12000,18.0,synthetic_demo,True
+creator_0092,@siddharth_kulkarni_life_092,Siddharth Kulkarni,instagram,lifestyle,"[""gaming""]",mr,IN,26866,micro,12000,78.2,synthetic_demo,True
+creator_0093,@arjun_gupta_life_093,Arjun Gupta,instagram,lifestyle,"[""travel"", ""finance""]",en,IN,18050,micro,12000,82.6,synthetic_demo,True
+creator_0094,@pooja_menon_fitn_094,Pooja Menon,instagram,fitness,"[""food"", ""gaming""]",en,IN,11975,micro,12000,30.5,synthetic_demo,True
+creator_0095,@harini_hegde_trav_095,Harini Hegde,instagram,travel,"[""technology"", ""fashion""]",ta,IN,23085,micro,12000,53.8,synthetic_demo,True
+creator_0096,@gaurav_sharma_beau_096,Gaurav Sharma,instagram,beauty,"[""food""]",mr,IN,43235,micro,12000,8.6,synthetic_demo,True
+creator_0097,@meera_desai_educ_097,Meera Desai,youtube,education,"[""finance"", ""fitness""]",hi,IN,12609,micro,12000,66.0,synthetic_demo,True
+creator_0098,@kavya_bhat_trav_098,Kavya Bhat,instagram,travel,"[""lifestyle"", ""fashion""]",en,IN,30549,micro,12000,79.3,synthetic_demo,True
+creator_0099,@dev_patel_trav_099,Dev Patel,instagram,travel,"[""finance"", ""beauty""]",hi,IN,44221,micro,12000,17.3,synthetic_demo,True
+creator_0100,@meera_mehta_educ_100,Meera Mehta,instagram,education,"[""food"", ""technology""]",en,IN,17418,micro,12000,81.9,synthetic_demo,True
+creator_0101,@rahul_gupta_fash_101,Rahul Gupta,youtube,fashion,"[""technology""]",en,IN,18904,micro,12000,72.7,synthetic_demo,True
+creator_0102,@lavanya_das_fitn_102,Lavanya Das,instagram,fitness,"[""finance"", ""food""]",hi,IN,16136,micro,12000,8.1,synthetic_demo,True
+creator_0103,@zoya_chauhan_fash_103,Zoya Chauhan,instagram,fashion,"[""beauty"", ""food""]",en,IN,34357,micro,12000,15.0,synthetic_demo,True
+creator_0104,@ishaan_iyer_life_104,Ishaan Iyer,x,lifestyle,"[""beauty""]",hi,IN,42682,micro,12000,17.5,synthetic_demo,True
+creator_0105,@siddharth_bose_life_105,Siddharth Bose,instagram,lifestyle,"[""technology"", ""education""]",hi,IN,18720,micro,12000,67.4,synthetic_demo,True
+creator_0106,@varun_bose_fash_106,Varun Bose,instagram,fashion,"[""food"", ""lifestyle""]",en,IN,31972,micro,12000,56.7,synthetic_demo,True
+creator_0107,@rahul_kulkarni_fitn_107,Rahul Kulkarni,instagram,fitness,"[""beauty"", ""finance""]",hi,IN,14164,micro,12000,37.8,synthetic_demo,True
+creator_0108,@manav_bhat_fash_108,Manav Bhat,instagram,fashion,"[""finance""]",mr,IN,17218,micro,12000,32.6,synthetic_demo,True
+creator_0109,@diya_das_trav_109,Diya Das,instagram,travel,"[""technology"", ""beauty""]",hi,IN,14232,micro,12000,36.0,synthetic_demo,True
+creator_0110,@neha_hegde_life_110,Neha Hegde,instagram,lifestyle,"[""fitness""]",en,IN,26351,micro,12000,74.5,synthetic_demo,True
+creator_0111,@varun_sharma_fitn_111,Varun Sharma,instagram,fitness,"[""technology"", ""finance""]",hi,IN,41351,micro,12000,43.5,synthetic_demo,True
+creator_0112,@omkar_joshi_fina_112,Omkar Joshi,instagram,finance,"[""beauty""]",en,IN,10841,micro,12000,46.1,synthetic_demo,True
+creator_0113,@sanya_iyer_beau_113,Sanya Iyer,youtube,beauty,"[""gaming""]",en,IN,26194,micro,12000,75.5,synthetic_demo,True
+creator_0114,@kavya_joshi_fash_114,Kavya Joshi,youtube,fashion,"[""food""]",bn,IN,25782,micro,12000,48.2,synthetic_demo,True
+creator_0115,@aditya_jain_fash_115,Aditya Jain,youtube,fashion,"[""fitness""]",bn,IN,43855,micro,12000,69.0,synthetic_demo,True
+creator_0116,@aarav_jain_fina_116,Aarav Jain,instagram,finance,"[""fitness""]",hi,IN,35613,micro,12000,85.9,synthetic_demo,True
+creator_0117,@bhavna_sharma_trav_117,Bhavna Sharma,youtube,travel,"[""food"", ""beauty""]",en,IN,10720,micro,12000,33.7,synthetic_demo,True
+creator_0118,@kavya_pillai_tech_118,Kavya Pillai,youtube,technology,"[""lifestyle""]",en,IN,17395,micro,12000,79.3,synthetic_demo,True
+creator_0119,@harini_reddy_fash_119,Harini Reddy,youtube,fashion,"[""lifestyle""]",bn,IN,20950,micro,12000,18.1,synthetic_demo,True
+creator_0120,@karan_nair_educ_120,Karan Nair,x,education,"[""travel""]",en,IN,25327,micro,12000,24.0,synthetic_demo,True
+creator_0121,@farhan_bose_fash_121,Farhan Bose,youtube,fashion,"[""finance"", ""travel""]",en,IN,24305,micro,12000,34.7,synthetic_demo,True
+creator_0122,@ananya_menon_gami_122,Ananya Menon,youtube,gaming,"[""lifestyle"", ""finance""]",en,IN,15459,micro,12000,77.4,synthetic_demo,True
+creator_0123,@ananya_patel_trav_123,Ananya Patel,instagram,travel,"[""fitness"", ""education""]",en,IN,13581,micro,12000,39.1,synthetic_demo,True
+creator_0124,@omkar_kapoor_life_124,Omkar Kapoor,x,lifestyle,"[""beauty"", ""fitness""]",en,IN,19131,micro,12000,45.4,synthetic_demo,True
+creator_0125,@vikram_jain_trav_125,Vikram Jain,youtube,travel,"[""education""]",en,IN,27970,micro,12000,58.6,synthetic_demo,True
+creator_0126,@gaurav_reddy_fina_126,Gaurav Reddy,instagram,finance,"[""education""]",en,IN,39679,micro,12000,77.5,synthetic_demo,True
+creator_0127,@farhan_chauhan_fina_127,Farhan Chauhan,youtube,finance,"[""gaming""]",en,IN,11965,micro,12000,38.7,synthetic_demo,True
+creator_0128,@priya_pillai_tech_128,Priya Pillai,youtube,technology,"[""gaming""]",en,IN,27957,micro,12000,94.0,synthetic_demo,True
+creator_0129,@ananya_malhotra_tech_129,Ananya Malhotra,youtube,technology,"[""food""]",bn,IN,23979,micro,12000,62.5,synthetic_demo,True
+creator_0130,@sanya_malhotra_food_130,Sanya Malhotra,youtube,food,"[""lifestyle"", ""fashion""]",en,IN,47819,micro,12000,14.9,synthetic_demo,True
+creator_0131,@omkar_sen_fash_131,Omkar Sen,youtube,fashion,"[""finance""]",ta,IN,44217,micro,12000,60.0,synthetic_demo,True
+creator_0132,@kavya_iyer_food_132,Kavya Iyer,instagram,food,"[""fashion""]",hi,IN,38987,micro,12000,25.1,synthetic_demo,True
+creator_0133,@meera_pillai_food_133,Meera Pillai,instagram,food,"[""gaming""]",hi,IN,39643,micro,12000,39.0,synthetic_demo,True
+creator_0134,@rohan_iyer_tech_134,Rohan Iyer,youtube,technology,"[""lifestyle""]",bn,IN,12690,micro,12000,82.8,synthetic_demo,True
+creator_0135,@ishaan_sharma_food_135,Ishaan Sharma,youtube,food,"[""fitness""]",en,IN,18464,micro,12000,11.5,synthetic_demo,True
+creator_0136,@ananya_menon_trav_136,Ananya Menon,instagram,travel,"[""fitness""]",ta,IN,11331,micro,12000,22.0,synthetic_demo,True
+creator_0137,@pooja_chauhan_life_137,Pooja Chauhan,instagram,lifestyle,"[""food"", ""fitness""]",en,IN,40984,micro,12000,9.0,synthetic_demo,True
+creator_0138,@shruti_joshi_beau_138,Shruti Joshi,instagram,beauty,"[""education""]",hi,IN,34765,micro,12000,17.4,synthetic_demo,True
+creator_0139,@aditya_kapoor_fash_139,Aditya Kapoor,instagram,fashion,"[""education""]",en,IN,19700,micro,12000,71.5,synthetic_demo,True
+creator_0140,@aditya_chauhan_beau_140,Aditya Chauhan,youtube,beauty,"[""finance"", ""lifestyle""]",en,IN,24379,micro,12000,19.9,synthetic_demo,True
+creator_0141,@varun_gupta_food_141,Varun Gupta,x,food,"[""education""]",en,IN,22933,micro,12000,53.8,synthetic_demo,True
+creator_0142,@tanvi_hegde_fina_142,Tanvi Hegde,x,finance,"[""beauty""]",hi,IN,21139,micro,12000,21.2,synthetic_demo,True
+creator_0143,@karan_gupta_life_143,Karan Gupta,instagram,lifestyle,"[""finance""]",en,IN,12873,micro,12000,31.9,synthetic_demo,True
+creator_0144,@bhavna_menon_educ_144,Bhavna Menon,youtube,education,"[""finance"", ""fitness""]",hi,IN,17834,micro,12000,10.7,synthetic_demo,True
+creator_0145,@sanya_pillai_fitn_145,Sanya Pillai,instagram,fitness,"[""education"", ""lifestyle""]",en,IN,16655,micro,12000,37.6,synthetic_demo,True
+creator_0146,@bhavna_verma_fash_146,Bhavna Verma,youtube,fashion,"[""technology""]",en,IN,16113,micro,12000,44.6,synthetic_demo,True
+creator_0147,@kavya_iyer_food_147,Kavya Iyer,instagram,food,"[""technology"", ""fashion""]",en,IN,22066,micro,12000,53.4,synthetic_demo,True
+creator_0148,@gaurav_hegde_tech_148,Gaurav Hegde,youtube,technology,"[""beauty"", ""gaming""]",hi,IN,15475,micro,12000,84.2,synthetic_demo,True
+creator_0149,@dev_sharma_educ_149,Dev Sharma,x,education,"[""travel""]",en,IN,22567,micro,12000,61.5,synthetic_demo,True
+creator_0150,@rohan_kapoor_gami_150,Rohan Kapoor,youtube,gaming,"[""technology""]",en,IN,12578,micro,12000,54.7,synthetic_demo,True
+creator_0151,@arjun_malhotra_fitn_151,Arjun Malhotra,youtube,fitness,"[""technology""]",ta,IN,45752,micro,12000,48.8,synthetic_demo,True
+creator_0152,@meera_iyer_tech_152,Meera Iyer,instagram,technology,"[""fashion""]",en,IN,19231,micro,12000,45.6,synthetic_demo,True
+creator_0153,@pooja_mehta_food_153,Pooja Mehta,youtube,food,"[""fashion""]",hi,IN,21324,micro,12000,33.2,synthetic_demo,True
+creator_0154,@arjun_sen_educ_154,Arjun Sen,instagram,education,"[""food""]",hi,IN,42622,micro,12000,60.5,synthetic_demo,True
+creator_0155,@aarav_kapoor_tech_155,Aarav Kapoor,youtube,technology,"[""lifestyle""]",en,IN,20266,micro,12000,32.2,synthetic_demo,True
+creator_0156,@tanvi_das_fitn_156,Tanvi Das,youtube,fitness,"[""technology"", ""food""]",en,IN,16123,micro,12000,41.7,synthetic_demo,True
+creator_0157,@shruti_khanna_trav_157,Shruti Khanna,youtube,travel,"[""fitness""]",en,IN,39312,micro,12000,60.6,synthetic_demo,True
+creator_0158,@neha_verma_trav_158,Neha Verma,youtube,travel,"[""fashion""]",en,IN,38733,micro,12000,66.6,synthetic_demo,True
+creator_0159,@arjun_pillai_fitn_159,Arjun Pillai,instagram,fitness,"[""fashion""]",en,IN,31694,micro,12000,67.9,synthetic_demo,True
+creator_0160,@tanvi_mehta_trav_160,Tanvi Mehta,instagram,travel,"[""beauty""]",en,IN,46602,micro,12000,22.6,synthetic_demo,True
+creator_0161,@tanvi_verma_fitn_161,Tanvi Verma,instagram,fitness,"[""lifestyle"", ""travel""]",en,IN,46981,micro,12000,80.6,synthetic_demo,True
+creator_0162,@rahul_reddy_educ_162,Rahul Reddy,instagram,education,"[""food""]",en,IN,37913,micro,12000,12.4,synthetic_demo,True
+creator_0163,@diya_reddy_fina_163,Diya Reddy,instagram,finance,"[""travel""]",en,IN,11629,micro,12000,93.6,synthetic_demo,True
+creator_0164,@siddharth_hegde_fash_164,Siddharth Hegde,instagram,fashion,"[""education""]",en,IN,12540,micro,12000,68.5,synthetic_demo,True
+creator_0165,@meera_verma_beau_165,Meera Verma,instagram,beauty,"[""fashion""]",hi,IN,12941,micro,12000,49.6,synthetic_demo,True
+creator_0166,@bhavna_nair_fitn_166,Bhavna Nair,youtube,fitness,"[""finance"", ""education""]",en,IN,41405,micro,12000,93.8,synthetic_demo,True
+creator_0167,@tarun_joshi_tech_167,Tarun Joshi,instagram,technology,"[""fashion"", ""education""]",hi,IN,35438,micro,12000,46.5,synthetic_demo,True
+creator_0168,@gaurav_kapoor_tech_168,Gaurav Kapoor,youtube,technology,"[""travel""]",hi,IN,45573,micro,12000,48.7,synthetic_demo,True
+creator_0169,@dev_malhotra_trav_169,Dev Malhotra,instagram,travel,"[""food"", ""gaming""]",en,IN,16738,micro,12000,32.9,synthetic_demo,True
+creator_0170,@pooja_pillai_educ_170,Pooja Pillai,instagram,education,"[""finance""]",hi,IN,42548,micro,12000,72.6,synthetic_demo,True
+creator_0171,@pooja_patel_fitn_171,Pooja Patel,youtube,fitness,"[""travel""]",en,IN,39332,micro,12000,51.8,synthetic_demo,True
+creator_0172,@shruti_sharma_gami_172,Shruti Sharma,instagram,gaming,"[""beauty"", ""food""]",en,IN,16483,micro,12000,89.9,synthetic_demo,True
+creator_0173,@ishaan_chauhan_trav_173,Ishaan Chauhan,instagram,travel,"[""technology""]",en,IN,29616,micro,12000,58.4,synthetic_demo,True
+creator_0174,@siddharth_iyer_life_174,Siddharth Iyer,instagram,lifestyle,"[""food""]",en,IN,20596,micro,12000,52.2,synthetic_demo,True
+creator_0175,@ananya_nair_food_175,Ananya Nair,x,food,"[""education""]",en,IN,15245,micro,12000,24.6,synthetic_demo,True
+creator_0176,@kavya_iyer_life_176,Kavya Iyer,instagram,lifestyle,"[""finance"", ""travel""]",hi,IN,21363,micro,12000,34.0,synthetic_demo,True
+creator_0177,@vikram_malhotra_fash_177,Vikram Malhotra,youtube,fashion,"[""education""]",en,IN,38056,micro,12000,9.5,synthetic_demo,True
+creator_0178,@lavanya_das_tech_178,Lavanya Das,instagram,technology,"[""travel""]",bn,IN,46489,micro,12000,52.9,synthetic_demo,True
+creator_0179,@nikhil_nair_fina_179,Nikhil Nair,instagram,finance,"[""fashion"", ""gaming""]",hi,IN,37076,micro,12000,15.2,synthetic_demo,True
+creator_0180,@shruti_hegde_educ_180,Shruti Hegde,instagram,education,"[""gaming""]",en,IN,26226,micro,12000,27.2,synthetic_demo,True
+creator_0181,@dev_reddy_trav_181,Dev Reddy,youtube,travel,"[""fashion"", ""education""]",en,IN,174550,mid,40000,57.0,synthetic_demo,True
+creator_0182,@farhan_bose_tech_182,Farhan Bose,x,technology,"[""travel""]",bn,IN,128213,mid,40000,51.0,synthetic_demo,True
+creator_0183,@harini_hegde_educ_183,Harini Hegde,instagram,education,"[""food""]",en,IN,55367,mid,40000,55.4,synthetic_demo,True
+creator_0184,@rahul_mehta_food_184,Rahul Mehta,instagram,food,"[""gaming""]",hi,IN,140075,mid,40000,64.5,synthetic_demo,True
+creator_0185,@aarav_malhotra_fitn_185,Aarav Malhotra,youtube,fitness,"[""education""]",en,IN,116212,mid,40000,65.5,synthetic_demo,True
+creator_0186,@neha_hegde_tech_186,Neha Hegde,youtube,technology,"[""finance""]",en,IN,183420,mid,40000,88.5,synthetic_demo,True
+creator_0187,@rahul_kulkarni_life_187,Rahul Kulkarni,instagram,lifestyle,"[""technology""]",en,IN,90820,mid,40000,14.4,synthetic_demo,True
+creator_0188,@zoya_sharma_beau_188,Zoya Sharma,instagram,beauty,"[""travel""]",en,IN,101325,mid,40000,44.2,synthetic_demo,True
+creator_0189,@neha_bose_food_189,Neha Bose,instagram,food,"[""lifestyle""]",hi,IN,110909,mid,40000,48.1,synthetic_demo,True
+creator_0190,@farhan_menon_food_190,Farhan Menon,instagram,food,"[""beauty"", ""technology""]",en,IN,190045,mid,40000,80.6,synthetic_demo,True
+creator_0191,@ishaan_jain_trav_191,Ishaan Jain,instagram,travel,"[""fashion"", ""fitness""]",en,IN,216545,mid,40000,29.3,synthetic_demo,True
+creator_0192,@ishaan_jain_trav_192,Ishaan Jain,x,travel,"[""food"", ""finance""]",ta,IN,139540,mid,40000,21.5,synthetic_demo,True
+creator_0193,@shruti_nair_life_193,Shruti Nair,instagram,lifestyle,"[""technology""]",en,IN,116256,mid,40000,24.5,synthetic_demo,True
+creator_0194,@kavya_verma_beau_194,Kavya Verma,instagram,beauty,"[""fitness""]",hi,IN,84800,mid,40000,56.5,synthetic_demo,True
+creator_0195,@tanvi_das_fina_195,Tanvi Das,instagram,finance,"[""beauty""]",hi,IN,232343,mid,40000,53.2,synthetic_demo,True
+creator_0196,@shruti_das_life_196,Shruti Das,youtube,lifestyle,"[""beauty""]",en,IN,156027,mid,40000,48.6,synthetic_demo,True
+creator_0197,@arjun_gupta_fitn_197,Arjun Gupta,instagram,fitness,"[""education""]",en,IN,66121,mid,40000,29.5,synthetic_demo,True
+creator_0198,@shruti_rao_food_198,Shruti Rao,youtube,food,"[""beauty""]",bn,IN,164083,mid,40000,36.3,synthetic_demo,True
+creator_0199,@harini_joshi_tech_199,Harini Joshi,instagram,technology,"[""fitness""]",en,IN,72145,mid,40000,45.3,synthetic_demo,True
+creator_0200,@meera_das_fash_200,Meera Das,youtube,fashion,"[""technology"", ""beauty""]",hi,IN,101528,mid,40000,58.4,synthetic_demo,True
+creator_0201,@varun_iyer_fitn_201,Varun Iyer,instagram,fitness,"[""lifestyle"", ""beauty""]",en,IN,129450,mid,40000,59.7,synthetic_demo,True
+creator_0202,@bhavna_kapoor_beau_202,Bhavna Kapoor,instagram,beauty,"[""lifestyle"", ""food""]",en,IN,99796,mid,40000,63.5,synthetic_demo,True
+creator_0203,@priya_bhat_fina_203,Priya Bhat,instagram,finance,"[""lifestyle""]",en,IN,108362,mid,40000,55.1,synthetic_demo,True
+creator_0204,@harini_bhat_food_204,Harini Bhat,youtube,food,"[""gaming"", ""finance""]",en,IN,143646,mid,40000,81.6,synthetic_demo,True
+creator_0205,@ishaan_joshi_food_205,Ishaan Joshi,instagram,food,"[""technology"", ""beauty""]",bn,IN,218143,mid,40000,43.2,synthetic_demo,True
+creator_0206,@tanvi_malhotra_educ_206,Tanvi Malhotra,x,education,"[""fashion"", ""fitness""]",hi,IN,97090,mid,40000,36.4,synthetic_demo,True
+creator_0207,@farhan_desai_beau_207,Farhan Desai,youtube,beauty,"[""fitness""]",hi,IN,205149,mid,40000,51.4,synthetic_demo,True
+creator_0208,@neha_patel_food_208,Neha Patel,instagram,food,"[""fitness""]",hi,IN,139855,mid,40000,59.4,synthetic_demo,True
+creator_0209,@omkar_bose_trav_209,Omkar Bose,youtube,travel,"[""beauty"", ""fashion""]",en,IN,103018,mid,40000,82.4,synthetic_demo,True
+creator_0210,@tanvi_sharma_educ_210,Tanvi Sharma,x,education,"[""food""]",en,IN,61200,mid,40000,39.6,synthetic_demo,True
+creator_0211,@sanya_gupta_beau_211,Sanya Gupta,instagram,beauty,"[""technology""]",en,IN,113607,mid,40000,58.4,synthetic_demo,True
+creator_0212,@esha_sen_life_212,Esha Sen,instagram,lifestyle,"[""education""]",en,IN,214192,mid,40000,9.7,synthetic_demo,True
+creator_0213,@gaurav_desai_trav_213,Gaurav Desai,instagram,travel,"[""technology"", ""fashion""]",en,IN,70357,mid,40000,42.5,synthetic_demo,True
+creator_0214,@rohan_chauhan_tech_214,Rohan Chauhan,instagram,technology,"[""finance""]",en,IN,126597,mid,40000,59.2,synthetic_demo,True
+creator_0215,@pooja_sharma_gami_215,Pooja Sharma,instagram,gaming,"[""travel"", ""beauty""]",en,IN,121187,mid,40000,34.0,synthetic_demo,True
+creator_0216,@zoya_reddy_trav_216,Zoya Reddy,instagram,travel,"[""technology"", ""education""]",en,IN,62657,mid,40000,18.6,synthetic_demo,True
+creator_0217,@farhan_joshi_gami_217,Farhan Joshi,instagram,gaming,"[""fashion""]",hi,IN,150932,mid,40000,47.1,synthetic_demo,True
+creator_0218,@ananya_bhat_fina_218,Ananya Bhat,x,finance,"[""education""]",en,IN,68248,mid,40000,81.6,synthetic_demo,True
+creator_0219,@zoya_desai_food_219,Zoya Desai,youtube,food,"[""finance""]",bn,IN,221006,mid,40000,52.5,synthetic_demo,True
+creator_0220,@meera_patel_life_220,Meera Patel,instagram,lifestyle,"[""finance""]",hi,IN,90113,mid,40000,34.9,synthetic_demo,True
+creator_0221,@neha_khanna_beau_221,Neha Khanna,youtube,beauty,"[""technology"", ""gaming""]",hi,IN,115015,mid,40000,82.7,synthetic_demo,True
+creator_0222,@bhavna_kapoor_educ_222,Bhavna Kapoor,instagram,education,"[""beauty"", ""food""]",en,IN,93810,mid,40000,52.5,synthetic_demo,True
+creator_0223,@esha_khanna_trav_223,Esha Khanna,instagram,travel,"[""technology"", ""fitness""]",hi,IN,129819,mid,40000,75.5,synthetic_demo,True
+creator_0224,@kavya_kulkarni_trav_224,Kavya Kulkarni,youtube,travel,"[""food""]",en,IN,55932,mid,40000,52.0,synthetic_demo,True
+creator_0225,@ishaan_pillai_gami_225,Ishaan Pillai,x,gaming,"[""finance""]",mr,IN,103117,mid,40000,57.2,synthetic_demo,True
+creator_0226,@pooja_chauhan_life_226,Pooja Chauhan,instagram,lifestyle,"[""finance""]",ta,IN,94463,mid,40000,48.3,synthetic_demo,True
+creator_0227,@zoya_sen_food_227,Zoya Sen,youtube,food,"[""finance""]",hi,IN,87086,mid,40000,85.8,synthetic_demo,True
+creator_0228,@arjun_nair_food_228,Arjun Nair,instagram,food,"[""lifestyle"", ""finance""]",en,IN,61692,mid,40000,11.4,synthetic_demo,True
+creator_0229,@esha_sen_food_229,Esha Sen,instagram,food,"[""lifestyle""]",ta,IN,69003,mid,40000,69.2,synthetic_demo,True
+creator_0230,@kavya_nair_gami_230,Kavya Nair,instagram,gaming,"[""food"", ""travel""]",en,IN,60109,mid,40000,32.0,synthetic_demo,True
+creator_0231,@vikram_kapoor_trav_231,Vikram Kapoor,instagram,travel,"[""food"", ""lifestyle""]",en,IN,184452,mid,40000,10.2,synthetic_demo,True
+creator_0232,@meera_menon_tech_232,Meera Menon,x,technology,"[""lifestyle""]",en,IN,211717,mid,40000,90.4,synthetic_demo,True
+creator_0233,@rohan_desai_food_233,Rohan Desai,instagram,food,"[""beauty""]",hi,IN,50755,mid,40000,93.5,synthetic_demo,True
+creator_0234,@priya_nair_fash_234,Priya Nair,instagram,fashion,"[""lifestyle""]",en,IN,231308,mid,40000,16.9,synthetic_demo,True
+creator_0235,@vikram_rao_life_235,Vikram Rao,instagram,lifestyle,"[""food""]",en,IN,197693,mid,40000,37.1,synthetic_demo,True
+creator_0236,@farhan_malhotra_trav_236,Farhan Malhotra,x,travel,"[""education""]",en,IN,50772,mid,40000,76.0,synthetic_demo,True
+creator_0237,@meera_reddy_trav_237,Meera Reddy,instagram,travel,"[""gaming"", ""education""]",en,IN,187718,mid,40000,74.7,synthetic_demo,True
+creator_0238,@vikram_bose_trav_238,Vikram Bose,youtube,travel,"[""fashion""]",hi,IN,66101,mid,40000,60.7,synthetic_demo,True
+creator_0239,@lavanya_mehta_beau_239,Lavanya Mehta,instagram,beauty,"[""education""]",hi,IN,58881,mid,40000,22.3,synthetic_demo,True
+creator_0240,@omkar_kapoor_fash_240,Omkar Kapoor,instagram,fashion,"[""fitness""]",bn,IN,183361,mid,40000,70.0,synthetic_demo,True
+creator_0241,@diya_kapoor_trav_241,Diya Kapoor,youtube,travel,"[""education""]",en,IN,72188,mid,40000,94.1,synthetic_demo,True
+creator_0242,@omkar_kapoor_educ_242,Omkar Kapoor,youtube,education,"[""technology""]",en,IN,111942,mid,40000,59.2,synthetic_demo,True
+creator_0243,@shruti_gupta_tech_243,Shruti Gupta,instagram,technology,"[""finance""]",hi,IN,84740,mid,40000,18.2,synthetic_demo,True
+creator_0244,@rohan_khanna_educ_244,Rohan Khanna,instagram,education,"[""finance""]",hi,IN,58784,mid,40000,89.3,synthetic_demo,True
+creator_0245,@nikhil_reddy_life_245,Nikhil Reddy,instagram,lifestyle,"[""finance""]",hi,IN,114743,mid,40000,83.3,synthetic_demo,True
+creator_0246,@varun_verma_life_246,Varun Verma,instagram,lifestyle,"[""fashion""]",en,IN,139974,mid,40000,64.1,synthetic_demo,True
+creator_0247,@vikram_joshi_gami_247,Vikram Joshi,x,gaming,"[""education"", ""lifestyle""]",en,IN,59825,mid,40000,78.9,synthetic_demo,True
+creator_0248,@karan_rao_food_248,Karan Rao,youtube,food,"[""education""]",en,IN,91142,mid,40000,73.9,synthetic_demo,True
+creator_0249,@ananya_nair_fina_249,Ananya Nair,youtube,finance,"[""gaming""]",en,IN,69801,mid,40000,24.4,synthetic_demo,True
+creator_0250,@aditya_verma_beau_250,Aditya Verma,instagram,beauty,"[""food""]",hi,IN,92949,mid,40000,91.9,synthetic_demo,True
+creator_0251,@vikram_iyer_tech_251,Vikram Iyer,instagram,technology,"[""gaming""]",en,IN,234833,mid,40000,30.0,synthetic_demo,True
+creator_0252,@karan_kulkarni_tech_252,Karan Kulkarni,youtube,technology,"[""lifestyle""]",hi,IN,162551,mid,40000,90.2,synthetic_demo,True
+creator_0253,@aditya_nair_fitn_253,Aditya Nair,instagram,fitness,"[""beauty""]",en,IN,58060,mid,40000,70.0,synthetic_demo,True
+creator_0254,@aarav_kapoor_educ_254,Aarav Kapoor,youtube,education,"[""fashion"", ""travel""]",hi,IN,213403,mid,40000,64.6,synthetic_demo,True
+creator_0255,@sanya_sen_food_255,Sanya Sen,instagram,food,"[""finance"", ""beauty""]",en,IN,61627,mid,40000,42.2,synthetic_demo,True
+creator_0256,@rohan_kulkarni_tech_256,Rohan Kulkarni,youtube,technology,"[""finance""]",en,IN,129861,mid,40000,29.4,synthetic_demo,True
+creator_0257,@bhavna_bhat_fina_257,Bhavna Bhat,instagram,finance,"[""fitness""]",en,IN,101188,mid,40000,8.3,synthetic_demo,True
+creator_0258,@pooja_jain_tech_258,Pooja Jain,youtube,technology,"[""travel"", ""finance""]",bn,IN,64346,mid,40000,54.4,synthetic_demo,True
+creator_0259,@omkar_verma_fitn_259,Omkar Verma,instagram,fitness,"[""lifestyle""]",hi,IN,134140,mid,40000,34.9,synthetic_demo,True
+creator_0260,@varun_verma_educ_260,Varun Verma,youtube,education,"[""fashion""]",bn,IN,131766,mid,40000,14.7,synthetic_demo,True
+creator_0261,@pooja_sen_gami_261,Pooja Sen,instagram,gaming,"[""education"", ""finance""]",hi,IN,240174,mid,40000,42.2,synthetic_demo,True
+creator_0262,@dev_reddy_fash_262,Dev Reddy,instagram,fashion,"[""lifestyle"", ""fitness""]",hi,IN,107104,mid,40000,77.1,synthetic_demo,True
+creator_0263,@neha_bose_tech_263,Neha Bose,instagram,technology,"[""finance""]",hi,IN,161887,mid,40000,41.6,synthetic_demo,True
+creator_0264,@neha_nair_fash_264,Neha Nair,youtube,fashion,"[""beauty"", ""fitness""]",en,IN,173445,mid,40000,87.5,synthetic_demo,True
+creator_0265,@aarav_rao_gami_265,Aarav Rao,youtube,gaming,"[""lifestyle""]",bn,IN,146134,mid,40000,70.1,synthetic_demo,True
+creator_0266,@rahul_pillai_life_266,Rahul Pillai,instagram,lifestyle,"[""gaming"", ""fitness""]",en,IN,54066,mid,40000,95.8,synthetic_demo,True
+creator_0267,@esha_khanna_fash_267,Esha Khanna,youtube,fashion,"[""education""]",en,IN,119021,mid,40000,35.0,synthetic_demo,True
+creator_0268,@harini_jain_beau_268,Harini Jain,instagram,beauty,"[""gaming""]",en,IN,111592,mid,40000,25.0,synthetic_demo,True
+creator_0269,@karan_chauhan_beau_269,Karan Chauhan,instagram,beauty,"[""technology"", ""fashion""]",en,IN,125320,mid,40000,92.9,synthetic_demo,True
+creator_0270,@vikram_gupta_trav_270,Vikram Gupta,instagram,travel,"[""finance""]",en,IN,172516,mid,40000,10.7,synthetic_demo,True
+creator_0271,@gaurav_verma_trav_271,Gaurav Verma,instagram,travel,"[""finance""]",en,IN,280360,macro,120000,34.5,synthetic_demo,True
+creator_0272,@meera_pillai_beau_272,Meera Pillai,instagram,beauty,"[""lifestyle""]",hi,IN,438047,macro,120000,74.1,synthetic_demo,True
+creator_0273,@neha_gupta_gami_273,Neha Gupta,x,gaming,"[""technology""]",mr,IN,773414,macro,120000,36.3,synthetic_demo,True
+creator_0274,@arjun_reddy_tech_274,Arjun Reddy,instagram,technology,"[""travel"", ""gaming""]",hi,IN,862209,macro,120000,36.2,synthetic_demo,True
+creator_0275,@gaurav_menon_educ_275,Gaurav Menon,instagram,education,"[""fashion""]",hi,IN,357403,macro,120000,42.6,synthetic_demo,True
+creator_0276,@nikhil_hegde_food_276,Nikhil Hegde,instagram,food,"[""education""]",en,IN,620075,macro,120000,26.8,synthetic_demo,True
+creator_0277,@shruti_mehta_fina_277,Shruti Mehta,youtube,finance,"[""fashion""]",bn,IN,726678,macro,120000,80.2,synthetic_demo,True
+creator_0278,@shruti_bhat_fitn_278,Shruti Bhat,instagram,fitness,"[""lifestyle""]",hi,IN,969528,macro,120000,29.2,synthetic_demo,True
+creator_0279,@diya_malhotra_beau_279,Diya Malhotra,instagram,beauty,"[""gaming""]",en,IN,561139,macro,120000,26.1,synthetic_demo,True
+creator_0280,@gaurav_iyer_gami_280,Gaurav Iyer,youtube,gaming,"[""fashion""]",hi,IN,533335,macro,120000,83.0,synthetic_demo,True
+creator_0281,@lavanya_menon_life_281,Lavanya Menon,instagram,lifestyle,"[""fashion"", ""fitness""]",ta,IN,500497,macro,120000,54.0,synthetic_demo,True
+creator_0282,@dev_rao_fash_282,Dev Rao,instagram,fashion,"[""lifestyle""]",en,IN,446789,macro,120000,37.8,synthetic_demo,True
+creator_0283,@diya_verma_gami_283,Diya Verma,instagram,gaming,"[""travel""]",en,IN,684844,macro,120000,55.2,synthetic_demo,True
+creator_0284,@rohan_verma_trav_284,Rohan Verma,x,travel,"[""food""]",hi,IN,272515,macro,120000,46.3,synthetic_demo,True
+creator_0285,@arjun_mehta_fina_285,Arjun Mehta,instagram,finance,"[""education""]",en,IN,944274,macro,120000,89.2,synthetic_demo,True
+creator_0286,@nikhil_rao_trav_286,Nikhil Rao,youtube,travel,"[""fitness""]",en,IN,503557,macro,120000,77.4,synthetic_demo,True
+creator_0287,@esha_jain_fitn_287,Esha Jain,youtube,fitness,"[""finance"", ""education""]",en,IN,932119,macro,120000,91.1,synthetic_demo,True
+creator_0288,@diya_desai_fash_288,Diya Desai,instagram,fashion,"[""lifestyle""]",en,IN,387065,macro,120000,21.8,synthetic_demo,True
+creator_0289,@manav_kulkarni_fina_289,Manav Kulkarni,instagram,finance,"[""beauty""]",hi,IN,704390,macro,120000,50.4,synthetic_demo,True
+creator_0290,@neha_patel_beau_290,Neha Patel,instagram,beauty,"[""technology""]",en,IN,524186,macro,120000,57.8,synthetic_demo,True
+creator_0291,@harini_jain_fina_291,Harini Jain,instagram,finance,"[""fashion""]",en,IN,932525,macro,120000,78.0,synthetic_demo,True
+creator_0292,@harini_hegde_educ_292,Harini Hegde,instagram,education,"[""technology""]",en,IN,482052,macro,120000,53.3,synthetic_demo,True
+creator_0293,@karan_das_trav_293,Karan Das,instagram,travel,"[""technology""]",bn,IN,342126,macro,120000,70.1,synthetic_demo,True
+creator_0294,@kavya_sharma_gami_294,Kavya Sharma,youtube,gaming,"[""technology""]",mr,IN,318670,macro,120000,46.0,synthetic_demo,True
+creator_0295,@bhavna_bhat_beau_295,Bhavna Bhat,instagram,beauty,"[""technology""]",en,IN,957822,macro,120000,65.4,synthetic_demo,True
+creator_0296,@rohan_das_beau_296,Rohan Das,instagram,beauty,"[""gaming""]",en,IN,923846,macro,120000,58.1,synthetic_demo,True
+creator_0297,@kavya_bhat_food_297,Kavya Bhat,instagram,food,"[""gaming"", ""technology""]",hi,IN,658459,macro,120000,84.5,synthetic_demo,True
+creator_0298,@priya_verma_food_298,Priya Verma,instagram,food,"[""fashion""]",hi,IN,429142,macro,120000,90.5,synthetic_demo,True
+creator_0299,@aditya_desai_gami_299,Aditya Desai,instagram,gaming,"[""travel""]",hi,IN,574570,macro,120000,26.4,synthetic_demo,True
+creator_0300,@omkar_sen_tech_300,Omkar Sen,youtube,technology,"[""travel""]",en,IN,321429,macro,120000,61.1,synthetic_demo,True
+creator_0301,@shruti_nair_fina_301,Shruti Nair,instagram,finance,"[""fashion""]",hi,IN,818713,macro,120000,25.8,synthetic_demo,True
+creator_0302,@neha_malhotra_fitn_302,Neha Malhotra,youtube,fitness,"[""fashion""]",en,IN,331998,macro,120000,41.1,synthetic_demo,True
+creator_0303,@siddharth_bose_fitn_303,Siddharth Bose,instagram,fitness,"[""travel"", ""food""]",en,IN,408981,macro,120000,24.7,synthetic_demo,True
+creator_0304,@neha_khanna_fitn_304,Neha Khanna,instagram,fitness,"[""technology""]",en,IN,562468,macro,120000,27.1,synthetic_demo,True
+creator_0305,@dev_malhotra_beau_305,Dev Malhotra,instagram,beauty,"[""finance""]",hi,IN,281759,macro,120000,21.7,synthetic_demo,True
+creator_0306,@nikhil_jain_trav_306,Nikhil Jain,instagram,travel,"[""gaming"", ""food""]",hi,IN,382444,macro,120000,41.4,synthetic_demo,True
+creator_0307,@nikhil_menon_fina_307,Nikhil Menon,youtube,finance,"[""education"", ""beauty""]",en,IN,363858,macro,120000,49.1,synthetic_demo,True
+creator_0308,@harini_patel_fina_308,Harini Patel,youtube,finance,"[""gaming"", ""beauty""]",en,IN,507022,macro,120000,17.3,synthetic_demo,True
+creator_0309,@bhavna_khanna_fash_309,Bhavna Khanna,x,fashion,"[""gaming""]",en,IN,525129,macro,120000,18.2,synthetic_demo,True
+creator_0310,@siddharth_khanna_educ_310,Siddharth Khanna,instagram,education,"[""gaming"", ""finance""]",en,IN,381910,macro,120000,50.3,synthetic_demo,True
+creator_0311,@arjun_das_food_311,Arjun Das,instagram,food,"[""fitness""]",en,IN,447936,macro,120000,60.3,synthetic_demo,True
+creator_0312,@rohan_bhat_fitn_312,Rohan Bhat,instagram,fitness,"[""education""]",hi,IN,506593,macro,120000,82.7,synthetic_demo,True
+creator_0313,@aarav_joshi_fitn_313,Aarav Joshi,instagram,fitness,"[""gaming""]",en,IN,263891,macro,120000,52.9,synthetic_demo,True
+creator_0314,@bhavna_das_beau_314,Bhavna Das,x,beauty,"[""food""]",en,IN,292202,macro,120000,14.9,synthetic_demo,True
+creator_0315,@kavya_desai_life_315,Kavya Desai,x,lifestyle,"[""gaming"", ""fashion""]",en,IN,525517,macro,120000,56.3,synthetic_demo,True
+creator_0316,@sanya_jain_trav_316,Sanya Jain,instagram,travel,"[""finance""]",bn,IN,381946,macro,120000,64.5,synthetic_demo,True
+creator_0317,@zoya_jain_tech_317,Zoya Jain,x,technology,"[""fashion""]",hi,IN,849793,macro,120000,47.6,synthetic_demo,True
+creator_0318,@varun_desai_fitn_318,Varun Desai,instagram,fitness,"[""finance""]",en,IN,278278,macro,120000,86.2,synthetic_demo,True
+creator_0319,@rohan_sharma_tech_319,Rohan Sharma,x,technology,"[""education""]",bn,IN,266454,macro,120000,43.2,synthetic_demo,True
+creator_0320,@esha_mehta_trav_320,Esha Mehta,youtube,travel,"[""fashion"", ""beauty""]",en,IN,405657,macro,120000,57.1,synthetic_demo,True
+creator_0321,@vikram_patel_educ_321,Vikram Patel,instagram,education,"[""food"", ""lifestyle""]",ta,IN,631769,macro,120000,68.0,synthetic_demo,True
+creator_0322,@diya_mehta_fina_322,Diya Mehta,x,finance,"[""lifestyle""]",en,IN,303909,macro,120000,79.9,synthetic_demo,True
+creator_0323,@bhavna_bose_food_323,Bhavna Bose,instagram,food,"[""finance"", ""fashion""]",hi,IN,373963,macro,120000,78.5,synthetic_demo,True
+creator_0324,@dev_bose_fash_324,Dev Bose,x,fashion,"[""gaming""]",en,IN,483832,macro,120000,47.3,synthetic_demo,True
+creator_0325,@varun_jain_food_325,Varun Jain,instagram,food,"[""gaming""]",en,IN,654056,macro,120000,19.0,synthetic_demo,True
+creator_0326,@bhavna_chauhan_fina_326,Bhavna Chauhan,youtube,finance,"[""food"", ""technology""]",hi,IN,398555,macro,120000,12.8,synthetic_demo,True
+creator_0327,@ishaan_pillai_food_327,Ishaan Pillai,instagram,food,"[""beauty""]",en,IN,574325,macro,120000,22.6,synthetic_demo,True
+creator_0328,@esha_jain_trav_328,Esha Jain,instagram,travel,"[""food""]",en,IN,357069,macro,120000,79.1,synthetic_demo,True
+creator_0329,@aditya_menon_gami_329,Aditya Menon,youtube,gaming,"[""fitness"", ""lifestyle""]",en,IN,701268,macro,120000,87.2,synthetic_demo,True
+creator_0330,@zoya_das_trav_330,Zoya Das,instagram,travel,"[""education""]",en,IN,967171,macro,120000,68.5,synthetic_demo,True
+creator_0331,@diya_pillai_tech_331,Diya Pillai,instagram,technology,"[""fitness"", ""lifestyle""]",hi,IN,1750767,mega,300000,73.0,synthetic_demo,True
+creator_0332,@harini_reddy_fina_332,Harini Reddy,instagram,finance,"[""fitness""]",en,IN,1644481,mega,300000,29.2,synthetic_demo,True
+creator_0333,@vikram_gupta_fitn_333,Vikram Gupta,instagram,fitness,"[""travel""]",mr,IN,1205646,mega,300000,30.0,synthetic_demo,True
+creator_0334,@diya_kulkarni_tech_334,Diya Kulkarni,youtube,technology,"[""travel"", ""finance""]",en,IN,1179743,mega,300000,63.7,synthetic_demo,True
+creator_0335,@dev_nair_food_335,Dev Nair,instagram,food,"[""lifestyle""]",mr,IN,2558390,mega,300000,11.3,synthetic_demo,True
+creator_0336,@tanvi_malhotra_tech_336,Tanvi Malhotra,instagram,technology,"[""gaming""]",en,IN,1824326,mega,300000,30.8,synthetic_demo,True
+creator_0337,@rohan_bose_fitn_337,Rohan Bose,youtube,fitness,"[""finance""]",ta,IN,1320986,mega,300000,67.8,synthetic_demo,True
+creator_0338,@karan_bhat_gami_338,Karan Bhat,x,gaming,"[""lifestyle""]",en,IN,2449971,mega,300000,21.6,synthetic_demo,True
+creator_0339,@priya_iyer_educ_339,Priya Iyer,instagram,education,"[""gaming"", ""lifestyle""]",en,IN,1187384,mega,300000,73.1,synthetic_demo,True
+creator_0340,@shruti_bhat_fitn_340,Shruti Bhat,youtube,fitness,"[""finance"", ""fashion""]",en,IN,2275869,mega,300000,50.6,synthetic_demo,True
+creator_0341,@zoya_gupta_educ_341,Zoya Gupta,x,education,"[""fashion"", ""gaming""]",bn,IN,1020980,mega,300000,84.2,synthetic_demo,True
+creator_0342,@rahul_pillai_fash_342,Rahul Pillai,instagram,fashion,"[""technology""]",en,IN,2948221,mega,300000,72.9,synthetic_demo,True
+creator_0343,@arjun_rao_educ_343,Arjun Rao,instagram,education,"[""food"", ""finance""]",ta,IN,2520357,mega,300000,47.2,synthetic_demo,True
+creator_0344,@shruti_sen_fash_344,Shruti Sen,instagram,fashion,"[""education""]",hi,IN,1442073,mega,300000,29.5,synthetic_demo,True
+creator_0345,@rahul_menon_fitn_345,Rahul Menon,youtube,fitness,"[""lifestyle""]",en,IN,1144006,mega,300000,41.6,synthetic_demo,True
+creator_0346,@meera_pillai_fitn_346,Meera Pillai,youtube,fitness,"[""beauty"", ""travel""]",en,IN,3580934,mega,300000,43.9,synthetic_demo,True
+creator_0347,@zoya_patel_fina_347,Zoya Patel,youtube,finance,"[""technology""]",mr,IN,2269845,mega,300000,29.4,synthetic_demo,True
+creator_0348,@dev_reddy_educ_348,Dev Reddy,instagram,education,"[""technology""]",en,IN,4223753,mega,300000,88.8,synthetic_demo,True
+creator_0349,@rahul_malhotra_food_349,Rahul Malhotra,instagram,food,"[""technology""]",hi,IN,1887456,mega,300000,33.7,synthetic_demo,True
+creator_0350,@ananya_iyer_food_350,Ananya Iyer,instagram,food,"[""fitness"", ""beauty""]",bn,IN,1776793,mega,300000,35.5,synthetic_demo,True
+creator_0351,@gaurav_menon_fitn_351,Gaurav Menon,instagram,fitness,"[""beauty""]",en,IN,4373129,mega,300000,39.3,synthetic_demo,True
+creator_0352,@sanya_gupta_tech_352,Sanya Gupta,instagram,technology,"[""travel""]",en,IN,4203332,mega,300000,41.3,synthetic_demo,True
+creator_0353,@priya_hegde_gami_353,Priya Hegde,instagram,gaming,"[""finance"", ""technology""]",hi,IN,1565601,mega,300000,21.2,synthetic_demo,True
+creator_0354,@karan_rao_educ_354,Karan Rao,youtube,education,"[""fashion""]",en,IN,1033505,mega,300000,17.4,synthetic_demo,True
+creator_0355,@sanya_menon_fina_355,Sanya Menon,instagram,finance,"[""gaming""]",hi,IN,3039045,mega,300000,20.8,synthetic_demo,True
+creator_0356,@pooja_bhat_beau_356,Pooja Bhat,instagram,beauty,"[""technology"", ""gaming""]",hi,IN,2198574,mega,300000,44.2,synthetic_demo,True
+creator_0357,@priya_reddy_beau_357,Priya Reddy,instagram,beauty,"[""fitness""]",hi,IN,3587790,mega,300000,94.5,synthetic_demo,True
+creator_0358,@omkar_sen_fina_358,Omkar Sen,instagram,finance,"[""fashion""]",en,IN,1452061,mega,300000,77.8,synthetic_demo,True
+creator_0359,@varun_gupta_educ_359,Varun Gupta,instagram,education,"[""travel""]",en,IN,2746201,mega,300000,38.8,synthetic_demo,True
+creator_0360,@harini_sharma_gami_360,Harini Sharma,youtube,gaming,"[""education"", ""fashion""]",en,IN,3898905,mega,300000,78.3,synthetic_demo,True

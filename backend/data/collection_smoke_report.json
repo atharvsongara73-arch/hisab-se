@@ -1,0 +1,67 @@
+{
+  "collected_at": "2026-12-25T23:43:00.566832+00:00",
+  "smoke_test": true,
+  "output_parquet": "/home/antigravity/spend-it-right/backend/data/processed/youtube_smoke_20.parquet",
+  "discovery": {
+    "queries_executed": 10,
+    "unique_channels_discovered": 450,
+    "niche_breakdown": {
+      "tech_reviews": 450
+    }
+  },
+  "channels_after_metadata_filter": 20,
+  "checked_tier_counts": {
+    "mega": 2,
+    "macro": 1,
+    "mid": 1,
+    "micro": 2,
+    "nano": 14
+  },
+  "channels_qualifying_45v_12m": 6,
+  "channels_selected": 6,
+  "tier_counts": {
+    "mega": 2,
+    "macro": 1,
+    "mid": 1,
+    "nano": 2
+  },
+  "videos_per_channel_checked": {
+    "min": 0,
+    "median": 16.5,
+    "mean": 37.6,
+    "max": 149
+  },
+  "videos_per_channel_saved": {
+    "min": 59,
+    "median": 94.5,
+    "mean": 101.2,
+    "max": 149
+  },
+  "total_videos_saved": 607,
+  "date_min": "2022-03-06T04:01:00+00:00",
+  "date_max": "2026-12-23T06:45:12+00:00",
+  "date_span_days": 1753,
+  "missing_likes": 0,
+  "missing_comments": 0,
+  "channel_drops": {
+    "fewer_than_45_qualifying_videos": 14
+  },
+  "video_drops": {
+    "video_short_le_3min": 462,
+    "video_zero_or_live_duration": 1
+  },
+  "api_usage": {
+    "live_calls": {
+      "playlistItems": 19,
+      "videos": 21
+    },
+    "cache_hits": {
+      "search": 10,
+      "channels": 9,
+      "playlistItems": 17,
+      "videos": 15
+    },
+    "search_calls_made": 0,
+    "quota_units_spent": 40
+  }
+}

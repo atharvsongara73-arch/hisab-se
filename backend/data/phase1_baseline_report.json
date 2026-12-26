@@ -1,0 +1,188 @@
+{
+  "input_parquet": "/home/antigravity/spend-it-right/backend/data/processed/youtube_videos.parquet",
+  "unseen_creators_file": "/home/antigravity/spend-it-right/backend/data/unseen_creators.json",
+  "split_summary": {
+    "collected_at_anchor": "2026-12-25T23:53:33.184748+00:00",
+    "maturity_cutoff": "2026-11-25T23:53:33.184748+00:00",
+    "tuning_start": "2026-08-05T23:53:33.184748+00:00",
+    "test_start": "2026-09-30T23:53:33.184748+00:00",
+    "unseen_creator_count": 31,
+    "rows": {
+      "train_seen": 25211,
+      "tuning_seen": 1419,
+      "test_all": 1751,
+      "test_seen": 1583,
+      "test_unseen": 168,
+      "immature_excluded": 1017
+    }
+  },
+  "usual_result_baseline": {
+    "tuning_seen": {
+      "n_rows": 1419,
+      "n_creators": 182,
+      "mae_log_ratio": {
+        "point_estimate": 0.77296,
+        "ci_low": 0.69113,
+        "ci_high": 0.86414,
+        "n_creators": 182,
+        "n_resamples": 1000,
+        "ci_level": 0.95
+      },
+      "coverage_80_p10_p90": {
+        "point_estimate": 0.85342,
+        "ci_low": 0.81783,
+        "ci_high": 0.88708,
+        "n_creators": 182,
+        "n_resamples": 1000,
+        "ci_level": 0.95
+      },
+      "width_log_ratio": {
+        "mean_width": 2.85222,
+        "median_width": 2.85222
+      },
+      "interval_bounds_log_ratio": {
+        "low_q10": -1.39089,
+        "mid": 0.0,
+        "high_q90": 1.46133
+      }
+    },
+    "test_all": {
+      "n_rows": 1751,
+      "n_creators": 198,
+      "mae_log_ratio": {
+        "point_estimate": 0.71964,
+        "ci_low": 0.66128,
+        "ci_high": 0.77877,
+        "n_creators": 198,
+        "n_resamples": 1000,
+        "ci_level": 0.95
+      },
+      "coverage_80_p10_p90": {
+        "point_estimate": 0.86636,
+        "ci_low": 0.83486,
+        "ci_high": 0.89743,
+        "n_creators": 198,
+        "n_resamples": 1000,
+        "ci_level": 0.95
+      },
+      "width_log_ratio": {
+        "mean_width": 2.85222,
+        "median_width": 2.85222
+      },
+      "interval_bounds_log_ratio": {
+        "low_q10": -1.39089,
+        "mid": 0.0,
+        "high_q90": 1.46133
+      }
+    },
+    "test_seen": {
+      "n_rows": 1583,
+      "n_creators": 181,
+      "mae_log_ratio": {
+        "point_estimate": 0.73088,
+        "ci_low": 0.67177,
+        "ci_high": 0.79531,
+        "n_creators": 181,
+        "n_resamples": 1000,
+        "ci_level": 0.95
+      },
+      "coverage_80_p10_p90": {
+        "point_estimate": 0.86292,
+        "ci_low": 0.82982,
+        "ci_high": 0.89343,
+        "n_creators": 181,
+        "n_resamples": 1000,
+        "ci_level": 0.95
+      },
+      "width_log_ratio": {
+        "mean_width": 2.85222,
+        "median_width": 2.85222
+      },
+      "interval_bounds_log_ratio": {
+        "low_q10": -1.39089,
+        "mid": 0.0,
+        "high_q90": 1.46133
+      }
+    },
+    "test_unseen": {
+      "n_rows": 168,
+      "n_creators": 17,
+      "mae_log_ratio": {
+        "point_estimate": 0.61372,
+        "ci_low": 0.48553,
+        "ci_high": 0.81246,
+        "n_creators": 17,
+        "n_resamples": 1000,
+        "ci_level": 0.95
+      },
+      "coverage_80_p10_p90": {
+        "point_estimate": 0.89881,
+        "ci_low": 0.80903,
+        "ci_high": 0.95806,
+        "n_creators": 17,
+        "n_resamples": 1000,
+        "ci_level": 0.95
+      },
+      "width_log_ratio": {
+        "mean_width": 2.85222,
+        "median_width": 2.85222
+      },
+      "interval_bounds_log_ratio": {
+        "low_q10": -1.39089,
+        "mid": 0.0,
+        "high_q90": 1.46133
+      }
+    }
+  },
+  "most_followed_baseline_summary": {
+    "strategy": "most_followed_greedy_baseline",
+    "budget_inr": 1000000,
+    "total_spend_inr": 1000000,
+    "remaining_budget_inr": 0,
+    "selected_creator_count": 5,
+    "mega_creator_count": 2,
+    "meets_min_creators": true,
+    "top_5_allocations": [
+      {
+        "creator_id": "UCIPPMRA040LQr5QPyJEbmXA",
+        "subscriber_count_snapshot": 64000000,
+        "unit_cost_inr": 300000,
+        "posts": 1,
+        "total_cost_inr": 300000,
+        "is_mega": true
+      },
+      {
+        "creator_id": "UCX8pnu3DYUnx8qy8V_c6oHg",
+        "subscriber_count_snapshot": 54400000,
+        "unit_cost_inr": 300000,
+        "posts": 1,
+        "total_cost_inr": 300000,
+        "is_mega": true
+      },
+      {
+        "creator_id": "UCnaXMR7Tu3bj8cJ1ZzgcCTQ",
+        "subscriber_count_snapshot": 951000,
+        "unit_cost_inr": 120000,
+        "posts": 1,
+        "total_cost_inr": 120000,
+        "is_mega": false
+      },
+      {
+        "creator_id": "UCdeJlHk-RSdQebybkibfAyA",
+        "subscriber_count_snapshot": 938000,
+        "unit_cost_inr": 120000,
+        "posts": 2,
+        "total_cost_inr": 240000,
+        "is_mega": false
+      },
+      {
+        "creator_id": "UC6oVy6_F-QokCXcVkan5aiA",
+        "subscriber_count_snapshot": 244000,
+        "unit_cost_inr": 40000,
+        "posts": 1,
+        "total_cost_inr": 40000,
+        "is_mega": false
+      }
+    ]
+  }
+}

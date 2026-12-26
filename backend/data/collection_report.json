@@ -1,0 +1,71 @@
+{
+  "collected_at": "2026-12-25T23:53:33.184748+00:00",
+  "smoke_test": false,
+  "output_parquet": "/home/antigravity/spend-it-right/backend/data/processed/youtube_videos.parquet",
+  "discovery": {
+    "queries_executed": 44,
+    "unique_channels_discovered": 1744,
+    "niche_breakdown": {
+      "tech_reviews": 885,
+      "gaming": 859
+    }
+  },
+  "channels_after_metadata_filter": 1744,
+  "checked_tier_counts": {
+    "nano": 1170,
+    "mid": 110,
+    "mega": 258,
+    "micro": 86,
+    "macro": 120
+  },
+  "channels_qualifying_45v_12m": 307,
+  "channels_selected": 307,
+  "tier_counts": {
+    "nano": 80,
+    "micro": 32,
+    "mid": 51,
+    "macro": 48,
+    "mega": 96
+  },
+  "videos_per_channel_checked": {
+    "min": 0,
+    "median": 0.0,
+    "mean": 35.3,
+    "max": 150
+  },
+  "videos_per_channel_saved": {
+    "min": 45,
+    "median": 108.0,
+    "mean": 106.0,
+    "max": 150
+  },
+  "total_videos_saved": 32542,
+  "date_min": "2014-07-06T13:44:00+00:00",
+  "date_max": "2026-12-25T18:40:46+00:00",
+  "date_span_days": 4555,
+  "missing_likes": 1000,
+  "missing_comments": 266,
+  "channel_drops": {
+    "total_api_videos_under_45": 907,
+    "fewer_than_45_qualifying_videos": 293,
+    "span_under_365_days": 237
+  },
+  "video_drops": {
+    "video_short_le_3min": 48109,
+    "video_zero_or_live_duration": 218
+  },
+  "api_usage": {
+    "live_calls": {
+      "playlistItems": 1049,
+      "videos": 1050
+    },
+    "cache_hits": {
+      "search": 44,
+      "channels": 35,
+      "playlistItems": 1267,
+      "videos": 1266
+    },
+    "search_calls_made": 0,
+    "quota_units_spent": 2099
+  }
+}

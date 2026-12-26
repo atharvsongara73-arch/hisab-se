@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment
+.env
+**/.env
+*.local.env
+
+# Local databases & API disk caches
+*.db
+*.sqlite
+*.sqlite3
+data/cache/
+backend/data/cache/
+
+# Data files & exports
+*.parquet
+data/exports/
+backend/data/exports/
+
+# Large / generated raw data & temporary outputs
+backend/data/raw/*
+!backend/data/raw/.gitkeep
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
