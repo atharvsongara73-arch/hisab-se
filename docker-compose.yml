@@ -1,5 +1,29 @@
 services:
+  # Default SQLite mode (zero manual steps; auto-creates and seeds from deploy/ bundle on first start)
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hisab-se-backend
+    restart: unless-stopped
+    environment:
+      PORT: ${PORT:-8000}
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////srv/backend/data/sqlite/hisab_se.db}
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      PLANNER_MODE: ${PLANNER_MODE:-real}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-12}
+      LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-1}
+    ports:
+      - "${PORT:-8000}:${PORT:-8000}"
+    volumes:
+      - hisab_se_sqlite:/srv/backend/data/sqlite
+
+  # Optional PostgreSQL profile: docker compose --profile postgres up --build
   db:
+    profiles: ["postgres"]
     image: postgres:16-alpine
     container_name: hisab-se-db
     restart: unless-stopped
@@ -17,33 +41,6 @@ services:
       timeout: 5s
       retries: 10
 
-  backend:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
-    container_name: hisab-se-backend
-    restart: unless-stopped
-    env_file:
-      - ./backend/.env.example
-    environment:
-      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-hisab_se}:${POSTGRES_PASSWORD:-hisab_se_dev_password}@db:5432/${POSTGRES_DB:-hisab_se}
-      ENVIRONMENT: ${ENVIRONMENT:-development}
-      PLANNER_MODE: ${PLANNER_MODE:-real}
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
-      MODEL_DIR: /app/trained_models
-      DATA_DIR: /app/data
-      AUTO_CREATE_TABLES: "false"
-    ports:
-      - "${BACKEND_PORT:-8000}:8000"
-    depends_on:
-      db:
-        condition: service_healthy
-    volumes:
-      - ./backend/data:/app/data
-      - ./backend/trained_models:/app/trained_models
-      - ./deploy:/deploy:ro
-    command: >
-      sh -c "alembic upgrade head && python scripts/seed_youtube_creators.py && uvicorn app.main:app --host 0.0.0.0 --port 8000"
-
 volumes:
+  hisab_se_sqlite:
   hisab_se_pgdata:

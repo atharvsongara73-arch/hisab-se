@@ -2,7 +2,7 @@
 
 import uuid
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Body, Depends, status
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_db, get_settings_dep
@@ -15,6 +15,7 @@ from app.schemas.plan import (
     CampaignResultsPayload,
     ChatRequest,
     ChatResponse,
+    PlanRequest,
 )
 from app.services.campaign_service import (
     approve_campaign_plan,
@@ -51,15 +52,21 @@ def post_campaign(
     response_model=CampaignPlanSchema,
     status_code=status.HTTP_200_OK,
     responses={404: {"model": ErrorResponse}, 422: {"model": ErrorResponse}},
-    summary="Generate a campaign plan (currently MOCK stub)",
+    summary="Generate a campaign plan",
 )
 def post_campaign_plan(
     campaign_id: uuid.UUID,
+    payload: PlanRequest | None = Body(default=None),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings_dep),
 ) -> CampaignPlanSchema:
-    """Generate and persist a draft plan via services/planner_stub.py (is_mock=true)."""
-    return generate_campaign_plan(db, campaign_id, settings)
+    """Generate and persist a draft plan (optional body {as_of_date?}; defaults to dataset latest date)."""
+    return generate_campaign_plan(
+        db,
+        campaign_id,
+        settings,
+        as_of_date=payload.as_of_date if payload is not None else None,
+    )
 
 
 @router.get(
@@ -97,7 +104,7 @@ def get_results(
     response_model=ChatResponse,
     status_code=status.HTTP_200_OK,
     responses={404: {"model": ErrorResponse}, 422: {"model": ErrorResponse}},
-    summary="Send a manager follow-up message to update the plan (currently MOCK stub)",
+    summary="Send a manager follow-up message to update the plan",
 )
 def post_campaign_chat(
     campaign_id: uuid.UUID,
@@ -105,7 +112,7 @@ def post_campaign_chat(
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings_dep),
 ) -> ChatResponse:
-    """Persist chat turn and generate an updated draft plan via services/planner_stub.py."""
+    """Persist chat turn and generate an updated draft plan via the configured planner."""
     return handle_campaign_chat(db, campaign_id, payload.message, settings)
 
 

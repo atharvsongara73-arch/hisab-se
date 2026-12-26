@@ -97,6 +97,7 @@ class LLMCostSchema(BaseModel):
     output_tokens: int = Field(..., ge=0)
     total_cost_usd: float = Field(..., ge=0.0)
     is_mock: bool = True
+    llm_used: bool = False
 
 
 class LatencyBreakdownSchema(BaseModel):
@@ -104,6 +105,18 @@ class LatencyBreakdownSchema(BaseModel):
     agent_ms: dict[str, int]
     llm_ms: int = Field(..., ge=0)
     optimizer_ms: int = Field(..., ge=0)
+
+
+class PlanRequest(BaseModel):
+    """Optional request body for POST /api/campaigns/{id}/plan."""
+
+    as_of_date: datetime | None = Field(
+        default=None,
+        description=(
+            "Optional ISO-8601 UTC planning cutoff date. "
+            "Defaults to the dataset's latest published timestamp (+1s)."
+        ),
+    )
 
 
 class CampaignPlanSchema(BaseModel):
@@ -114,6 +127,8 @@ class CampaignPlanSchema(BaseModel):
     version: int = Field(..., ge=1)
     status: Literal["draft", "approved"]
     is_mock: bool
+    llm_used: bool = False
+    plan_as_of_date: datetime | None = None
     disclaimer: str
     budget_inr: int = Field(..., gt=0)
     total_cost_inr: int = Field(..., ge=0)
@@ -157,6 +172,7 @@ class ChatResponse(BaseModel):
     plan_version: int
     status: Literal["draft", "approved"]
     is_mock: bool
+    llm_used: bool = False
     reply: str
     plan: CampaignPlanSchema
     chat_history: list[ChatMessageSchema]

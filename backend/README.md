@@ -3,6 +3,8 @@
 Modular Python backend for **HISAB SE** with three trained YouTube agents, an **OR-Tools CP-SAT** budget planner, a narrowly scoped **Gemini LLM** layer (never invents numbers), and a synchronous **FastAPI** service (SQLite default, PostgreSQL optional via `DATABASE_URL`).
 
 > **API Contract:** See [`../docs/API_CONTRACT.md`](../docs/API_CONTRACT.md). Interactive OpenAPI docs run at `/docs`.  
+> **Deployment Guide:** See [`../docs/DEPLOY.md`](../docs/DEPLOY.md) (Render & Hugging Face Spaces Docker).  
+> **Report Facts & Figures:** See [`results/REPORT_FACTS.md`](results/REPORT_FACTS.md) and `results/figures/`.  
 > **Declarations:** See [`../DECLARATIONS.md`](../DECLARATIONS.md) for datasets, models, libraries, and AI tools.  
 > **Private Deployment Bundle:** See [`../deploy/README.md`](../deploy/README.md).
 
@@ -60,6 +62,7 @@ pytest -v
 - `DATABASE_URL` (default `sqlite:///./hisab_se.db`; PostgreSQL supported)
 - `PLANNER_MODE` (default `real`; set `mock_stub` for stub mode)
 - `GEMINI_API_KEY`, `GEMINI_MODEL` (default `gemini-3.8-flash`, Interactions API `v1`, `thinking_level="low"`, reasoning tokens billed as output)
+  - `LLM_TIMEOUT_SECONDS` (default `12`), `LLM_MAX_RETRIES` (default `1`) — interactive calls fall back immediately on timeout/`5xx` (`llm_used=false`) so chat turns stay under ~15s.
   - Intro pricing through `2026-12-31`: `$0.75` / 1M input, `$3.75` / 1M output (`GEMINI_INPUT_PRICE_PER_1M`, `GEMINI_OUTPUT_PRICE_PER_1M`)
   - Standard pricing from `2027-01-01`: `$1.50` / 1M input, `$7.50` / 1M output (`GEMINI_STD_INPUT_PRICE_PER_1M`, `GEMINI_STD_OUTPUT_PRICE_PER_1M`)
 - `CORS_ORIGINS` (default `http://localhost:3000,http://localhost:5173`)

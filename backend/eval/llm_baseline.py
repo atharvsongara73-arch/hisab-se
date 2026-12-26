@@ -25,7 +25,9 @@ import os
 import random
 import re
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -169,7 +171,7 @@ def _call_gemini_with_retry_and_cache(
     max_retries: int = 5,
     base_backoff_s: float = 2.0,
 ) -> dict:
-    """Query Gemini Interactions API with disk cache resume and 429/503 exponential backoff."""
+    """Query Gemini Interactions API with atomic disk cache resume and 429/503 exponential backoff."""
     cache_key = f"{model_name}\n{thinking_level}\n{max_output_tokens}\n{prompt}"
     digest = hashlib.sha256(cache_key.encode("utf-8")).hexdigest()
     cache_dir.mkdir(parents=True, exist_ok=True)
@@ -222,7 +224,10 @@ def _call_gemini_with_retry_and_cache(
                 "status_code": int(resp.status_code),
                 "cache_hit": False,
             }
-            cache_file.write_text(json.dumps(entry), encoding="utf-8")
+            # Atomic write so parallel workers never corrupt cache JSON files
+            tmp_file = cache_dir / f".{digest}.{os.getpid()}.{threading.get_ident()}.tmp"
+            tmp_file.write_text(json.dumps(entry), encoding="utf-8")
+            os.replace(tmp_file, cache_file)
             return entry
         except (httpx.TimeoutException, httpx.TransportError) as exc:
             last_err = type(exc).__name__
@@ -250,6 +255,8 @@ def main() -> None:
     )
     parser.add_argument("--max-output-tokens", type=int, default=2048)
     parser.add_argument("--max-retries", type=int, default=5)
+    parser.add_argument("--max-workers", type=int, default=8, help="Thread-pool concurrency (default: 8).")
+    parser.add_argument("--timeout-seconds", type=float, default=90.0, help="Per-call HTTP timeout for baseline.")
     parser.add_argument("--seed", type=int, default=2027)
     parser.add_argument("--n-seen", type=int, default=100)
     parser.add_argument("--n-unseen", type=int, default=100)
@@ -282,15 +289,19 @@ def main() -> None:
         if args.thinking_level == "default"
         else args.thinking_level
     )
-    records: list[dict] = []
+    max_workers = max(1, int(args.max_workers))
+    records_by_idx: list[dict | None] = [None] * len(sample)
     total_in_tok = 0
     total_out_tok = 0
     total_thought_tok = 0
     cache_hits = 0
+    done_count = 0
+    lock = threading.Lock()
     started = time.perf_counter()
 
-    with httpx.Client(timeout=45.0) as client:
-        for idx, item in enumerate(sample, start=1):
+    limits = httpx.Limits(max_connections=max_workers * 2, max_keepalive_connections=max_workers)
+    with httpx.Client(timeout=float(args.timeout_seconds), limits=limits) as client:
+        def _process(idx: int, item: dict) -> tuple[int, dict]:
             prompt = _build_anonymized_prompt(
                 item["caption"], item["published_at"], item["earlier_10_views"]
             )
@@ -307,30 +318,37 @@ def main() -> None:
             in_t = int(entry.get("input_tokens", 0))
             out_t = int(entry.get("output_tokens", 0))
             th_t = int(entry.get("thought_tokens", 0))
-            total_in_tok += in_t
-            total_out_tok += out_t
-            total_thought_tok += th_t
-            if entry.get("cache_hit"):
-                cache_hits += 1
             answer = str(entry.get("raw_answer", ""))
             parsed = _parse_json_answer(answer)
+            return idx, {
+                "video_id": item["video_id"],
+                "is_unseen": item["is_unseen"],
+                "y_true": item["y_true"],
+                "prompt": prompt,
+                "raw_answer": answer,
+                "parsed": parsed,
+                "input_tokens": in_t,
+                "output_tokens": out_t,
+                "thought_tokens": th_t,
+                "cache_hit": bool(entry.get("cache_hit", False)),
+            }
 
-            records.append(
-                {
-                    "video_id": item["video_id"],
-                    "is_unseen": item["is_unseen"],
-                    "y_true": item["y_true"],
-                    "prompt": prompt,
-                    "raw_answer": answer,
-                    "parsed": parsed,
-                    "input_tokens": in_t,
-                    "output_tokens": out_t,
-                    "thought_tokens": th_t,
-                    "cache_hit": bool(entry.get("cache_hit", False)),
-                }
-            )
-            if idx % 20 == 0 or idx == len(sample):
-                print(f"  Progress: {idx}/{len(sample)} (cache_hits={cache_hits})", flush=True)
+        with ThreadPoolExecutor(max_workers=max_workers) as executor:
+            futures = [executor.submit(_process, i, item) for i, item in enumerate(sample)]
+            for fut in as_completed(futures):
+                idx, rec = fut.result()
+                with lock:
+                    records_by_idx[idx] = rec
+                    total_in_tok += rec["input_tokens"]
+                    total_out_tok += rec["output_tokens"]
+                    total_thought_tok += rec["thought_tokens"]
+                    if rec["cache_hit"]:
+                        cache_hits += 1
+                    done_count += 1
+                    if done_count % 20 == 0 or done_count == len(sample):
+                        print(f"  Progress: {done_count}/{len(sample)} (cache_hits={cache_hits})", flush=True)
+
+    records: list[dict] = [r for r in records_by_idx if r is not None]
 
     # Count reasoning/thought tokens as output tokens per official pricing
     billed_out_tok = total_out_tok + total_thought_tok
@@ -347,6 +365,8 @@ def main() -> None:
         "api_endpoint": INTERACTIONS_URL,
         "thinking_level": recorded_thinking,
         "max_output_tokens": int(args.max_output_tokens),
+        "max_workers": max_workers,
+        "timeout_seconds": float(args.timeout_seconds),
         "price_table_per_1m_usd": GEMINI_PRICE_TABLE,
         "seed": args.seed,
         "n_requested_seen": args.n_seen,

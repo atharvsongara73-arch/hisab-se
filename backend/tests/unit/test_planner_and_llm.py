@@ -206,3 +206,115 @@ def test_most_followed_baseline_respects_caps() -> None:
     assert sum(1 for k in alloc if k.startswith("m")) <= 2
     assert all(v * (300_000 if k.startswith("m") else 120_000) <= 350_000 for k, v in alloc.items())
     assert sum(v * (300_000 if k.startswith("m") else 120_000) for k, v in alloc.items()) <= 1_000_000
+
+
+def test_interactive_llm_timeout_and_5xx_fall_back_immediately(tmp_path, monkeypatch) -> None:
+    import httpx
+    from services.llm import _call_gemini_cached
+
+    monkeypatch.setenv("GEMINI_API_KEY", "dummy-test-key-never-sent")
+    monkeypatch.setenv("LLM_TIMEOUT_SECONDS", "12")
+    monkeypatch.setenv("LLM_MAX_RETRIES", "1")
+
+    # 1. Timeout must fall back immediately (1 call, zero retries) and mark llm_used=False
+    call_count_t = 0
+
+    def _timeout_post(self, *args, **kwargs):
+        nonlocal call_count_t
+        call_count_t += 1
+        raise httpx.ReadTimeout("simulated timeout")
+
+    t_timeout = LLMUsageTracker()
+    with patch.object(httpx.Client, "post", _timeout_post):
+        out1 = _call_gemini_cached("prompt timeout", job="parse_brief", tracker=t_timeout, cache_dir=tmp_path / "c1")
+        # Subsequent call in same turn must short-circuit with zero HTTP requests
+        out2 = _call_gemini_cached("prompt second", job="narrate_chat", tracker=t_timeout, cache_dir=tmp_path / "c1")
+    assert out1 is None and out2 is None
+    assert call_count_t == 1
+    assert t_timeout.fell_back is True
+    assert t_timeout.llm_used is False
+    assert t_timeout.to_cost_dict()["llm_used"] is False
+
+    # 2. HTTP 503 must fall back immediately (1 call, zero retries) and mark llm_used=False
+    call_count_5xx = 0
+
+    def _503_post(self, *args, **kwargs):
+        nonlocal call_count_5xx
+        call_count_5xx += 1
+        return httpx.Response(503, json={"error": {"message": "unavailable"}})
+
+    t_503 = LLMUsageTracker()
+    with patch.object(httpx.Client, "post", _503_post):
+        out3 = _call_gemini_cached("prompt 503", job="classify_chat", tracker=t_503, cache_dir=tmp_path / "c2")
+    assert out3 is None
+    assert call_count_5xx == 1
+    assert t_503.fell_back is True
+    assert t_503.llm_used is False
+
+
+def test_real_planner_echoes_default_and_explicit_plan_as_of_date() -> None:
+    settings = get_settings().model_copy(update={"planner_mode": "real"})
+    camp = Campaign(
+        id=uuid.uuid4(),
+        name="As-Of Date Test",
+        brief="gaming and technology reviews laptop smartphone india",
+        target_topics=[],
+        target_categories=[],
+        keywords=[],
+        objective="balanced",
+        budget_inr=1_000_000,
+        status="draft",
+    )
+    _, default_as_of = get_real_planner()
+    with patch("services.llm._call_gemini_cached", return_value=None):
+        p_def = run_real_planner(campaign=camp, db=None, settings=settings, plan_version=1)
+        assert p_def.plan.plan_as_of_date is not None
+        assert abs((pd.to_datetime(p_def.plan.plan_as_of_date, utc=True) - default_as_of).total_seconds()) < 2.0
+        assert p_def.plan.llm_used is False
+
+        explicit_dt = "2026-08-19T23:53:33+00:00"
+        p_exp = run_real_planner(campaign=camp, db=None, settings=settings, plan_version=2, as_of_date=explicit_dt)
+        assert pd.to_datetime(p_exp.plan.plan_as_of_date, utc=True) == pd.to_datetime(explicit_dt, utc=True)
+
+
+def test_llm_baseline_parallel_cache_atomic(tmp_path) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+    import httpx
+    from eval.llm_baseline import _call_gemini_with_retry_and_cache
+
+    def _fake_post(self, *args, **kwargs):
+        return httpx.Response(
+            200,
+            json={
+                "steps": [{"type": "model_output", "content": [{"type": "text", "text": '{"y_low": -0.5, "y_mid": 0.1, "y_high": 0.6}'}]}],
+                "usage": {"total_input_tokens": 50, "total_output_tokens": 20, "total_thought_tokens": 10},
+            },
+            request=httpx.Request("POST", "https://generativelanguage.googleapis.com/v1/interactions"),
+        )
+
+    cache_dir = tmp_path / "llm_base_cache"
+    with patch.object(httpx.Client, "post", _fake_post), httpx.Client(timeout=5.0) as client:
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            results = list(
+                ex.map(
+                    lambda i: _call_gemini_with_retry_and_cache(
+                        client,
+                        api_key="dummy-key",
+                        model_name="gemini-3.8-flash",
+                        prompt=f"prompt-{i % 4}",
+                        thinking_level="default",
+                        max_output_tokens=2048,
+                        cache_dir=cache_dir,
+                        max_retries=2,
+                    ),
+                    range(16),
+                )
+            )
+    assert len(results) == 16
+    assert all(r["thought_tokens"] == 10 for r in results)
+    # Only 4 unique prompts -> 4 cache JSON files and zero lingering .tmp files
+    files = list(cache_dir.iterdir())
+    assert len([f for f in files if f.suffix == ".json"]) == 4
+    assert len([f for f in files if f.suffix == ".tmp"]) == 0
+
+

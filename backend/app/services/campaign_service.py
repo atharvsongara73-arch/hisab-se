@@ -156,6 +156,7 @@ def generate_campaign_plan(
     db: Session,
     campaign_id: uuid.UUID,
     settings: Settings,
+    as_of_date: datetime | None = None,
 ) -> CampaignPlanSchema:
     """Generate and persist a draft campaign plan using the real planner (or stub if configured)."""
     campaign = get_campaign_or_404(db, campaign_id)
@@ -178,6 +179,7 @@ def generate_campaign_plan(
             settings=settings,
             plan_id=new_plan_id,
             plan_version=version,
+            as_of_date=as_of_date,
         )
         plan_json = out.plan.model_dump(mode="json")
         plan_json["_active_overrides"] = out.active_overrides or {}
@@ -309,6 +311,7 @@ def handle_campaign_chat(
         plan_version=new_version,
         status="draft",
         is_mock=out.plan.is_mock,
+        llm_used=out.plan.llm_used,
         reply=reply_text,
         plan=out.plan,
         chat_history=history,

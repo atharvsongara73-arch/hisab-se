@@ -114,6 +114,7 @@ def _to_plan_schema(
     budget_inr: int,
     tracker: LLMUsageTracker,
     total_ms: int,
+    plan_as_of_date: datetime | None = None,
 ) -> CampaignPlanSchema:
     selected = [
         PlannedCreatorSchema(
@@ -182,6 +183,8 @@ def _to_plan_schema(
         version=version,
         status="draft",
         is_mock=False,
+        llm_used=tracker.llm_used,
+        plan_as_of_date=plan_as_of_date,
         disclaimer=disclaimer,
         budget_inr=int(budget_inr),
         total_cost_inr=int(raw_plan["totals"]["total_cost_inr"]),
@@ -234,12 +237,17 @@ def run_real_planner(
     message: str | None = None,
     previous_plan: dict | None = None,
     previous_overrides: dict[str, Any] | None = None,
-    as_of_date: str | pd.Timestamp | None = None,
+    as_of_date: str | datetime | pd.Timestamp | None = None,
 ) -> RealPlanOutput:
     t0 = time.perf_counter()
     tracker = LLMUsageTracker()
     planner, default_as_of = get_real_planner()
-    as_of_ts = pd.to_datetime(as_of_date, utc=True) if as_of_date is not None else default_as_of
+    if as_of_date is not None:
+        as_of_ts = pd.to_datetime(as_of_date, utc=True)
+    elif previous_plan and previous_plan.get("plan_as_of_date"):
+        as_of_ts = pd.to_datetime(previous_plan["plan_as_of_date"], utc=True)
+    else:
+        as_of_ts = default_as_of
     base_params = _load_frozen_params()
 
     # 1. Parse brief (Gemini + deterministic fallback)
@@ -334,6 +342,7 @@ def run_real_planner(
         budget_inr=eff_budget,
         tracker=tracker,
         total_ms=total_ms,
+        plan_as_of_date=as_of_ts.to_pydatetime(),
     )
 
     reply: str | None = None
@@ -370,8 +379,9 @@ def run_real_planner(
                 for r in ranked
             ]
         reply = narrate_chat_answer(message, action, computed, tracker)
-        # Recompute final llm cost & latency including narration
+        # Recompute final llm cost, llm_used, & latency including narration
         plan_schema.llm_cost = LLMCostSchema(**tracker.to_cost_dict())
+        plan_schema.llm_used = tracker.llm_used
         plan_schema.latency.llm_ms = int(tracker.llm_ms)
         plan_schema.latency.total_ms = int((time.perf_counter() - t0) * 1000)
 

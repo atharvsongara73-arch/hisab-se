@@ -16,9 +16,32 @@ from app.api.routes import campaigns, creators, health
 from app.core.config import get_settings
 from app.core.exceptions import AppError, format_error_payload
 from app.core.logging import configure_logging, get_logger, request_id_ctx
-from app.database.session import init_db_tables
+from sqlalchemy import func, select
+
+from app.database.models import Creator
+from app.database.session import SessionLocal, init_db_tables
 
 logger = get_logger(__name__)
+
+
+def _auto_seed_sqlite_if_empty(settings) -> None:
+    """Populate SQLite creators table automatically on first start when empty."""
+    if not settings.database_url.startswith("sqlite") or settings.planner_mode == "mock_stub":
+        return
+    try:
+        db = SessionLocal()
+        try:
+            count = int(db.scalar(select(func.count(Creator.id))) or 0)
+        finally:
+            db.close()
+        if count > 0:
+            return
+        from scripts.seed_youtube_creators import seed_youtube_creators
+
+        c_added, p_added = seed_youtube_creators(clear_synthetic=False)
+        logger.info("Auto-seeded SQLite database on first start: %d creator(s), %d post(s).", c_added, p_added)
+    except Exception as exc:
+        logger.warning("SQLite auto-seed skipped (%s): %s", type(exc).__name__, exc)
 
 
 @asynccontextmanager
@@ -29,6 +52,7 @@ async def lifespan(app: FastAPI):
     if settings.auto_create_tables or settings.database_url.startswith("sqlite"):
         logger.info("Ensuring database schema exists (AUTO_CREATE_TABLES / SQLite default).")
         init_db_tables()
+        _auto_seed_sqlite_if_empty(settings)
 
     logger.info(
         "%s v%s started (env=%s, planner_mode=%s, cors=%s).",
@@ -49,10 +73,10 @@ def create_app() -> FastAPI:
         title=settings.app_name,
         version=settings.app_version,
         description=(
-            "HISAB SE backend API skeleton for the ENCODE 2027 challenge. "
+            "HISAB SE backend API for the ENCODE 2027 challenge. "
             "Synchronous FastAPI + SQLAlchemy (SQLite default, PostgreSQL optional via DATABASE_URL). "
-            "NOTE: /plan and /chat currently use services/planner_stub.py and return clearly labeled "
-            "MOCK plans with is_mock=true while the real ML + LLM orchestrator is under construction."
+            "Powered by real trained YouTube agents (Influencer Intel, Trend Scout, Campaign Auditor), "
+            "OR-Tools CP-SAT optimization, and narrowly scoped Gemini narration with deterministic fallback."
         ),
         docs_url="/docs",
         redoc_url="/redoc",

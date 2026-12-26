@@ -63,6 +63,24 @@ CAP_DISAGREEMENT_TOKENS = 768
 CAP_NARRATE_TOKENS = 768
 
 
+def get_llm_timeout_seconds() -> float:
+    """Interactive app per-call timeout (env: LLM_TIMEOUT_SECONDS, default 12s)."""
+    raw = os.getenv("LLM_TIMEOUT_SECONDS", "12").strip()
+    try:
+        return max(0.1, float(raw))
+    except ValueError:
+        return 12.0
+
+
+def get_llm_max_retries() -> int:
+    """Interactive app max retries on non-timeout/non-5xx errors (env: LLM_MAX_RETRIES, default 1)."""
+    raw = os.getenv("LLM_MAX_RETRIES", "1").strip()
+    try:
+        return max(0, int(raw))
+    except ValueError:
+        return 1
+
+
 class ParsedBrief(BaseModel):
     goal: str = "Maximize expected campaign views within budget and risk constraints"
     audience: str | None = None
@@ -89,7 +107,24 @@ class LLMUsageTracker:
     calls: int = 0
     cache_hits: int = 0
     used_live_llm: bool = False
+    fell_back: bool = False
+    _first_live_call_mono: float | None = None
     logs: list[dict[str, Any]] = field(default_factory=list)
+
+    @property
+    def llm_used(self) -> bool:
+        """True only when Gemini served the turn without triggering a timeout/5xx/error fallback."""
+        return bool(self.used_live_llm and not self.fell_back)
+
+    def mark_fallback(self) -> None:
+        self.fell_back = True
+
+    def remaining_turn_budget_s(self, per_call_timeout_s: float) -> float:
+        """Cap aggregate interactive LLM latency per turn (<= ~15s at default 12s timeout)."""
+        if self._first_live_call_mono is None:
+            self._first_live_call_mono = time.monotonic()
+        cap_s = min(per_call_timeout_s + 2.5, 14.5) if per_call_timeout_s <= 12.0 else per_call_timeout_s + 3.0
+        return cap_s - (time.monotonic() - self._first_live_call_mono)
 
     def record(
         self,
@@ -141,6 +176,7 @@ class LLMUsageTracker:
             "output_tokens": int(self.output_tokens),
             "total_cost_usd": round(float(self.total_cost_usd), 6),
             "is_mock": False,
+            "llm_used": self.llm_used,
         }
 
 
@@ -203,9 +239,12 @@ def _call_gemini_cached(
 
     Never prints or logs API keys. Omits deprecated Gemini 2.x sampling params (temperature/top_p/top_k).
     Counts thought/reasoning tokens as output tokens.
+    Interactive safety: reads LLM_TIMEOUT_SECONDS (default 12) and LLM_MAX_RETRIES (default 1).
+    Falls back immediately on timeout or 5xx and marks tracker.fell_back=True (llm_used=False)
+    so a chat turn stays under ~15 seconds.
     """
     api_key = _get_api_key()
-    if not api_key:
+    if not api_key or tracker.fell_back:
         return None
 
     cache_key_str = f"{model}\n{thinking_level}\n{max_output_tokens}\n{prompt}"
@@ -231,6 +270,14 @@ def _call_gemini_cached(
         except Exception:
             pass
 
+    timeout_s = get_llm_timeout_seconds()
+    max_retries = get_llm_max_retries()
+    remaining_s = tracker.remaining_turn_budget_s(timeout_s)
+    if remaining_s <= 0.15:
+        logger.warning("Interactive LLM turn budget exhausted before job=%s; falling back immediately.", job)
+        tracker.mark_fallback()
+        return None
+
     url = "https://generativelanguage.googleapis.com/v1/interactions"
     body = {
         "model": model,
@@ -241,23 +288,67 @@ def _call_gemini_cached(
             "max_output_tokens": int(max_output_tokens),
         },
     }
+    headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
     t0 = time.perf_counter()
-    try:
-        with httpx.Client(timeout=25.0) as client:
-            resp = client.post(
-                url,
-                headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
-                json=body,
-            )
+    payload: dict[str, Any] | None = None
+
+    for attempt in range(max_retries + 1):
+        rem = tracker.remaining_turn_budget_s(timeout_s)
+        if rem <= 0.15:
+            logger.warning("Interactive LLM turn budget exhausted for job=%s; falling back immediately.", job)
+            tracker.mark_fallback()
+            return None
+        call_timeout = min(timeout_s, rem)
+        try:
+            with httpx.Client(timeout=call_timeout) as client:
+                resp = client.post(url, headers=headers, json=body)
+            if resp.status_code >= 500:
+                logger.warning(
+                    "Gemini Interactions returned HTTP %d for job=%s; falling back immediately.",
+                    resp.status_code,
+                    job,
+                )
+                tracker.mark_fallback()
+                return None
+            if resp.status_code == 429 and attempt < max_retries:
+                rem_after = tracker.remaining_turn_budget_s(timeout_s)
+                if rem_after > 0.5:
+                    time.sleep(min(0.25, rem_after - 0.25))
+                    continue
+                tracker.mark_fallback()
+                return None
             resp.raise_for_status()
             payload = resp.json()
-    except Exception as exc:
-        logger.warning("Gemini Interactions call failed for job=%s (%s); using deterministic fallback.", job, type(exc).__name__)
+            break
+        except httpx.TimeoutException:
+            logger.warning(
+                "Gemini Interactions timed out after %.1fs for job=%s; falling back immediately.",
+                call_timeout,
+                job,
+            )
+            tracker.mark_fallback()
+            return None
+        except httpx.TransportError as exc:
+            if attempt < max_retries and tracker.remaining_turn_budget_s(timeout_s) > 0.5:
+                logger.warning("Gemini transport error (%s) for job=%s; retrying once.", type(exc).__name__, job)
+                time.sleep(0.2)
+                continue
+            logger.warning("Gemini transport error (%s) for job=%s; falling back.", type(exc).__name__, job)
+            tracker.mark_fallback()
+            return None
+        except Exception as exc:
+            logger.warning("Gemini Interactions failed for job=%s (%s); falling back.", job, type(exc).__name__)
+            tracker.mark_fallback()
+            return None
+
+    if payload is None:
+        tracker.mark_fallback()
         return None
 
     elapsed_ms = int((time.perf_counter() - t0) * 1000)
     text = _extract_interaction_output_text(payload)
     if not text:
+        tracker.mark_fallback()
         return None
 
     usage = payload.get("usage") or {}

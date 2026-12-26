@@ -1,0 +1,60 @@
+{
+  "label": "sunscreen_unsupported",
+  "brief_text": "SPF 50 matte sunscreen launch for Indian college students, skincare and beauty creators, avoid medical claims",
+  "supported": false,
+  "infeasibility_explanation": "Only 0 creator(s) passed eligibility (3+ posts/28d, fits_brief, trust threshold), below min_creators=4. Only 0 eligible creator(s) have single-post rate <= per-creator cap INR 350,000 (35% of INR 1,000,000). After capping 1M+ creators at max_mega_creators=2, only 0 eligible creator(s) remain (< min_creators=4).",
+  "rejected_sample": [
+    {
+      "creator_id": "UC-L3hxlAKcakdbodwagDuXQ",
+      "name": "BlackClue",
+      "handle": "UC-L3hxlAKcakdbodwagDuXQ",
+      "followers": 903000,
+      "tier": "macro",
+      "unit_cost_inr": 120000,
+      "reason": "Only 0 post(s) in the previous 28 days (requires >= 3).",
+      "audit_flags": []
+    },
+    {
+      "creator_id": "UC-RoUDS1AsV4BzwkEUVwVow",
+      "name": "Royal Tech Reviews",
+      "handle": "UC-RoUDS1AsV4BzwkEUVwVow",
+      "followers": 685,
+      "tier": "nano",
+      "unit_cost_inr": 5000,
+      "reason": "Only 0 post(s) in the previous 28 days (requires >= 3).",
+      "audit_flags": []
+    },
+    {
+      "creator_id": "UC-_ay-faUme5-SBc71Zuogw",
+      "name": "Valorant Moments India",
+      "handle": "UC-_ay-faUme5-SBc71Zuogw",
+      "followers": 194,
+      "tier": "nano",
+      "unit_cost_inr": 5000,
+      "reason": "Only 0 post(s) in the previous 28 days (requires >= 3).",
+      "audit_flags": []
+    },
+    {
+      "creator_id": "UC-v7Offw5FbqxsAcBJZPG2g",
+      "name": "Unboxing Wala",
+      "handle": "UC-v7Offw5FbqxsAcBJZPG2g",
+      "followers": 4200,
+      "tier": "nano",
+      "unit_cost_inr": 5000,
+      "reason": "Only 0 post(s) in the previous 28 days (requires >= 3).",
+      "audit_flags": []
+    },
+    {
+      "creator_id": "UC0OAJ8q63XGGawKVNIZvPlQ",
+      "name": "Shadow Gamerz",
+      "handle": "UC0OAJ8q63XGGawKVNIZvPlQ",
+      "followers": 1370000,
+      "tier": "mega",
+      "unit_cost_inr": 300000,
+      "reason": "Failed fits_brief (tfidf_similarity_below_threshold:0.000<0.030).",
+      "audit_flags": [
+        "brief_fit_below_threshold"
+      ]
+    }
+  ]
+}
