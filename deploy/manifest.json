@@ -1,0 +1,23 @@
+{
+  "project": "HISAB SE (ENCODE 2027)",
+  "visibility": "private_repo_only",
+  "excluded_from_git": [
+    "backend/.env",
+    "backend/data/cache/",
+    "backend/data/exports/",
+    "*.parquet",
+    "*.db",
+    ".venv/"
+  ],
+  "runtime_files": [
+    "deploy/creators.csv",
+    "deploy/minimal_creator_posts.csv.gz",
+    "backend/trained_models/influencer_intel/post_bundle.joblib",
+    "backend/trained_models/influencer_intel/plan_bundle.joblib",
+    "backend/trained_models/trend_scout/trend_scout_bundle.joblib",
+    "backend/trained_models/campaign_auditor/auditor_bundle.joblib",
+    "backend/trained_models/planner/planner_params.json",
+    "backend/data/topics.json",
+    "backend/data/unseen_creators.json"
+  ]
+}

@@ -28,6 +28,7 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-hisab_se}:${POSTGRES_PASSWORD:-hisab_se_dev_password}@db:5432/${POSTGRES_DB:-hisab_se}
       ENVIRONMENT: ${ENVIRONMENT:-development}
+      PLANNER_MODE: ${PLANNER_MODE:-real}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
       MODEL_DIR: /app/trained_models
       DATA_DIR: /app/data
@@ -40,8 +41,9 @@ services:
     volumes:
       - ./backend/data:/app/data
       - ./backend/trained_models:/app/trained_models
+      - ./deploy:/deploy:ro
     command: >
-      sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+      sh -c "alembic upgrade head && python scripts/seed_youtube_creators.py && uvicorn app.main:app --host 0.0.0.0 --port 8000"
 
 volumes:
   hisab_se_pgdata:

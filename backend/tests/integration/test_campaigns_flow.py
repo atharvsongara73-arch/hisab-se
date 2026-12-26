@@ -7,6 +7,21 @@ import pytest
 
 @pytest.mark.integration
 def test_full_campaign_stub_lifecycle(api_client):
+    # Force planner_mode=mock_stub for the legacy stub contract test (real planner has dedicated tests)
+    from app.api.deps import get_settings_dep
+    from app.core.config import get_settings
+
+    target_app = api_client.app
+    target_app.dependency_overrides[get_settings_dep] = lambda: get_settings().model_copy(
+        update={"planner_mode": "mock_stub"}
+    )
+    try:
+        _run_stub_lifecycle(api_client)
+    finally:
+        target_app.dependency_overrides.pop(get_settings_dep, None)
+
+
+def _run_stub_lifecycle(api_client):
     # 1. Create campaign with {brief_text, budget}
     create_resp = api_client.post(
         "/api/campaigns",

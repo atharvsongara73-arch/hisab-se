@@ -18,14 +18,20 @@ Last updated: `2026-12-26`
 | Trend Scout — Topic Builder | `backend/ml/trend_scout/` | Keyword/hashtag/bigram extraction with expanded filler-word stoplist fitted **strictly pre-final-test** on seen creators only | Frozen `80`-topic taxonomy saved to `backend/data/topics.json` (`generated_before=2026-09-30T23:53:33Z`) |
 | Trend Scout — Forecasters | `backend/ml/trend_scout/` | Compared (1) Holt-Winters / ETS (`statsmodels.tsa.holtwinters.ExponentialSmoothing`), (2) `Ridge(alpha=10.0)` and `LGBMRegressor` on lagged weekly counts/growth/momentum + seasonal week sin/cos, (3) Last-month's-fastest-growers baseline, (4) Monte Carlo random baseline | Forecasts 4-week topic growth `(next_4w + 5) / (last_4w + 5)`; **`ridge` selected on tuning** (`6.8/10` vs `5.4` LGBM, `4.0` ETS, `2.052` random, `0.0` momentum baseline) |
 | Campaign Auditor — Tamper Detector | `backend/ml/campaign_auditor/` | `HistGradientBoostingClassifier` trained on simulated tampering (seen creators, dev seeds `1–200`), blended with `IsolationForest` fitted on untampered creators (internal dev sweep `161–200` over `gb_weight` in `0.60–1.00` selected `1.0`; `iso_anomaly_norm` still exposed per audit) | Per-creator `trust_score` (0–1) and flags (`sudden_spike`, `missing_history`, `content_drift`); held-out seeds `9001–9020` caught `8.450/10` (full pool) vs `2.700/10` jump baseline |
-| Campaign Auditor — Brief Fit | `backend/ml/campaign_auditor/` | Deterministic TF-IDF cosine similarity + explicit avoid-list term blocker | Explainable `fits_brief(creator_id, brief, as_of_date)` rule |
+| Campaign Auditor — Brief Fit | `backend/ml/campaign_auditor/` | Deterministic TF-IDF cosine similarity + explicit avoid-list term blocker | Explainable `fits_brief(creator_id, brief, as_of_date)` rule (`threshold=0.03` in planner for 15-title Hindi/English docs) |
+| Central Campaign Planner | `backend/planner/` | Google OR-Tools CP-SAT integer optimizer wired to real `predict(mode="plan")`, `forecast`, `topic_match`, `audit`, `fits_brief` | Config-driven allocation maximizing `sum(posts * (adj_mid - lambda * half_width))` with ablations, perturbations, disagreements, and infeasibility diagnosis |
+| LLM Layer (3 jobs only) | `backend/services/llm.py` | Gemini REST API (`gemini-2.0-flash`, configurable price table, prompt-hash cache, `GEMINI_API_KEY` from env) + deterministic fallback | `parse_brief`, `resolve_disagreement`, `/chat` intent classification + number-grounded narration (never invents numbers) |
 | Legacy dev model artifact | `backend/trained_models/xgb-v1-demo/` | XGBoost + Ridge baseline on synthetic dev CSVs | Earlier API prototype only; superseded by YouTube offline models |
-| Budget Optimizer (earlier phase) | `backend/app/optimizer/` | Google OR-Tools CP-SAT | Constraint optimization under configurable budget/tier/post caps |
+| Budget Optimizer (earlier phase) | `backend/app/optimizer/` | Google OR-Tools CP-SAT | Earlier prototype optimizer module |
 
 ## 3. Libraries & Frameworks
 - **Runtime & API:** Python `3.12.16`, FastAPI `0.168.4`, Uvicorn `0.58.0`, Pydantic `2.14.4`, `pydantic-settings` `2.16.4`, `python-dotenv` `1.2.4`, SQLAlchemy `2.1.10`, Alembic `1.20.1`, `psycopg[binary]` `3.3.11`, `httpx` `0.29.0`
 - **Data & ML:** NumPy `2.5.5`, Pandas `2.3.3`, PyArrow `23.0.1`, SciPy `1.18.1`, Scikit-learn `1.10.0`, LightGBM `4.7.0`, Statsmodels `0.15.0`, XGBoost `3.5.0`, OR-Tools `9.15.6755`, Joblib `1.6.0`
 - **Testing:** Pytest `8.4.2`
 
-## 4. AI Coding Tools Used
-- **Antigravity (Google DeepMind agentic coding assistant):** Used for scaffolding backend architecture, data collection scripts, leakage-free evaluation harnesses, ML agent implementations, automated tests, and documentation in this workspace. All evaluation metrics reported in this repository are produced by executing the local Python scripts against real cached YouTube Data API v3 data (no fabricated metrics).
+## 4. AI Coding Tools & LLMs Used
+- **ChatGPT (OpenAI):** Used during ideation, problem-statement breakdown, and review.
+- **Claude (Anthropic):** Used during design review, prompt drafting, and evaluation-rigor checks.
+- **Google Antigravity (Gemini / Google DeepMind agentic coding assistant):** Used for scaffolding backend architecture, data collection scripts, leakage-free evaluation harnesses, ML agents, OR-Tools planner, LLM layer, automated tests, and documentation in this workspace.
+- **Gemini API (`gemini-2.0-flash`, optional runtime via `GEMINI_API_KEY`):** Narrowly scoped to brief parsing, structured disagreement settlement, and `/chat` classification/number-grounded narration; never invents numeric predictions.
+- All reported metrics come exclusively from executing local Python evaluation scripts against cached real YouTube Data API v3 data (no fabricated metrics).

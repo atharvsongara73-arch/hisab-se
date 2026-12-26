@@ -22,6 +22,7 @@ from app.schemas.plan import (
     PlanningLimitsSchema,
 )
 from app.services.planner_stub import run_planner_stub
+from app.services.real_planner import run_real_planner
 
 
 def build_planning_limits(settings: Settings) -> PlanningLimitsSchema:
@@ -156,30 +157,41 @@ def generate_campaign_plan(
     campaign_id: uuid.UUID,
     settings: Settings,
 ) -> CampaignPlanSchema:
-    """Generate and persist a draft campaign plan via the replaceable planner_stub."""
+    """Generate and persist a draft campaign plan using the real planner (or stub if configured)."""
     campaign = get_campaign_or_404(db, campaign_id)
     version = _next_plan_version(db, campaign.id)
     new_plan_id = uuid.uuid4()
 
-    stub_out = run_planner_stub(
-        campaign=campaign,
-        db=db,
-        settings=settings,
-        plan_id=new_plan_id,
-        plan_version=version,
-    )
-    plan_json = stub_out.plan.model_dump(mode="json")
+    if settings.planner_mode == "mock_stub":
+        out = run_planner_stub(
+            campaign=campaign,
+            db=db,
+            settings=settings,
+            plan_id=new_plan_id,
+            plan_version=version,
+        )
+        plan_json = out.plan.model_dump(mode="json")
+    else:
+        out = run_real_planner(
+            campaign=campaign,
+            db=db,
+            settings=settings,
+            plan_id=new_plan_id,
+            plan_version=version,
+        )
+        plan_json = out.plan.model_dump(mode="json")
+        plan_json["_active_overrides"] = out.active_overrides or {}
 
     plan_row = CampaignPlan(
         id=new_plan_id,
         campaign_id=campaign.id,
         version=version,
         status="draft",
-        is_mock=stub_out.plan.is_mock,
+        is_mock=out.plan.is_mock,
         trigger="plan",
         plan_payload=plan_json,
-        llm_cost_usd=stub_out.plan.llm_cost.total_cost_usd,
-        latency_ms=stub_out.plan.latency.total_ms,
+        llm_cost_usd=out.plan.llm_cost.total_cost_usd,
+        latency_ms=out.plan.latency.total_ms,
         approved_at=None,
     )
     db.add(plan_row)
@@ -187,7 +199,7 @@ def generate_campaign_plan(
     campaign.status = CampaignStatus.DRAFT.value
     campaign.approved_at = None
     db.commit()
-    return stub_out.plan
+    return out.plan
 
 
 def get_campaign_results(
@@ -216,7 +228,7 @@ def handle_campaign_chat(
     message: str,
     settings: Settings,
 ) -> ChatResponse:
-    """Persist manager message, invoke planner_stub to update the plan, and return updated state."""
+    """Persist manager message, invoke real planner (or stub), and return updated state."""
     campaign = get_campaign_or_404(db, campaign_id)
     prev_row = _get_latest_plan_or_404(db, campaign)
     cleaned_msg = message.strip()
@@ -224,23 +236,40 @@ def handle_campaign_chat(
     new_plan_id = uuid.uuid4()
     new_version = _next_plan_version(db, campaign.id)
 
-    stub_out = run_planner_stub(
-        campaign=campaign,
-        db=db,
-        settings=settings,
-        plan_id=new_plan_id,
-        plan_version=new_version,
-        message=cleaned_msg,
-        previous_plan=prev_row.plan_payload,
-    )
-    reply_text = stub_out.assistant_reply or "MOCK REPLY (is_mock=true): Plan refreshed."
+    if settings.planner_mode == "mock_stub":
+        out = run_planner_stub(
+            campaign=campaign,
+            db=db,
+            settings=settings,
+            plan_id=new_plan_id,
+            plan_version=new_version,
+            message=cleaned_msg,
+            previous_plan=prev_row.plan_payload,
+        )
+        plan_json = out.plan.model_dump(mode="json")
+        reply_text = out.assistant_reply or "MOCK REPLY (is_mock=true): Plan refreshed."
+    else:
+        prev_overrides = (prev_row.plan_payload or {}).get("_active_overrides") or {}
+        out = run_real_planner(
+            campaign=campaign,
+            db=db,
+            settings=settings,
+            plan_id=new_plan_id,
+            plan_version=new_version,
+            message=cleaned_msg,
+            previous_plan=prev_row.plan_payload,
+            previous_overrides=prev_overrides,
+        )
+        plan_json = out.plan.model_dump(mode="json")
+        plan_json["_active_overrides"] = out.active_overrides or {}
+        reply_text = out.assistant_reply or "Plan updated."
 
     user_turn = CampaignChatMessage(
         campaign_id=campaign.id,
         plan_id=prev_row.id,
         role="user",
         message=cleaned_msg,
-        is_mock=stub_out.plan.is_mock,
+        is_mock=out.plan.is_mock,
     )
     db.add(user_turn)
 
@@ -249,11 +278,11 @@ def handle_campaign_chat(
         campaign_id=campaign.id,
         version=new_version,
         status="draft",
-        is_mock=stub_out.plan.is_mock,
+        is_mock=out.plan.is_mock,
         trigger="chat",
-        plan_payload=stub_out.plan.model_dump(mode="json"),
-        llm_cost_usd=stub_out.plan.llm_cost.total_cost_usd,
-        latency_ms=stub_out.plan.latency.total_ms,
+        plan_payload=plan_json,
+        llm_cost_usd=out.plan.llm_cost.total_cost_usd,
+        latency_ms=out.plan.latency.total_ms,
         approved_at=None,
     )
     db.add(plan_row)
@@ -264,7 +293,7 @@ def handle_campaign_chat(
         plan_id=new_plan_id,
         role="assistant",
         message=reply_text,
-        is_mock=stub_out.plan.is_mock,
+        is_mock=out.plan.is_mock,
     )
     db.add(assistant_turn)
 
@@ -279,9 +308,9 @@ def handle_campaign_chat(
         plan_id=new_plan_id,
         plan_version=new_version,
         status="draft",
-        is_mock=stub_out.plan.is_mock,
+        is_mock=out.plan.is_mock,
         reply=reply_text,
-        plan=stub_out.plan,
+        plan=out.plan,
         chat_history=history,
     )
 

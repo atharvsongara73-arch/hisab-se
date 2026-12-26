@@ -40,8 +40,8 @@ class Settings(BaseSettings):
     # CORS (comma-separated string in env)
     cors_origins: str = "http://localhost:5173"
 
-    # Planner mode ("mock_stub" until real orchestrator is wired in)
-    planner_mode: str = "mock_stub"
+    # Planner mode ("real" uses trained ML agents + OR-Tools CP-SAT + Gemini; set "mock_stub" to force stub)
+    planner_mode: str = "real"
 
     # Paths
     data_dir: Path = Path("./data")

@@ -12,8 +12,8 @@ def test_health_and_docs(api_client):
 
     body = resp.json()
     assert body["status"] == "ok"
-    assert body["planner_mode"] == "mock_stub"
-    assert body["is_mock_planner"] is True
+    assert body["planner_mode"] == "real"
+    assert body["is_mock_planner"] is False
     assert body["database"]["status"] == "connected"
     assert body["database"]["dialect"] == "sqlite"
     assert body["dataset"]["creators_count"] == 60

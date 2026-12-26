@@ -127,6 +127,8 @@ class CampaignPlanSchema(BaseModel):
     constraint_check: ConstraintCheckSchema
     llm_cost: LLMCostSchema
     latency: LatencyBreakdownSchema
+    similar_creators_risk_example: dict | None = None
+    infeasibility_explanation: str | None = None
     created_at: datetime
     approved_at: datetime | None = None
 

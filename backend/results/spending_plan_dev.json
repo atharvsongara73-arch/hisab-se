@@ -1,0 +1,236 @@
+{
+  "evaluated_on": "tuning_first_4_weeks_ONLY_final_test_untouched",
+  "generated_at": "2026-12-26T17:06:40.231007+00:00",
+  "best_params_selected_on_dev": {
+    "risk_lambda": 0.0,
+    "trend_beta": 0.0,
+    "trust_threshold": 0.2
+  },
+  "tuning_grid_size": 27,
+  "top_5_grid": [
+    {
+      "risk_lambda": 0.0,
+      "trend_beta": 0.0,
+      "trust_threshold": 0.2,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.0,
+      "trend_beta": 0.0,
+      "trust_threshold": 0.35,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.0,
+      "trend_beta": 0.0,
+      "trust_threshold": 0.5,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.0,
+      "trend_beta": 0.1,
+      "trust_threshold": 0.2,
+      "dev_total_views": 60246129.0
+    },
+    {
+      "risk_lambda": 0.0,
+      "trend_beta": 0.1,
+      "trust_threshold": 0.35,
+      "dev_total_views": 60246129.0
+    }
+  ],
+  "n_scenarios": 8,
+  "plan_dates": [
+    "2026-08-05T23:53:33.184748+00:00",
+    "2026-08-12T23:53:33.184748+00:00",
+    "2026-08-19T23:53:33.184748+00:00",
+    "2026-08-26T23:53:33.184748+00:00"
+  ],
+  "methods": {
+    "full": {
+      "total_views": 60246129.0,
+      "avg_views_per_scenario": 7530766.1,
+      "total_cost_inr": 7972000,
+      "views_per_1000_inr": 7557.22,
+      "posts_bought": 72,
+      "posts_published": 60,
+      "publish_rate_pct": 83.3,
+      "scenarios_feasible": 8
+    },
+    "baseline_most_followed": {
+      "total_views": 48730732.0,
+      "avg_views_per_scenario": 6091341.5,
+      "total_cost_inr": 8000000,
+      "views_per_1000_inr": 6091.34,
+      "posts_bought": 48,
+      "posts_published": 47,
+      "publish_rate_pct": 97.9,
+      "scenarios_feasible": 8
+    },
+    "baseline_usual": {
+      "total_views": 59146187.0,
+      "avg_views_per_scenario": 7393273.4,
+      "total_cost_inr": 7980000,
+      "views_per_1000_inr": 7411.8,
+      "posts_bought": 78,
+      "posts_published": 62,
+      "publish_rate_pct": 79.5,
+      "scenarios_feasible": 8
+    },
+    "no_trend_scout": {
+      "total_views": 60246129.0,
+      "avg_views_per_scenario": 7530766.1,
+      "total_cost_inr": 7972000,
+      "views_per_1000_inr": 7557.22,
+      "posts_bought": 72,
+      "posts_published": 60,
+      "publish_rate_pct": 83.3,
+      "scenarios_feasible": 8
+    },
+    "no_influencer_intel": {
+      "total_views": 59829361.0,
+      "avg_views_per_scenario": 7478670.1,
+      "total_cost_inr": 7976000,
+      "views_per_1000_inr": 7501.17,
+      "posts_bought": 70,
+      "posts_published": 56,
+      "publish_rate_pct": 80.0,
+      "scenarios_feasible": 8
+    },
+    "no_auditor": {
+      "total_views": 59398708.0,
+      "avg_views_per_scenario": 7424838.5,
+      "total_cost_inr": 7976000,
+      "views_per_1000_inr": 7447.18,
+      "posts_bought": 80,
+      "posts_published": 64,
+      "publish_rate_pct": 80.0,
+      "scenarios_feasible": 8
+    }
+  },
+  "bootstrap_95ci_full_minus_baseline": {
+    "vs_most_followed": {
+      "point_diff_total": 11515397.0,
+      "point_diff_per_scenario": 1439424.6,
+      "ci_low": -7158284.5,
+      "ci_high": 32912088.3,
+      "n_creators": 26,
+      "n_resamples": 1000
+    },
+    "vs_baseline_usual": {
+      "point_diff_total": 1099942.0,
+      "point_diff_per_scenario": 137492.8,
+      "ci_low": -3309073.9,
+      "ci_high": 6002515.9,
+      "n_creators": 18,
+      "n_resamples": 1000
+    },
+    "vs_no_trend_scout": {
+      "point_diff_total": 0.0,
+      "point_diff_per_scenario": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_creators": 16,
+      "n_resamples": 1000
+    },
+    "vs_no_influencer_intel": {
+      "point_diff_total": 416768.0,
+      "point_diff_per_scenario": 52096.0,
+      "ci_low": -1536734.5,
+      "ci_high": 2397425.9,
+      "n_creators": 16,
+      "n_resamples": 1000
+    },
+    "vs_no_auditor": {
+      "point_diff_total": 847421.0,
+      "point_diff_per_scenario": 105927.6,
+      "ci_low": -2277686.0,
+      "ci_high": 5668616.5,
+      "n_creators": 18,
+      "n_resamples": 1000
+    }
+  },
+  "auditor_stress_test_20pct_tampered": {
+    "n_scenarios": 8,
+    "full_total_views": 59441597.0,
+    "no_auditor_total_views": 58030880.0,
+    "views_saved_by_auditor": 1410717.0,
+    "full_wasted_inr": 420000,
+    "no_auditor_wasted_inr": 612000,
+    "wasted_inr_avoided": 192000,
+    "details": [
+      {
+        "plan_date": "2026-08-05T23:53:33.184748+00:00",
+        "brief": "tech_reviews",
+        "n_tampered": 3,
+        "full_views": 8655544.0,
+        "no_auditor_views": 8655544.0,
+        "full_wasted_inr": 0,
+        "no_auditor_wasted_inr": 0
+      },
+      {
+        "plan_date": "2026-08-05T23:53:33.184748+00:00",
+        "brief": "gaming",
+        "n_tampered": 9,
+        "full_views": 7293005.0,
+        "no_auditor_views": 6385874.0,
+        "full_wasted_inr": 0,
+        "no_auditor_wasted_inr": 120000
+      },
+      {
+        "plan_date": "2026-08-12T23:53:33.184748+00:00",
+        "brief": "tech_reviews",
+        "n_tampered": 3,
+        "full_views": 6053553.0,
+        "no_auditor_views": 6036001.0,
+        "full_wasted_inr": 300000,
+        "no_auditor_wasted_inr": 336000
+      },
+      {
+        "plan_date": "2026-08-12T23:53:33.184748+00:00",
+        "brief": "gaming",
+        "n_tampered": 7,
+        "full_views": 5475490.0,
+        "no_auditor_views": 5475490.0,
+        "full_wasted_inr": 120000,
+        "no_auditor_wasted_inr": 120000
+      },
+      {
+        "plan_date": "2026-08-19T23:53:33.184748+00:00",
+        "brief": "tech_reviews",
+        "n_tampered": 3,
+        "full_views": 9646231.0,
+        "no_auditor_views": 9628679.0,
+        "full_wasted_inr": 0,
+        "no_auditor_wasted_inr": 36000
+      },
+      {
+        "plan_date": "2026-08-19T23:53:33.184748+00:00",
+        "brief": "gaming",
+        "n_tampered": 6,
+        "full_views": 3816155.0,
+        "no_auditor_views": 3816155.0,
+        "full_wasted_inr": 0,
+        "no_auditor_wasted_inr": 0
+      },
+      {
+        "plan_date": "2026-08-26T23:53:33.184748+00:00",
+        "brief": "tech_reviews",
+        "n_tampered": 3,
+        "full_views": 11849353.0,
+        "no_auditor_views": 11849353.0,
+        "full_wasted_inr": 0,
+        "no_auditor_wasted_inr": 0
+      },
+      {
+        "plan_date": "2026-08-26T23:53:33.184748+00:00",
+        "brief": "gaming",
+        "n_tampered": 6,
+        "full_views": 6652266.0,
+        "no_auditor_views": 6183784.0,
+        "full_wasted_inr": 0,
+        "no_auditor_wasted_inr": 0
+      }
+    ]
+  }
+}

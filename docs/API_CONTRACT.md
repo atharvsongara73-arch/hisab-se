@@ -6,7 +6,7 @@
 **Architecture:** Synchronous FastAPI + SQLAlchemy (`sqlite:///./hisab_se.db` by default; PostgreSQL optional via `DATABASE_URL`). No Celery or Redis.  
 **CORS:** Configurable via `CORS_ORIGINS` (comma-separated). Default: `http://localhost:5173`. Exposed response header: `X-Request-ID`.
 
-> **MOCK PLAN NOTICE (`is_mock: true`):** While the real offline ML pipeline, OR-Tools optimizer, and 3-call LLM orchestrator are being built, `POST /api/campaigns/{id}/plan` and `POST /api/campaigns/{id}/chat` run through the single replaceable stub `app/services/planner_stub.py`. Every stub plan sets `"is_mock": true` and includes a clear `disclaimer`. Please render a visible mock-data banner in the UI whenever `is_mock === true`.
+> **PLANNER STATUS (`is_mock: false` by default):** `POST /api/campaigns/{id}/plan` and `POST /api/campaigns/{id}/chat` now run the real trained ML agents (**Influencer Intel**, **Trend Scout**, **Campaign Auditor**), the **OR-Tools CP-SAT** optimizer, and the narrowly scoped **Gemini LLM** layer (`services/llm.py`, with deterministic fallback if `GEMINI_API_KEY` is unset). All existing schema field names remain unchanged; optional `similar_creators_risk_example` and `infeasibility_explanation` fields were added. Setting `PLANNER_MODE=mock_stub` reverts to the stub (`is_mock: true`).
 
 ---
 

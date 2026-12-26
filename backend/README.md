@@ -1,44 +1,28 @@
 # HISAB SE — Backend (ENCODE 2027)
 
-Modular FastAPI backend for **HISAB SE**, coordinating three analytical/ML agents and a Google OR-Tools CP-SAT budget optimizer under the fixed ₹10,00,000 challenge constraints.
+Modular Python backend for **HISAB SE** with three trained YouTube agents, an **OR-Tools CP-SAT** budget planner, a narrowly scoped **Gemini LLM** layer (never invents numbers), and a synchronous **FastAPI** service (SQLite default, PostgreSQL optional via `DATABASE_URL`).
 
-> **Frontend Integration:** See [`../docs/API_CONTRACT.md`](../docs/API_CONTRACT.md) for exact request/response schemas, example JSON payloads, status codes, and error formats. Interactive OpenAPI docs run at `/docs` and `/redoc`.
+> **API Contract:** See [`../docs/API_CONTRACT.md`](../docs/API_CONTRACT.md). Interactive OpenAPI docs run at `/docs`.  
+> **Declarations:** See [`../DECLARATIONS.md`](../DECLARATIONS.md) for datasets, models, libraries, and AI tools.  
+> **Private Deployment Bundle:** See [`../deploy/README.md`](../deploy/README.md).
 
-## Architecture Overview
+## One-Command Reproduction (Development Results Only)
 
-- **Trend Scout Agent** (`app/agents/trend_scout.py`): Weekly historical topic aggregation and 4-week damped lagged-Ridge forecasting with confidence intervals.
-- **Influencer Intel Agent** (`app/agents/influencer_intel.py` + `app/ml/`): Trains **XGBoost** (mean + `q=0.10/0.90` quantiles) benchmarked against a **Ridge** baseline on strict **chronological 8/2/2-month splits** with zero-leakage `shift(1)` point-in-time features and **split conformal interval calibration**.
-- **Campaign Auditor Agent** (`app/agents/campaign_auditor.py` + `app/ml/anomaly_model.py`): Hybrid `IsolationForest` + peer-normalized statistical anomaly detector and TF-IDF cosine-similarity brief relevance scorer.
-- **Central Orchestrator** (`app/orchestrator/`): Coordinates Trend Scout → parallel Influencer Intel & Campaign Auditor → strict validation, missing-output fallbacks, conflict resolution → optimizer handoff.
-- **Budget Optimizer** (`app/optimizer/`): **Google OR-Tools CP-SAT** exact integer solver enforcing:
-  - Fixed budget `₹10,00,000`
-  - At least `4` creators
-  - At most `2` creators with `1M+` followers
-  - At most `3` posts per creator
-  - At most `35%` (`₹3,50,000`) of total budget per creator
-  - Exact follower-tier INR rate card (`₹5k / ₹12k / ₹40k / ₹1.2L / ₹3L`)
-
-## Data Provenance
-
-Bundled data is **100% synthetic demo data** (`360` creators, `17,932` posts across `12` months), explicitly labeled `is_synthetic=true` and `data_source="synthetic_demo"`. See [`data/DATA_DOCUMENTATION.md`](./data/DATA_DOCUMENTATION.md) for details, missing-value handling, real CSV ingestion, and limitations.
-
-## Quickstart (Docker Compose — PostgreSQL + Backend)
+From `backend/` with cached/processed data present (never runs `--final` or paid LLM calls):
 
 ```bash
-cd spend-it-right
-docker compose up --build -d
+python -m eval.reproduce
 ```
 
-Seed the PostgreSQL database and run training if desired:
+This runs, in order:
+1. `python -u -m eval.run_influencer_intel --n-resamples 1000`
+2. `python -u -m eval.run_trend_scout`
+3. `python -u -m eval.run_campaign_auditor`
+4. `python -u -m eval.run_spending_plan`
 
-```bash
-docker compose exec backend python scripts/seed_db.py
-docker compose exec backend python scripts/train_models.py --version xgb-v1-demo
-```
+Outputs are written to `backend/results/*.json`.
 
-Open `http://localhost:8000/docs` or check `http://localhost:8000/api/health`.
-
-## Local Development (without Docker)
+## Setup & Local API Server
 
 ```bash
 cd spend-it-right/backend
@@ -46,28 +30,35 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
+# Optional: add GEMINI_API_KEY in .env (deterministic fallback works without it)
 
-# 1. Generate synthetic dataset (already pre-generated in data/processed/)
-python scripts/generate_synthetic_data.py
+# Seed SQLite/Postgres with the 307 real YouTube creators
+python scripts/seed_youtube_creators.py
 
-# 2. Train ML models on chronological splits
-python scripts/train_models.py --version xgb-v1-demo
-
-# 3. Apply Alembic migrations & seed DB (configure DATABASE_URL in .env)
-alembic upgrade head
-python scripts/seed_db.py
-
-# 4. Run API server
-uvicorn app.main:app --reload --port 8000
+# Run API (detached if desired)
+nohup uvicorn app.main:app --host 0.0.0.0 --port 8000 > /tmp/uvicorn.log 2>&1 &
+sleep 2 && curl -s http://localhost:8000/api/health
 ```
 
-## Running Automated Tests
+## Docker Compose (PostgreSQL + Backend)
+
+```bash
+cd spend-it-right
+docker compose up --build -d
+docker compose exec backend python scripts/seed_youtube_creators.py
+```
+
+## Tests
 
 ```bash
 cd spend-it-right/backend
-pytest
+pytest -v
 ```
 
-## Environment Variables
+## Key Environment Variables (`.env.example`)
 
-See [`.env.example`](./.env.example) for all configuration keys (`DATABASE_URL`, `CORS_ORIGINS`, `FIXED_BUDGET_INR`, `MODEL_DIR`, `ACTIVE_MODEL_VERSION`, auditor thresholds, and solver settings).
+- `DATABASE_URL` (default `sqlite:///./hisab_se.db`; PostgreSQL supported)
+- `PLANNER_MODE` (default `real`; set `mock_stub` for stub mode)
+- `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_INPUT_PRICE_PER_1M`, `GEMINI_OUTPUT_PRICE_PER_1M`
+- `CORS_ORIGINS` (default `http://localhost:3000,http://localhost:5173`)
+- `FIXED_BUDGET_INR`, `MIN_CREATORS`, `MAX_MEGA_CREATORS`, `MAX_POSTS_PER_CREATOR`, `MAX_BUDGET_SHARE_PER_CREATOR`
