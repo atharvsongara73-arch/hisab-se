@@ -46,7 +46,17 @@
 - **Auditor 20%-tampered stress test (final, 10 scenarios):** `full` `47,696,372` views (`₹507,000` wasted) vs `no_auditor` `47,636,905` views (`₹868,000` wasted) → **`+59,467` views saved, `₹361,000` (`-41.6%`) waste avoided.**
 
 ## 3. Zero-Shot LLM Baseline (200 Final-Test Posts)
-- **UNAVAILABLE (not fabricated):** `gemini-3.8-flash` returned HTTP `503` / `ReadTimeout` across 3 spaced probes (`23:27Z`, `23:30Z`, `23:36Z`) and a 9-minute `--max-workers 8` run (`0` cached responses). No `llm_baseline_*.json` written; script remains resumable.
+- **Model executed:** `gemini-3.5-flash-lite` (via `GEMINI_MODEL` env override, zero code changes; `gemini-3.8-flash` hit the Free Tier 20 RPD limit with HTTP `429` on all 3 single probes after earlier `503`/timeout). Thinking level: `default (model native; medium on gemini-3.5-flash-lite)`.
+- **Artifacts:** `llm_baseline_20261227T000901Z.json` (`200/200` valid JSON parses, `0` inverted bounds), `llm_baseline_comparison.json`. Tokens: `68,391` input / `8,223` output / `0` thought (`8,223` billed out). *(Script price table uses `gemini-3.8-flash` rates `$0.75/$3.75` intro → `$0.082129`, `$1.50/$7.50` std2027 → `$0.164259`; raw token counts are authoritative for `gemini-3.5-flash-lite`.)*
+- **Note:** `final_influencer_intel_20261226T233200Z.json` stores aggregate stats + `worst_20_posts` only; `POST` predictions on these exact `200` posts were scored read-only with the frozen `post_bundle.joblib` (`max |y_true diff| = 0.00000000`).
+
+| Cohort (N, Cr.) | `POST` MAE | Usual (`0`) MAE | LLM MAE | `POST` Gain vs LLM (95% CI) | `POST` Gain vs Usual (95% CI) | LLM Gain vs Usual (95% CI) | 80% Cov (`POST` / LLM / Base) | Width (`POST` / LLM / Base) |
+| --- | ---: | ---: | ---: | --- | --- | --- | --- | --- |
+| `all` (`200`, `85`) | `0.66839` | `0.62657` | `0.67703` | `+0.00864 [-0.07708, +0.08639]` | `-0.04182 [-0.12280, +0.02856]` | `-0.05047 [-0.08573, -0.02055]` | `83.5%` / **`53.5%`** / `88.5%` | `2.1322` / `1.3178` / `2.7944` |
+| `seen` (`100`, `70`) | `0.76839` | `0.62738` | `0.70500` | `-0.06339 [-0.17277, +0.04080]` | `-0.14100 [-0.22989, -0.05175]` | `-0.07761 [-0.13550, -0.02535]` | `78.0%` / **`53.0%`** / `89.0%` | `2.2748` / `1.4205` / `2.7944` |
+| `unseen` (`100`, `15`) | `0.56840` | `0.62575` | `0.64907` | `+0.08067 [-0.03127, +0.20749]` | `+0.05736 [-0.03530, +0.15300]` | `-0.02332 [-0.05394, +0.00231]` | `89.0%` / **`54.0%`** / `88.0%` | `1.9896` / `1.2151` / `2.7944` |
+
+- **Takeaway:** On MAE over this 200-post sample, `POST` vs LLM CIs cross zero (small sample), while the LLM **lost significantly to the usual-result `0` baseline** on `all` and `seen`. On **80% range calibration**, `gemini-3.5-flash-lite` is severely overconfident (**`53.5%`** coverage vs `75–85%` target), whereas the frozen `POST` CQR model hit **`83.5%`** (and `78.52%` / `83.93%` on full final test cohorts) while remaining narrower than `2.7944`.
 
 ## 4. Per-Plan Latency & Cost
 - Cold `/plan` (`gaming_headset_plan_v1`, fresh SQLite): `28,387 ms` total (`4 ms` optimizer, `0 ms` LLM after immediate `503` fallback, `llm_used=false`, `$0.000000`).

@@ -113,9 +113,17 @@ Auditor 20%-tampered stress test (final, 10 scenarios):
 - `no_auditor`: `47,636,905` views, wasted `₹868,000`
 - Saved by Auditor: **`+59,467` views**, avoided **`₹361,000`** wasted spend (`-41.6%` waste).
 
-### 4.5 Zero-Shot LLM Baseline (200 Final-Test Posts, `gemini-3.8-flash` Default Thinking)
-- **Status: UNAVAILABLE (not fabricated).** Three spaced probes (`23:27Z` HTTP `503`, `23:30Z` HTTP `503`, `23:36Z` `ReadTimeout` at `45s`) plus a 9-minute run of `eval.llm_baseline --max-workers 8` returned `0` cached completions due to upstream `gemini-3.8-flash` HTTP `503` / `ReadTimeout`. No `llm_baseline_*.json` was written.
-- Because the cache under `backend/data/cache/llm_baseline/` is resumable, `python -m eval.llm_baseline --max-workers 8` can be run later once upstream stabilizes.
+### 4.5 Zero-Shot LLM Baseline (200 Final-Test Posts, `gemini-3.5-flash-lite` Default Thinking)
+- **Model selection:** All 3 post-freeze test probes to `gemini-3.8-flash` returned HTTP `429` (`0.28s`, `0.26s`, `0.07s`; Free Tier `20` requests/day limit hit, shared with alias `gemini-3.7-flash`). From 75 models returned by `v1beta/models`, 3 flash-class models returned HTTP `200` on `POST /v1/interactions`: `gemini-3.1-flash-lite` (`0.73s`), `gemini-3.5-flash-lite` (`1.13s`), and `gemini-3.5-flash` (`20.00s`). Executed `python -m eval.llm_baseline --max-workers 4` resuming from disk cache with **`GEMINI_MODEL=gemini-3.5-flash-lite`** via environment only (zero code changes).
+- **Run summary (`llm_baseline_20261227T000901Z.json`):** `200/200` completed and parsed validly (`0` invalid JSON, `0` inverted bounds; `190` cache hits on resume + `10` newly fetched). Thinking level: `default (model native; medium on gemini-3.5-flash-lite)`. Prompt template & all 200 raw answers recorded in the JSON.
+- **Usage:** `68,391` input tokens, `8,223` raw output tokens, `0` thought tokens (`8,223` billed output). *(Hardcoded script price table uses `gemini-3.8-flash` rates: `$0.082129` at `$0.75/$3.75`, `$0.164259` at `$1.50/$7.50`; actual model executed was `gemini-3.5-flash-lite`, so raw token counts are authoritative.)*
+- **Comparison (`llm_baseline_comparison.json`, 1,000-resample sorted creator bootstrap, positive gain = lower MAE than comparator):** `POST` predictions on these exact 200 posts were scored read-only with frozen `post_bundle.joblib` because `final_influencer_intel_20261226T233200Z.json` stores aggregate stats and `worst_20_posts` only (`max |y_true diff| = 0.00000000`).
+
+| Cohort (N, Cr.) | `POST` MAE | Usual (`0`) MAE | LLM MAE | `POST` Gain vs LLM (95% CI) | `POST` Gain vs Usual (95% CI) | LLM Gain vs Usual (95% CI) | 80% Cov (`POST` / LLM / Base) | Mean Width (`POST` / LLM / Base) |
+| --- | ---: | ---: | ---: | --- | --- | --- | --- | --- |
+| `all` (`200`, `85`) | `0.66839` | `0.62657` | `0.67703` | `+0.00864 (95% CI [-0.07708, +0.08639])` | `-0.04182 (95% CI [-0.12280, +0.02856])` | `-0.05047 (95% CI [-0.08573, -0.02055])` | `83.50%` / `53.50%` / `88.50%` | `2.13219` / `1.31778` / `2.79436` |
+| `seen` (`100`, `70`) | `0.76839` | `0.62738` | `0.70500` | `-0.06339 (95% CI [-0.17277, +0.04080])` | `-0.14100 (95% CI [-0.22989, -0.05175])` | `-0.07761 (95% CI [-0.13550, -0.02535])` | `78.00%` / `53.00%` / `89.00%` | `2.27476` / `1.42046` / `2.79436` |
+| `unseen` (`100`, `15`) | `0.56840` | `0.62575` | `0.64907` | `+0.08067 (95% CI [-0.03127, +0.20749])` | `+0.05736 (95% CI [-0.03530, +0.15300])` | `-0.02332 (95% CI [-0.05394, +0.00231])` | `89.00%` / `54.00%` / `88.00%` | `1.98962` / `1.21510` / `2.79436` |
 
 ## 5. Error Analysis & Range Calibration by Follower Band (`FINAL test_seen_scored`, `n=1,583`)
 

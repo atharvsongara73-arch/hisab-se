@@ -1,0 +1,5 @@
+# Post-Freeze Report Tools Provenance
+
+- **`build_final_report.py`**: Post-freeze reporting script copied from the session scratch directory to record exact provenance. It ran **after** the code freeze (`df547f3ec5d114ce236493233b33f6b1276fdb56`) to generate `backend/results/summary.md`, `backend/results/REPORT_FACTS.md`, and the 4 PNG charts under `backend/results/figures/` from the saved `final_*.json` and dev JSON outputs.
+- **`backend/eval/make_report_assets.py` was NOT modified** after the freeze (nor was any file under `backend/app/`, `backend/ml/`, `backend/planner/`, `backend/services/`, `backend/eval/`, or `backend/trained_models/`).
+- Reason for using `build_final_report.py` after freeze: `eval/make_report_assets.py` reads flat cohort keys directly under `models[m]`, whereas `final_influencer_intel_*.json` nests cohorts under `models[m]["cohorts"]`. Rather than modifying frozen evaluation code post-freeze, this standalone script read the nested schema read-only and verified exact per-date planner sums against `final_spending_plan_20261226T234411Z.json`.

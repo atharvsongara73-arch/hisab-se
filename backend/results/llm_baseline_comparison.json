@@ -1,0 +1,146 @@
+{
+  "generated_at": "2026-12-27T00:10:34.384040+00:00",
+  "llm_baseline_file": "llm_baseline_20261227T000901Z.json",
+  "llm_model": "gemini-3.5-flash-lite",
+  "llm_thinking_level": "default (model native; medium on gemini-3.5-flash-lite)",
+  "note_post_predictions": "final_influencer_intel_20261226T233200Z.json stores aggregate metrics and worst_20_posts only; POST predictions on these exact 200 posts were generated read-only using the frozen post_bundle.joblib with zero code or bundle modifications.",
+  "note_pricing": "eval/llm_baseline.py applies GEMINI_PRICE_TABLE configured for gemini-3.8-flash ($0.75/$3.75 intro through 2026-12-31, $1.50/$7.50 std from 2027-01-01). Actual model run via GEMINI_MODEL env override was gemini-3.5-flash-lite because gemini-3.8-flash hit the 20 RPD Free Tier limit (HTTP 429); raw token counts are authoritative.",
+  "n_total_sampled": 200,
+  "n_valid_parsed": 200,
+  "n_invalid_parse": 0,
+  "n_inverted_llm_bounds_swapped": 0,
+  "has_ranges": true,
+  "cohorts": {
+    "all": {
+      "n_posts": 200,
+      "n_creators": 85,
+      "mae": {
+        "post_model": 0.66839,
+        "usual_baseline": 0.62657,
+        "llm_baseline": 0.67703
+      },
+      "improvement_post_vs_llm": {
+        "point_estimate": 0.00864,
+        "ci_low": -0.07708,
+        "ci_high": 0.08639,
+        "n_creators": 85,
+        "n_resamples": 1000,
+        "ci_level": 0.95
+      },
+      "improvement_post_vs_usual_baseline": {
+        "point_estimate": -0.04182,
+        "ci_low": -0.1228,
+        "ci_high": 0.02856,
+        "n_creators": 85,
+        "n_resamples": 1000,
+        "ci_level": 0.95
+      },
+      "improvement_llm_vs_usual_baseline": {
+        "point_estimate": -0.05047,
+        "ci_low": -0.08573,
+        "ci_high": -0.02055,
+        "n_creators": 85,
+        "n_resamples": 1000,
+        "ci_level": 0.95
+      },
+      "ranges_80pct": {
+        "llm_coverage": 0.535,
+        "llm_mean_width": 1.31778,
+        "post_coverage": 0.835,
+        "post_mean_width": 2.13219,
+        "baseline_coverage": 0.885,
+        "baseline_mean_width": 2.79436
+      }
+    },
+    "seen": {
+      "n_posts": 100,
+      "n_creators": 70,
+      "mae": {
+        "post_model": 0.76839,
+        "usual_baseline": 0.62738,
+        "llm_baseline": 0.705
+      },
+      "improvement_post_vs_llm": {
+        "point_estimate": -0.06339,
+        "ci_low": -0.17277,
+        "ci_high": 0.0408,
+        "n_creators": 70,
+        "n_resamples": 1000,
+        "ci_level": 0.95
+      },
+      "improvement_post_vs_usual_baseline": {
+        "point_estimate": -0.141,
+        "ci_low": -0.22989,
+        "ci_high": -0.05175,
+        "n_creators": 70,
+        "n_resamples": 1000,
+        "ci_level": 0.95
+      },
+      "improvement_llm_vs_usual_baseline": {
+        "point_estimate": -0.07761,
+        "ci_low": -0.1355,
+        "ci_high": -0.02535,
+        "n_creators": 70,
+        "n_resamples": 1000,
+        "ci_level": 0.95
+      },
+      "ranges_80pct": {
+        "llm_coverage": 0.53,
+        "llm_mean_width": 1.42046,
+        "post_coverage": 0.78,
+        "post_mean_width": 2.27476,
+        "baseline_coverage": 0.89,
+        "baseline_mean_width": 2.79436
+      }
+    },
+    "unseen": {
+      "n_posts": 100,
+      "n_creators": 15,
+      "mae": {
+        "post_model": 0.5684,
+        "usual_baseline": 0.62575,
+        "llm_baseline": 0.64907
+      },
+      "improvement_post_vs_llm": {
+        "point_estimate": 0.08067,
+        "ci_low": -0.03127,
+        "ci_high": 0.20749,
+        "n_creators": 15,
+        "n_resamples": 1000,
+        "ci_level": 0.95
+      },
+      "improvement_post_vs_usual_baseline": {
+        "point_estimate": 0.05736,
+        "ci_low": -0.0353,
+        "ci_high": 0.153,
+        "n_creators": 15,
+        "n_resamples": 1000,
+        "ci_level": 0.95
+      },
+      "improvement_llm_vs_usual_baseline": {
+        "point_estimate": -0.02332,
+        "ci_low": -0.05394,
+        "ci_high": 0.00231,
+        "n_creators": 15,
+        "n_resamples": 1000,
+        "ci_level": 0.95
+      },
+      "ranges_80pct": {
+        "llm_coverage": 0.54,
+        "llm_mean_width": 1.2151,
+        "post_coverage": 0.89,
+        "post_mean_width": 1.98962,
+        "baseline_coverage": 0.88,
+        "baseline_mean_width": 2.79436
+      }
+    }
+  },
+  "usage": {
+    "total_input_tokens": 68391,
+    "total_output_tokens_raw": 8223,
+    "total_thought_tokens": 0,
+    "total_billed_output_tokens": 8223,
+    "estimated_cost_intro_usd_through_2026_12_31": 0.082129,
+    "estimated_cost_std_usd_from_2027_01_01": 0.164259
+  }
+}
