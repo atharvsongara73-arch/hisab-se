@@ -117,13 +117,13 @@ Auditor 20%-tampered stress test (final, 10 scenarios):
 - **Model selection:** All 3 post-freeze test probes to `gemini-3.8-flash` returned HTTP `429` (`0.28s`, `0.26s`, `0.07s`; Free Tier `20` requests/day limit hit, shared with alias `gemini-3.7-flash`). From 75 models returned by `v1beta/models`, 3 flash-class models returned HTTP `200` on `POST /v1/interactions`: `gemini-3.1-flash-lite` (`0.73s`), `gemini-3.5-flash-lite` (`1.13s`), and `gemini-3.5-flash` (`20.00s`). Executed `python -m eval.llm_baseline --max-workers 4` resuming from disk cache with **`GEMINI_MODEL=gemini-3.5-flash-lite`** via environment only (zero code changes).
 - **Run summary (`llm_baseline_20261227T000901Z.json`):** `200/200` completed and parsed validly (`0` invalid JSON, `0` inverted bounds; `190` cache hits on resume + `10` newly fetched). Thinking level: `default (model native; medium on gemini-3.5-flash-lite)`. Prompt template & all 200 raw answers recorded in the JSON.
 - **Usage:** `68,391` input tokens, `8,223` raw output tokens, `0` thought tokens (`8,223` billed output). *(Hardcoded script price table uses `gemini-3.8-flash` rates: `$0.082129` at `$0.75/$3.75`, `$0.164259` at `$1.50/$7.50`; actual model executed was `gemini-3.5-flash-lite`, so raw token counts are authoritative.)*
-- **Comparison (`llm_baseline_comparison.json`, 1,000-resample sorted creator bootstrap, positive gain = lower MAE than comparator):** `POST` predictions on these exact 200 posts were scored read-only with frozen `post_bundle.joblib` because `final_influencer_intel_20261226T233200Z.json` stores aggregate stats and `worst_20_posts` only (`max |y_true diff| = 0.00000000`).
+- **Comparison (`llm_baseline_comparison.json`, 1,000-resample sorted creator bootstrap, positive gain = lower MAE than comparator):** `POST` predictions on these exact 200 posts come directly from `saved_predictions/influencer_intel_post_final.csv` (exact vectorized eval pipeline matching `final_influencer_intel_20261226T233200Z.json` to `0.00000`, `max |y_true diff| < 1e-5`). *(Correction: supersedes earlier read-only `predictor.predict()` call that omitted `duration_seconds`, passing `NaN` and inflating `POST` MAE.)*
 
 | Cohort (N, Cr.) | `POST` MAE | Usual (`0`) MAE | LLM MAE | `POST` Gain vs LLM (95% CI) | `POST` Gain vs Usual (95% CI) | LLM Gain vs Usual (95% CI) | 80% Cov (`POST` / LLM / Base) | Mean Width (`POST` / LLM / Base) |
 | --- | ---: | ---: | ---: | --- | --- | --- | --- | --- |
-| `all` (`200`, `85`) | `0.66839` | `0.62657` | `0.67703` | `+0.00864 (95% CI [-0.07708, +0.08639])` | `-0.04182 (95% CI [-0.12280, +0.02856])` | `-0.05047 (95% CI [-0.08573, -0.02055])` | `83.50%` / `53.50%` / `88.50%` | `2.13219` / `1.31778` / `2.79436` |
-| `seen` (`100`, `70`) | `0.76839` | `0.62738` | `0.70500` | `-0.06339 (95% CI [-0.17277, +0.04080])` | `-0.14100 (95% CI [-0.22989, -0.05175])` | `-0.07761 (95% CI [-0.13550, -0.02535])` | `78.00%` / `53.00%` / `89.00%` | `2.27476` / `1.42046` / `2.79436` |
-| `unseen` (`100`, `15`) | `0.56840` | `0.62575` | `0.64907` | `+0.08067 (95% CI [-0.03127, +0.20749])` | `+0.05736 (95% CI [-0.03530, +0.15300])` | `-0.02332 (95% CI [-0.05394, +0.00231])` | `89.00%` / `54.00%` / `88.00%` | `1.98962` / `1.21510` / `2.79436` |
+| `all` (`200`, `85`) | `0.59948` | `0.62657` | `0.67703` | `+0.07755 (95% CI [+0.01577, +0.13181])` | `+0.02708 (95% CI [-0.02111, +0.06603])` | `-0.05047 (95% CI [-0.08573, -0.02055])` | `81.50%` / `53.50%` / `88.50%` | `2.06749` / `1.31778` / `2.79436` |
+| `seen` (`100`, `70`) | `0.66088` | `0.62738` | `0.70500` | `+0.04412 (95% CI [-0.03668, +0.12550])` | `-0.03350 (95% CI [-0.08890, +0.02263])` | `-0.07761 (95% CI [-0.13550, -0.02535])` | `79.00%` / `53.00%` / `89.00%` | `2.18495` / `1.42046` / `2.79436` |
+| `unseen` (`100`, `15`) | `0.53808` | `0.62575` | `0.64907` | `+0.11099 (95% CI [+0.04721, +0.19189])` | `+0.08767 (95% CI [+0.04234, +0.14310])` | `-0.02332 (95% CI [-0.05394, +0.00231])` | `84.00%` / `54.00%` / `88.00%` | `1.95004` / `1.21510` / `2.79436` |
 
 ## 5. Error Analysis & Range Calibration by Follower Band (`FINAL test_seen_scored`, `n=1,583`)
 
@@ -188,7 +188,17 @@ Auditor 20%-tampered stress test (final, 10 scenarios):
 | `gaming_headset_plan_v1` | `28387` | `0` | `4` | `False` | `0/0` | `$0.000000` | `$0.000000` | `True` |
 
 - **Reference non-zero per-call Gemini cost** (measured earlier when HTTP `200` succeeded prior to freeze): `parse_brief` (`89` in / `78` out / `0` thought) = `$0.000359` intro / `$0.000718` std2027; `classify_chat` (`158` in / `32` out / `0` thought) = `$0.000238` intro / `$0.000477` std2027.
-- **Live Gemini retry check (Phase 2):** Attempts 1 (`23:27Z`) and 2 (`23:30Z`) returned HTTP `503`; attempt 3 (`23:36Z`) returned `ReadTimeout` (`45s`). `gaming_llm_flow.json` was therefore **not** generated.
+- **Live Gemini retry check (Phase 2):** Attempts 1 (`23:27Z`) and 2 (`23:30Z`) returned HTTP `503`; attempt 3 (`23:36Z`) returned `ReadTimeout` (`45s`).
+- **Live interactive flow with `GEMINI_MODEL=gemini-3.5-flash-lite` (`example_plans/gaming_llm_flow.json`, env-only, zero code changes):**
+
+| Step | Wall (ms) | LLM (ms) | `llm_used` | Input Tokens | Output Tokens (incl. thought) | Price |
+| --- | ---: | ---: | :---: | ---: | ---: | :---: |
+| `plan v1` | `31,556` | `2,004` | `True` | `250` | `109` | `PENDING` |
+| `chat: cut_600k` | `6,156` | `2,278` | `True` | `1,276` | `152` | `PENDING` |
+| `chat: why_not` | `1,611` | `1,572` | `True` | `1,213` | `83` | `PENDING` |
+| `chat: riskiest` | `2,505` | `2,470` | `True` | `1,273` | `798` (`692` thought) | `PENDING` |
+| `chat: max_posts_2` | `5,454` | `1,604` | `True` | `1,071` | `114` | `PENDING` |
+| **Total (1 plan + 4 chat turns)** | `47,282` | `9,928` | **`True` (5/5)** | **`5,083`** | **`1,256`** | **`PENDING`** |
 
 ## 8. Limitations
 

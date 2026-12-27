@@ -1,0 +1,635 @@
+{
+  "label": "gaming_llm_flow_gemini_3_5_flash_lite",
+  "gemini_model_env": "gemini-3.5-flash-lite",
+  "brief_text": "Budget gaming headset: launch awareness, students, gaming and technology reviews, avoid violent or adult content",
+  "any_llm_used": true,
+  "total_tokens": {
+    "input_tokens": 5083,
+    "output_tokens_incl_thought": 1256,
+    "total_tokens": 6339,
+    "pricing_status": "PENDING"
+  },
+  "steps": [
+    {
+      "step": "create",
+      "wall_ms": 75,
+      "status": "draft"
+    },
+    {
+      "step": "plan",
+      "wall_ms": 31556,
+      "api_total_ms": 31515,
+      "llm_ms": 2004,
+      "optimizer_ms": 26,
+      "llm_used": true,
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 250,
+      "output_tokens": 109,
+      "constraints_ok": true,
+      "selected_count": 5,
+      "total_cost_inr": 816000
+    },
+    {
+      "step": "chat:cut_600k",
+      "message": "Cut the budget to Rs 6,00,000",
+      "wall_ms": 6156,
+      "api_total_ms": 6117,
+      "llm_ms": 2278,
+      "optimizer_ms": 1,
+      "llm_used": true,
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1276,
+      "output_tokens": 152,
+      "constraints_ok": true,
+      "budget_inr": 600000,
+      "total_cost_inr": 396000,
+      "selected_count": 4,
+      "reply": "Based on your request to cut the budget, the plan has been updated to version 2 with a budget of 600000 INR. The total cost is 396000 INR for 4 selected items, yielding an expected mid of 100424.2."
+    },
+    {
+      "step": "chat:why_not",
+      "message": "Why not UC-L3hxlAKcakdbodwagDuXQ?",
+      "wall_ms": 1611,
+      "api_total_ms": 1577,
+      "llm_ms": 1572,
+      "optimizer_ms": 0,
+      "llm_used": true,
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1213,
+      "output_tokens": 83,
+      "constraints_ok": true,
+      "budget_inr": 600000,
+      "total_cost_inr": 396000,
+      "selected_count": 4,
+      "reply": "Creator BlackClue was rejected because they have only 0 post(s) in the previous 28 days, which falls short of the requirement of >= 3."
+    },
+    {
+      "step": "chat:riskiest",
+      "message": "Which creators are riskiest?",
+      "wall_ms": 2505,
+      "api_total_ms": 2475,
+      "llm_ms": 2470,
+      "optimizer_ms": 0,
+      "llm_used": true,
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1273,
+      "output_tokens": 798,
+      "constraints_ok": true,
+      "budget_inr": 600000,
+      "total_cost_inr": 396000,
+      "selected_count": 4,
+      "reply": "The riskiest creators are UCr8q3gJ5BA1Qdsj-bb4cIDA with a risk score of 0.0858 and UCjFNFzJFFF27gMjsEsyokSg with a risk score of 0.0792. The remaining creators are UC"
+    },
+    {
+      "step": "chat:max_posts_2",
+      "message": "Max posts per creator = 2",
+      "wall_ms": 5454,
+      "api_total_ms": 5422,
+      "llm_ms": 1604,
+      "optimizer_ms": 1,
+      "llm_used": true,
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1071,
+      "output_tokens": 114,
+      "constraints_ok": true,
+      "budget_inr": 600000,
+      "total_cost_inr": 304000,
+      "selected_count": 4,
+      "reply": "Based on the updated constraint of max posts per creator = 2, plan version 5 has been generated with a budget of 600000 INR and a total cost of 304000 INR across 4 selected creators. All requirements are satisfied with an expected mid of 92681.6."
+    },
+    {
+      "step": "approve",
+      "wall_ms": 31,
+      "status": "approved",
+      "approved_at": "2026-12-27T00:46:27.531589Z"
+    }
+  ],
+  "final_approved_plan": {
+    "plan_id": "56302c28-0953-4589-aad1-dfb7be389e23",
+    "campaign_id": "c9f8c88f-8b33-495c-85db-8462b5b04c34",
+    "version": 5,
+    "status": "approved",
+    "is_mock": false,
+    "llm_used": true,
+    "plan_as_of_date": "2026-12-25T18:40:47Z",
+    "disclaimer": "Real ML + OR-Tools CP-SAT plan powered by trained YouTube Data API v3 models (Influencer Intel, Trend Scout, Campaign Auditor).",
+    "budget_inr": 600000,
+    "total_cost_inr": 304000,
+    "remaining_budget_inr": 296000,
+    "expected_total": {
+      "metric": "views",
+      "low": 42747.9,
+      "mid": 92681.6,
+      "high": 335646.7
+    },
+    "selected_creators": [
+      {
+        "creator_id": "UCr8q3gJ5BA1Qdsj-bb4cIDA",
+        "name": "The Indian Budget Gamer",
+        "handle": "UCr8q3gJ5BA1Qdsj-bb4cIDA",
+        "followers": 449000,
+        "tier": "macro",
+        "posts": 1,
+        "unit_cost_inr": 120000,
+        "cost": 120000,
+        "expected_result": {
+          "metric": "views",
+          "low": 35659.8,
+          "mid": 77196.7,
+          "high": 289012.5
+        },
+        "risk": {
+          "level": "low",
+          "score": 0.0858,
+          "summary": "Flagged for sudden_spike (trust_score=0.91)."
+        },
+        "reasons": [
+          "1 post(s) at INR 120,000/post (macro tier, 6 posts in last 28d).",
+          "Intel forecast: 83,889 views/post (usual 182,354, y_mid=-0.776).",
+          "Audit trust_score=0.91; brief_fit=0.048.",
+          "Trend bonus x1.007 on topics: review, budget."
+        ],
+        "audit_flags": [
+          "sudden_spike"
+        ]
+      },
+      {
+        "creator_id": "UCYZJMHkijy8WHlyyjVa04jQ",
+        "name": "CaspeR",
+        "handle": "UCYZJMHkijy8WHlyyjVa04jQ",
+        "followers": 51000,
+        "tier": "mid",
+        "posts": 2,
+        "unit_cost_inr": 40000,
+        "cost": 80000,
+        "expected_result": {
+          "metric": "views",
+          "low": 3737.3,
+          "mid": 7328.8,
+          "high": 14429.0
+        },
+        "risk": {
+          "level": "low",
+          "score": 0.0091,
+          "summary": "Flagged for sudden_spike, content_drift (trust_score=0.99)."
+        },
+        "reasons": [
+          "2 post(s) at INR 40,000/post (mid tier, 3 posts in last 28d).",
+          "Intel forecast: 3,811 views/post (usual 4,482, y_mid=-0.162).",
+          "Audit trust_score=0.99; brief_fit=0.038.",
+          "Trend bonus x0.970 on topics: gaming."
+        ],
+        "audit_flags": [
+          "sudden_spike",
+          "content_drift"
+        ]
+      },
+      {
+        "creator_id": "UCjFNFzJFFF27gMjsEsyokSg",
+        "name": "Chaman Gaming",
+        "handle": "UCjFNFzJFFF27gMjsEsyokSg",
+        "followers": 76900,
+        "tier": "mid",
+        "posts": 2,
+        "unit_cost_inr": 40000,
+        "cost": 80000,
+        "expected_result": {
+          "metric": "views",
+          "low": 2719.7,
+          "mid": 5890.1,
+          "high": 16087.5
+        },
+        "risk": {
+          "level": "low",
+          "score": 0.0792,
+          "summary": "Flagged for sudden_spike, missing_history, content_drift (trust_score=0.92)."
+        },
+        "reasons": [
+          "2 post(s) at INR 40,000/post (mid tier, 6 posts in last 28d).",
+          "Intel forecast: 3,319 views/post (usual 3,824, y_mid=-0.142).",
+          "Audit trust_score=0.92; brief_fit=0.034.",
+          "Trend bonus x0.964 on topics: gaming."
+        ],
+        "audit_flags": [
+          "sudden_spike",
+          "missing_history",
+          "content_drift"
+        ]
+      },
+      {
+        "creator_id": "UC70DR71Pl0DFjbi_7AZ7W-Q",
+        "name": "TECH BOX HINDI",
+        "handle": "UC70DR71Pl0DFjbi_7AZ7W-Q",
+        "followers": 39800,
+        "tier": "micro",
+        "posts": 2,
+        "unit_cost_inr": 12000,
+        "cost": 24000,
+        "expected_result": {
+          "metric": "views",
+          "low": 631.1,
+          "mid": 2266.0,
+          "high": 16117.7
+        },
+        "risk": {
+          "level": "low",
+          "score": 0.0716,
+          "summary": "Creator history looks consistent (trust_score=0.93); no sudden spike, missing-history gap, or content-drift thresholds triggered."
+        },
+        "reasons": [
+          "2 post(s) at INR 12,000/post (micro tier, 6 posts in last 28d).",
+          "Intel forecast: 1,223 views/post (usual 1,109, y_mid=+0.097).",
+          "Audit trust_score=0.93; brief_fit=0.032.",
+          "Trend bonus x0.998 on topics: review, gaming, budget."
+        ],
+        "audit_flags": []
+      }
+    ],
+    "rejected_candidates": [
+      {
+        "creator_id": "UC-L3hxlAKcakdbodwagDuXQ",
+        "name": "BlackClue",
+        "handle": "UC-L3hxlAKcakdbodwagDuXQ",
+        "followers": 903000,
+        "tier": "macro",
+        "unit_cost_inr": 120000,
+        "reason": "Only 0 post(s) in the previous 28 days (requires >= 3).",
+        "audit_flags": []
+      },
+      {
+        "creator_id": "UC-RoUDS1AsV4BzwkEUVwVow",
+        "name": "Royal Tech Reviews",
+        "handle": "UC-RoUDS1AsV4BzwkEUVwVow",
+        "followers": 685,
+        "tier": "nano",
+        "unit_cost_inr": 5000,
+        "reason": "Only 0 post(s) in the previous 28 days (requires >= 3).",
+        "audit_flags": []
+      },
+      {
+        "creator_id": "UC-_ay-faUme5-SBc71Zuogw",
+        "name": "Valorant Moments India",
+        "handle": "UC-_ay-faUme5-SBc71Zuogw",
+        "followers": 194,
+        "tier": "nano",
+        "unit_cost_inr": 5000,
+        "reason": "Only 0 post(s) in the previous 28 days (requires >= 3).",
+        "audit_flags": []
+      },
+      {
+        "creator_id": "UC-v7Offw5FbqxsAcBJZPG2g",
+        "name": "Unboxing Wala",
+        "handle": "UC-v7Offw5FbqxsAcBJZPG2g",
+        "followers": 4200,
+        "tier": "nano",
+        "unit_cost_inr": 5000,
+        "reason": "Only 0 post(s) in the previous 28 days (requires >= 3).",
+        "audit_flags": []
+      },
+      {
+        "creator_id": "UC0OAJ8q63XGGawKVNIZvPlQ",
+        "name": "Shadow Gamerz",
+        "handle": "UC0OAJ8q63XGGawKVNIZvPlQ",
+        "followers": 1370000,
+        "tier": "mega",
+        "unit_cost_inr": 300000,
+        "reason": "Failed fits_brief (tfidf_similarity_below_threshold:0.000<0.030).",
+        "audit_flags": [
+          "brief_fit_below_threshold"
+        ]
+      },
+      {
+        "creator_id": "UC0eSogYYs1UdR6EmFt36SjQ",
+        "name": "Techno Tech India",
+        "handle": "UC0eSogYYs1UdR6EmFt36SjQ",
+        "followers": 845,
+        "tier": "nano",
+        "unit_cost_inr": 5000,
+        "reason": "Failed fits_brief (tfidf_similarity_below_threshold:0.011<0.030).",
+        "audit_flags": [
+          "brief_fit_below_threshold"
+        ]
+      },
+      {
+        "creator_id": "UC11aHtNnc5bEPLI4jf6mnYg",
+        "name": "Predictive History",
+        "handle": "UC11aHtNnc5bEPLI4jf6mnYg",
+        "followers": 3000000,
+        "tier": "mega",
+        "unit_cost_inr": 300000,
+        "reason": "Failed fits_brief (tfidf_similarity_below_threshold:0.000<0.030).",
+        "audit_flags": [
+          "brief_fit_below_threshold"
+        ]
+      },
+      {
+        "creator_id": "UC1kj-NE732UvGkZb7a-6TAA",
+        "name": "Mcpe Hindi",
+        "handle": "UC1kj-NE732UvGkZb7a-6TAA",
+        "followers": 68900,
+        "tier": "mid",
+        "unit_cost_inr": 40000,
+        "reason": "Only 0 post(s) in the previous 28 days (requires >= 3).",
+        "audit_flags": []
+      },
+      {
+        "creator_id": "UC261_KcN9A6EIie_Rq0vlWg",
+        "name": "Lovely Gaming",
+        "handle": "UC261_KcN9A6EIie_Rq0vlWg",
+        "followers": 2210000,
+        "tier": "mega",
+        "unit_cost_inr": 300000,
+        "reason": "Only 0 post(s) in the previous 28 days (requires >= 3).",
+        "audit_flags": []
+      },
+      {
+        "creator_id": "UC27cAjoHJBraU2uOd8e5SOA",
+        "name": "Pahadi Gamer",
+        "handle": "UC27cAjoHJBraU2uOd8e5SOA",
+        "followers": 1690000,
+        "tier": "mega",
+        "unit_cost_inr": 300000,
+        "reason": "Only 2 post(s) in the previous 28 days (requires >= 3).",
+        "audit_flags": []
+      },
+      {
+        "creator_id": "UC2AU788e3Nvfb0hoSEYl9hA",
+        "name": "Tech Knight India",
+        "handle": "UC2AU788e3Nvfb0hoSEYl9hA",
+        "followers": 2280,
+        "tier": "nano",
+        "unit_cost_inr": 5000,
+        "reason": "Only 0 post(s) in the previous 28 days (requires >= 3).",
+        "audit_flags": []
+      },
+      {
+        "creator_id": "UC2Lb8S7mLN6MVkzDKcdY3jA",
+        "name": "JHA TECHNO",
+        "handle": "UC2Lb8S7mLN6MVkzDKcdY3jA",
+        "followers": 14900,
+        "tier": "micro",
+        "unit_cost_inr": 12000,
+        "reason": "Only 0 post(s) in the previous 28 days (requires >= 3).",
+        "audit_flags": []
+      },
+      {
+        "creator_id": "UC2WMdmYS1dclOCiJjyyW7_w",
+        "name": "Call of Duty: Mobile Esports",
+        "handle": "UC2WMdmYS1dclOCiJjyyW7_w",
+        "followers": 627000,
+        "tier": "macro",
+        "unit_cost_inr": 120000,
+        "reason": "Failed fits_brief (tfidf_similarity_below_threshold:0.000<0.030).",
+        "audit_flags": [
+          "brief_fit_below_threshold"
+        ]
+      },
+      {
+        "creator_id": "UC2bUMWpfZ-y_grMo81MMuqQ",
+        "name": "INsani47",
+        "handle": "UC2bUMWpfZ-y_grMo81MMuqQ",
+        "followers": 49,
+        "tier": "nano",
+        "unit_cost_inr": 5000,
+        "reason": "Only 0 post(s) in the previous 28 days (requires >= 3).",
+        "audit_flags": []
+      },
+      {
+        "creator_id": "UC2gQaoCItAC-IbT8RNwWqLQ",
+        "name": "Shwetabh Gangwar",
+        "handle": "UC2gQaoCItAC-IbT8RNwWqLQ",
+        "followers": 1750000,
+        "tier": "mega",
+        "unit_cost_inr": 300000,
+        "reason": "Only 2 post(s) in the previous 28 days (requires >= 3).",
+        "audit_flags": []
+      },
+      {
+        "creator_id": "UC3A2IzR_-Oj73vLJPsDCaaA",
+        "name": "TP ESPORTS 1M !!",
+        "handle": "UC3A2IzR_-Oj73vLJPsDCaaA",
+        "followers": 1170000,
+        "tier": "mega",
+        "unit_cost_inr": 300000,
+        "reason": "Failed fits_brief (tfidf_similarity_below_threshold:0.000<0.030).",
+        "audit_flags": [
+          "brief_fit_below_threshold"
+        ]
+      },
+      {
+        "creator_id": "UC3MTnx9PIs8_9w24mKADZiQ",
+        "name": "Chapati Hindustani Gamer",
+        "handle": "UC3MTnx9PIs8_9w24mKADZiQ",
+        "followers": 8770000,
+        "tier": "mega",
+        "unit_cost_inr": 300000,
+        "reason": "Failed fits_brief (tfidf_similarity_below_threshold:0.000<0.030).",
+        "audit_flags": [
+          "brief_fit_below_threshold"
+        ]
+      },
+      {
+        "creator_id": "UC3Uz1SOYwDVhcuExJd0ZFFw",
+        "name": "Zaid Tech",
+        "handle": "UC3Uz1SOYwDVhcuExJd0ZFFw",
+        "followers": 109000,
+        "tier": "mid",
+        "unit_cost_inr": 40000,
+        "reason": "Only 0 post(s) in the previous 28 days (requires >= 3).",
+        "audit_flags": []
+      },
+      {
+        "creator_id": "UC3iZua_igo3KkTYPtpGRDtg",
+        "name": "MineFlux",
+        "handle": "UC3iZua_igo3KkTYPtpGRDtg",
+        "followers": 1820000,
+        "tier": "mega",
+        "unit_cost_inr": 300000,
+        "reason": "Only 0 post(s) in the previous 28 days (requires >= 3).",
+        "audit_flags": []
+      },
+      {
+        "creator_id": "UC3uQeovcf5Q8c2-uILqj6UQ",
+        "name": "Minecraft: Story Mode | The Netflix Archive",
+        "handle": "UC3uQeovcf5Q8c2-uILqj6UQ",
+        "followers": 50500,
+        "tier": "mid",
+        "unit_cost_inr": 40000,
+        "reason": "Only 0 post(s) in the previous 28 days (requires >= 3).",
+        "audit_flags": []
+      },
+      {
+        "creator_id": "UC3uhzsXz_M-E8ZO_QP2S4Xw",
+        "name": "INDIAN GAMERS LEAGUE V.2.0",
+        "handle": "UC3uhzsXz_M-E8ZO_QP2S4Xw",
+        "followers": 91200,
+        "tier": "mid",
+        "unit_cost_inr": 40000,
+        "reason": "Only 0 post(s) in the previous 28 days (requires >= 3).",
+        "audit_flags": []
+      },
+      {
+        "creator_id": "UC41MxAmEHzJNzOO8iceb0Yw",
+        "name": "MrCyberSquad",
+        "handle": "UC41MxAmEHzJNzOO8iceb0Yw",
+        "followers": 1150000,
+        "tier": "mega",
+        "unit_cost_inr": 300000,
+        "reason": "Only 2 post(s) in the previous 28 days (requires >= 3).",
+        "audit_flags": []
+      },
+      {
+        "creator_id": "UC42E8HELpSuR_qo9zq8lnoA",
+        "name": "Tamil gameplay",
+        "handle": "UC42E8HELpSuR_qo9zq8lnoA",
+        "followers": 401000,
+        "tier": "macro",
+        "unit_cost_inr": 120000,
+        "reason": "Failed fits_brief (tfidf_similarity_below_threshold:0.000<0.030).",
+        "audit_flags": [
+          "brief_fit_below_threshold"
+        ]
+      },
+      {
+        "creator_id": "UC4KbGLt9bAPhupEFjRtiN4A",
+        "name": "BGMI(INDIA)",
+        "handle": "UC4KbGLt9bAPhupEFjRtiN4A",
+        "followers": 37,
+        "tier": "nano",
+        "unit_cost_inr": 5000,
+        "reason": "Only 0 post(s) in the previous 28 days (requires >= 3).",
+        "audit_flags": []
+      },
+      {
+        "creator_id": "UC4RXI9oYxmmy8F1Jf-kxbVg",
+        "name": "Pc Android Gaming",
+        "handle": "UC4RXI9oYxmmy8F1Jf-kxbVg",
+        "followers": 220,
+        "tier": "nano",
+        "unit_cost_inr": 5000,
+        "reason": "Only 0 post(s) in the previous 28 days (requires >= 3).",
+        "audit_flags": []
+      }
+    ],
+    "what_would_change_plan": [
+      "Budget +20% (INR 720,000): 0 creator(s) added, 0 dropped; expected mid views +77,197.",
+      "Budget -20% (INR 480,000): 0 creator(s) added, 0 dropped; expected mid views +0.",
+      "max_mega_creators -> 3: 0 creator(s) added, 0 dropped; expected mid views +0.",
+      "max_mega_creators -> 0: 0 creator(s) added, 0 dropped; expected mid views +0.",
+      "trust_threshold -> 0.05: 0 creator(s) added, 0 dropped; expected mid views +0."
+    ],
+    "agent_disagreements": [
+      {
+        "summary": "High-reach creator UCX8pnu3DYUnx8qy8V_c6oHg (54,400,000 followers) was blocked by fits_brief (brief_fit_below_threshold, score=0.000).",
+        "resolution": "ENFORCE_BRIEF_FIT",
+        "reason": "The creator's fit score of 0.0 falls below the required threshold, violating the brief's fit requirements.",
+        "agents_involved": [
+          "campaign_auditor",
+          "optimizer"
+        ]
+      }
+    ],
+    "plan_without_each_agent": {
+      "trend_scout": {
+        "agent_removed": "trend_scout",
+        "total_cost_inr": 304000,
+        "selected_creator_count": 4,
+        "expected_result_mid": 92626.2,
+        "selected_creator_names": [
+          "The Indian Budget Gamer",
+          "CaspeR",
+          "Chaman Gaming",
+          "TECH BOX HINDI"
+        ],
+        "delta_summary": "Removing trend_scout: expected views -55 (0 added, 0 removed)."
+      },
+      "influencer_intel": {
+        "agent_removed": "influencer_intel",
+        "total_cost_inr": 304000,
+        "selected_creator_count": 4,
+        "expected_result_mid": 185266.7,
+        "selected_creator_names": [
+          "The Indian Budget Gamer",
+          "CaspeR",
+          "Chaman Gaming",
+          "TECH BOX HINDI"
+        ],
+        "delta_summary": "Removing influencer_intel: expected views +92,585 (0 added, 0 removed)."
+      },
+      "campaign_auditor": {
+        "agent_removed": "campaign_auditor",
+        "total_cost_inr": 304000,
+        "selected_creator_count": 4,
+        "expected_result_mid": 100675.5,
+        "selected_creator_names": [
+          "The Indian Budget Gamer",
+          "CaspeR",
+          "Chaman Gaming",
+          "TECH BOX HINDI"
+        ],
+        "delta_summary": "Removing campaign_auditor: expected views +7,994 (0 added, 0 removed)."
+      }
+    },
+    "constraint_check": {
+      "all_satisfied": true,
+      "budget_inr": 600000,
+      "total_cost_inr": 304000,
+      "remaining_budget_inr": 296000,
+      "budget_utilization_pct": 50.67,
+      "rules": [
+        {
+          "rule": "total_budget_cap",
+          "limit": "<= INR 600,000",
+          "actual": "INR 304,000",
+          "satisfied": true
+        },
+        {
+          "rule": "min_creators",
+          "limit": ">= 4",
+          "actual": "4",
+          "satisfied": true
+        },
+        {
+          "rule": "max_mega_creators_1m_plus",
+          "limit": "<= 2",
+          "actual": "0",
+          "satisfied": true
+        },
+        {
+          "rule": "max_posts_per_creator",
+          "limit": "<= 2",
+          "actual": "2",
+          "satisfied": true
+        },
+        {
+          "rule": "max_budget_share_per_creator",
+          "limit": "<= 35% (INR 210,000)",
+          "actual": "INR 120,000 (20.00%)",
+          "satisfied": true
+        }
+      ]
+    },
+    "llm_cost": {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1071,
+      "output_tokens": 114,
+      "total_cost_usd": 0.001231,
+      "is_mock": false,
+      "llm_used": true
+    },
+    "latency": {
+      "total_ms": 5422,
+      "agent_ms": {
+        "trend_scout": 5,
+        "influencer_intel": 701,
+        "campaign_auditor": 3029
+      },
+      "llm_ms": 1604,
+      "optimizer_ms": 1
+    },
+    "similar_creators_risk_example": null,
+    "infeasibility_explanation": null,
+    "created_at": "2026-12-27T00:46:26.688985Z",
+    "approved_at": "2026-12-27T00:46:27.531589Z"
+  }
+}

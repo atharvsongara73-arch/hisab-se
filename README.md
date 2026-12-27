@@ -24,6 +24,16 @@ cp .env.example .env
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
+## Reproduce Final Headline Metrics from Saved Predictions
+
+No YouTube API key, `.parquet` file, or ML bundles are needed to verify the final headline metrics from the committed prediction CSVs:
+
+```bash
+python backend/results/tools/reproduce_from_saved.py
+```
+
+*(Note: `backend/results/tools/reproduce_from_saved.py` is a post-freeze verification helper and is **not** part of the frozen code. Running the full end-to-end training/evaluation pipeline requires re-downloading the YouTube data with `backend/data/collect_youtube.py`; a new collection will differ because public view counts change over time. Saved predictions are provided because of YouTube Data API terms, which disallow redistributing raw collected datasets.)*
+
 ## One-Command Development Reproduction
 
 From `backend/` (with cached/processed data present; never runs `--final` or paid LLM calls):
@@ -34,7 +44,7 @@ python -m eval.reproduce
 
 Runs `eval.run_influencer_intel`, `eval.run_trend_scout`, `eval.run_campaign_auditor`, and `eval.run_spending_plan` on development splits only and saves reports under `backend/results/`.
 
-To regenerate `backend/results/REPORT_FACTS.md` and the 4 PNG charts under `backend/results/figures/`:
+To regenerate `backend/results/REPORT_FACTS.md` and the 4 PNG charts under `backend/results/figures/` (development/flat schema):
 
 ```bash
 python -m eval.make_report_assets
